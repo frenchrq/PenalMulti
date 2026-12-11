@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Penal Multi</string>
+    <string name="title_activity_main">Penal Multi</string>
+    <string name="package_name">app.penalmulti.estadio</string>
+    <string name="custom_url_scheme">app.penalmulti.estadio</string>
+</resources>
