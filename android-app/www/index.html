@@ -522,9 +522,66 @@ body.hinting #vPlay{padding-bottom:120px}
 .tball{animation:float 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes float{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.burst,.bigstars svg,main:not([hidden])>.wrap,main:not([hidden])>.panel,.opt.ok,.detc.ok,.fslot.on,.syl.f,.tball,.title.out{animation:none!important}}
+
+/* ---------- round 13: every game is played in a night stadium ---------- */
+.arena{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:#0b1a2e}
+.arena svg{width:100%;height:100%;display:block}
+body.arena{background:#0b1a2e}
+body.arena .arena{display:block}
+body.arena .how{color:#dce8f1;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+body.arena .dots .left,body.arena #stage>p.muted,body.arena #stage>p{color:#cfdde7;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+body.arena .gtop{background:linear-gradient(180deg,#1b2f45,#0c1826);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.35)}
+body.arena .gtop h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+body.arena .gtop .pill{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
+body.arena .panel{border:0;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--card) 50%,#fff),0 14px 30px rgba(0,0,0,.45)}
+body.arena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
+.scenebg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+/* tiro libre */
+.fk{background:#0b1a2e;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.fkgoal{border-color:#f3f6f8;background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 1px,transparent 1px 11px),repeating-linear-gradient(0deg,rgba(255,255,255,.24) 0 1px,transparent 1px 11px),linear-gradient(180deg,rgba(4,14,24,.55),rgba(4,14,24,.2));box-shadow:inset 0 3px 0 rgba(0,0,0,.18),2px 3px 0 rgba(0,0,0,.28)}
+.fkz{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(224,234,240,.92));box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.fkkeep{filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.fkkeep::before{background:radial-gradient(circle at 38% 32%,#f3d0ac,#c08a5c 75%)}
+.fkkeep::after{background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 35%,rgba(255,255,255,.18) 55%,rgba(0,0,0,.25)),var(--gk)}
+.fkwall svg,.fkball svg,.domball svg,.ttball svg,.jball svg,.jc svg,.pp svg,.domkid svg,.kitbig svg,.dcard .dtop svg{filter:drop-shadow(0 4px 3px rgba(0,0,0,.32))}
+.fkban{box-shadow:0 5px 0 #b88a00,0 10px 20px rgba(0,0,0,.3)}
+/* dominadas */
+.dom{background:#0b1a2e;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.domkid{z-index:1}
+/* taca-taca */
+.tt{background:#2e8b4d;border-color:#7a4a22;box-shadow:0 0 0 3px #4a2a10,0 12px 26px rgba(0,0,0,.45)}
+.ttgoal{background:repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,transparent 1px 6px),#13202a}
+.ttrod{background:linear-gradient(90deg,#6f7a84,#f1f4f6 45%,#8d98a2);box-shadow:3px 0 4px rgba(0,0,0,.35)}
+.ttp{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),transparent 42%),radial-gradient(circle at 50% 60%,transparent 55%,rgba(0,0,0,.28)),var(--c);box-shadow:0 5px 6px rgba(0,0,0,.4)}
+.ttp.face{box-shadow:0 0 0 4px #ffcc33,0 5px 6px rgba(0,0,0,.4)}
+/* tribuna */
+.stand-box{position:relative;padding-top:24px;background:radial-gradient(ellipse at 8% 0%,rgba(255,243,196,.3),transparent 38%),radial-gradient(ellipse at 92% 0%,rgba(255,243,196,.3),transparent 38%),linear-gradient(180deg,#0b1a2e,#1a3346);box-shadow:0 12px 26px rgba(0,0,0,.4);overflow:hidden}
+.stand-box::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(180deg,#050c16,#132436);border-bottom:1px solid #3d5568}
+/* pases */
+.passbox{background:radial-gradient(ellipse at 50% -10%,rgba(255,250,225,.22),transparent 60%),repeating-linear-gradient(90deg,#2f7d3a 0 56px,#2a7134 56px 112px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),inset 0 0 40px rgba(0,0,0,.35),0 12px 26px rgba(0,0,0,.4)}
+.pp span{background:rgba(6,20,12,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+/* jugada */
+.jgrid{border-color:#eef3ef;background:radial-gradient(ellipse at 50% 20%,rgba(255,250,225,.2),transparent 65%),repeating-linear-gradient(90deg,var(--pa) 0 20%,var(--pb) 20% 40%);box-shadow:inset 0 0 36px rgba(0,0,0,.35),0 12px 26px rgba(0,0,0,.4)}
+/* liga scoreboard */
+.board{background:linear-gradient(180deg,#1b2f45,#0c1826);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.35)}
+.board .sc{text-shadow:0 0 12px rgba(255,204,51,.35)}
+/* cards and pieces get weight */
+.mc{background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.45),transparent 48%),repeating-linear-gradient(90deg,#2f6fd6 0 14px,#e8f0ff 14px 22px);box-shadow:0 4px 0 #143f86,0 8px 14px rgba(0,0,0,.22)}
+.mc.open,.mc.res.open{box-shadow:0 4px 0 var(--line),0 8px 14px rgba(0,0,0,.18)}
+.mc.done{box-shadow:0 4px 0 color-mix(in srgb,var(--good) 55%,#000)}
+.dcard{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--ink)));box-shadow:0 5px 0 var(--line),0 10px 20px rgba(0,0,0,.2)}
+.fcard,.refc,.zone,.bin,.fslot,.syl{box-shadow:0 4px 0 var(--line)}
+.fcard,.refc{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 93%,var(--ink)))}
+.refc .rcard,.refc.ok .rcard,.refc.no .rcard{background-image:linear-gradient(135deg,rgba(255,255,255,.45),transparent 50%,rgba(0,0,0,.15))}
+.pile{background:linear-gradient(180deg,#ffe27a,#ffc21a);box-shadow:0 5px 0 #b88a00,inset 0 2px 0 rgba(255,255,255,.5)}
+.seqbox{border:0;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.kitbig{background:radial-gradient(circle at 50% 45%,rgba(255,204,51,.22),transparent 65%);border-radius:50%}
+.bus{position:relative;margin-bottom:14px;background:linear-gradient(180deg,#1597d8,#036197 70%,#024b75);box-shadow:inset 0 3px 0 rgba(255,255,255,.3),0 8px 14px rgba(0,0,0,.25)}
+.bus::after{content:"";position:absolute;left:14px;right:14px;bottom:-20px;height:22px;background:radial-gradient(circle at 14px 11px,#2b2b2b 0 8px,#9aa4ad 8px 10px,transparent 11px),radial-gradient(circle at calc(100% - 14px) 11px,#2b2b2b 0 8px,#9aa4ad 8px 10px,transparent 11px)}
 </style>
 </head>
 <body>
+<div class="arena" id="arena" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="hint" id="hint" role="status" hidden></div>
 <div class="title" id="vTitle" hidden><div class="tscene" id="tScene"></div><div class="tlogo"><span>ESTADIO</span><b>PENAL MULTI</b></div><p id="tHi">¡Hola! ¿Listo para jugar?</p><button class="btn yel" id="tPlay" type="button">Jugar</button></div>
@@ -1023,7 +1080,7 @@ function shirtSVG(t, num, numCol) {
   if (t.pat === 'band') extra = `<rect x="16" y="0" width="8" height="40" fill="${t.alt}"/>`;
   if (t.pat === 'sleeves') extra = `<rect x="0" y="0" width="10" height="40" fill="${t.alt}"/><rect x="30" y="0" width="10" height="40" fill="${t.alt}"/>`;
   const n = num == null ? '' : `<text x="20" y="29" text-anchor="middle" font-family="Baloo 2,system-ui,sans-serif" font-weight="800" font-size="15" fill="${numCol}">${num}</text>`;
-  return `<svg viewBox="0 0 40 38" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SHIRT}"/></clipPath></defs><path d="${SHIRT}" fill="${t.shirt}"/><g clip-path="url(#${id})">${extra}</g><path d="${SHIRT}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>${n}</svg>`;
+  return `<svg viewBox="0 0 40 38" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SHIRT}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs><path d="${SHIRT}" fill="${t.shirt}"/><g clip-path="url(#${id})">${extra}<rect width="40" height="40" fill="url(#${id}g)"/></g><path d="${SHIRT}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1"/>${n}</svg>`;
 }
 const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
 const starSVG = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="${on ? '#ffcc33' : 'none'}" stroke="${on ? '#d9a400' : 'currentColor'}" stroke-opacity="${on ? 1 : .35}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
@@ -1093,7 +1150,59 @@ const G = id => GAMES.find(g => g.id === id);
 
 /* ---------- views ---------- */
 const VIEWS = ['vHome', 'vPlay', 'vResult', 'vAlbum', 'vSet', 'vAv', 'vEnd'];
-function show(v) { VIEWS.forEach(k => { $(k).hidden = k !== v; }); window.scrollTo(0, 0); }
+function show(v) { VIEWS.forEach(k => { $(k).hidden = k !== v; }); arenaOn(v === 'vPlay' || v === 'vResult'); window.scrollTo(0, 0); }
+/* round 13: night-stadium backdrops shared by the game screen and the scene games */
+function nightBG(o) {
+  const { p, W, H, hz } = o, s = o.s || 1, t = o.team || myTeam(), R = mulberry(hash('bg' + p + t.id));
+  const mine = [t.shirt, t.shirt, t.alt || '#ffffff', t.shorts || t.shirt], other = ['#c7d0d6', '#44586a', '#e8ecef', '#7f8f9b', '#ffcc33'];
+  const roof = Math.round(hz * (o.roof || .2)), bd = o.boards === false ? 0 : Math.max(6, Math.round(hz * .075)), sb = hz - bd;
+  const tw = 54.4 * s, th = 22.4 * s; let tile = '';
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 8; k++) {
+    if (R() < .07) continue;
+    const c = R() < .62 ? mine[R() * mine.length | 0] : other[R() * other.length | 0];
+    tile += `<circle cx="${((k * 6.8 + 3.4 + (r % 2 ? 1.5 : -1.5) + (R() - .5) * .5) * s).toFixed(1)}" cy="${((r + .5) * 5.6 + (R() - .5) * .6) * s}" r="${(2.15 * s).toFixed(2)}" fill="${c}"/>`;
+  }
+  const n = 7, k = 1.32, band = j => hz + (H - hz) * (Math.pow(k, j) - 1) / (Math.pow(k, n) - 1);
+  let stripes = '';
+  for (let j = 0; j < n; j += 2) stripes += `<rect x="0" y="${band(j).toFixed(1)}" width="${W}" height="${(band(j + 1) - band(j)).toFixed(1)}" fill="#000" fill-opacity=".09"/>`;
+  let boards = '';
+  if (bd) { const bw = 60 * s; for (let x = 0, j = 0; x < W; x += bw, j++) boards += `<rect x="${x}" y="${sb}" width="${bw}" height="${bd}" fill="${j % 2 ? '#e9edf0' : t.shirt}"/>`; boards += `<rect x="0" y="${sb}" width="${W}" height="${bd}" fill="#06101c" fill-opacity=".34"/><rect x="0" y="${sb}" width="${W}" height="${Math.max(1, s)}" fill="#fff" fill-opacity=".25"/>`; }
+  const lights = (o.lights || [W * .08, W * .92]).map(x => {
+    const y = roof * .42, b = [-9, -3, 3, 9].map(d => `<circle cx="${x + d * s}" cy="${y}" r="${2.4 * s}" fill="#fffbe6"/>`).join('');
+    return `<rect x="${x - 13 * s}" y="${y - 4.5 * s}" width="${26 * s}" height="${9 * s}" rx="${2 * s}" fill="#1d2b38"/>${b}<ellipse cx="${x}" cy="${y}" rx="${80 * s}" ry="${56 * s}" fill="url(#${p}gl)"/>`;
+  }).join('');
+  const pool = o.pool ? `<ellipse cx="${o.pool[0]}" cy="${o.pool[1]}" rx="${o.pool[2]}" ry="${o.pool[3]}" fill="url(#${p}po)"/>` : '';
+  return `<svg class="scenebg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="${o.par || 'xMidYMid slice'}" aria-hidden="true"><defs>
+<linearGradient id="${p}sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset="1" stop-color="#16324d"/></linearGradient>
+<linearGradient id="${p}st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2236"/><stop offset="1" stop-color="#1b3a56"/></linearGradient>
+<linearGradient id="${p}hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2e" stop-opacity=".7"/><stop offset=".55" stop-color="#0b1a2e" stop-opacity=".15"/><stop offset="1" stop-color="#0b1a2e" stop-opacity=".3"/></linearGradient>
+<linearGradient id="${p}pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6436"/><stop offset="1" stop-color="#34995a"/></linearGradient>
+<radialGradient id="${p}gl"><stop offset="0" stop-color="#fffbe6" stop-opacity=".9"/><stop offset=".28" stop-color="#fff3c4" stop-opacity=".3"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+<radialGradient id="${p}po"><stop offset="0" stop-color="#fffbe6" stop-opacity=".26"/><stop offset="1" stop-color="#fffbe6" stop-opacity="0"/></radialGradient>
+<radialGradient id="${p}vg" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<pattern id="${p}cr" width="${tw}" height="${th}" patternUnits="userSpaceOnUse">${tile}</pattern>
+</defs>
+<rect width="${W}" height="${hz}" fill="url(#${p}sk)"/>
+<rect x="0" y="${roof}" width="${W}" height="${sb - roof}" fill="url(#${p}st)"/>
+<rect x="0" y="${roof + 3 * s}" width="${W}" height="${sb - roof - 4 * s}" fill="url(#${p}cr)"/>
+<rect x="0" y="${Math.round(roof + (sb - roof) * .46)}" width="${W}" height="${4 * s}" fill="#0a1828"/>
+<rect x="0" y="${roof}" width="${W}" height="${sb - roof}" fill="url(#${p}hz)"/><rect x="0" y="${roof}" width="${W}" height="${sb - roof}" fill="#0b1a2e" fill-opacity="${o.calm == null ? .35 : o.calm}"/>
+<path d="M0 0H${W}V${roof * .82}L${W / 2} ${roof}L0 ${roof * .82}Z" fill="#050c16"/><path d="M0 ${roof * .82}L${W / 2} ${roof}L${W} ${roof * .82}" stroke="#3d5568" stroke-width="${s}" fill="none"/>
+${boards}
+<rect x="0" y="${hz}" width="${W}" height="${H - hz}" fill="url(#${p}pg)"/>${stripes}
+${o.lines || ''}${pool}${o.extra || ''}
+${lights}
+<rect width="${W}" height="${H}" fill="url(#${p}vg)"/>${o.dim ? `<rect width="${W}" height="${H}" fill="#06101c" fill-opacity="${o.dim}"/>` : ''}</svg>`;
+}
+let arenaFor = '';
+function arenaOn(on) {
+  document.body.classList.toggle('arena', on);
+  const a = $('arena'); if (!on || !a) return;
+  const t = myTeam(); if (arenaFor === t.id) return; arenaFor = t.id;
+  a.innerHTML = nightBG({ p: 'ar', W: 1200, H: 900, hz: 430, s: 2, team: t, calm: .55, lights: [110, 430, 770, 1090], pool: [600, 700, 520, 170], dim: .22,
+    lines: '<path d="M0 470H1200M600 430V900" stroke="#fff" stroke-opacity=".35" stroke-width="4" fill="none"/><ellipse cx="600" cy="640" rx="230" ry="62" stroke="#fff" stroke-opacity=".32" stroke-width="4" fill="none"/>' });
+}
+
 
 /* ---------- daily training ---------- */
 function newTrain() {
@@ -1742,7 +1851,7 @@ RUN.memoria = (st, api) => {
   const cards = shuffle(facts.flatMap((f, k) => [{ k, txt: f.a + ' × ' + f.b, res: false }, { k, txt: String(f.a * f.b), res: true }]));
   let open = [], matched = 0, moves = 0, lock = false;
   const res = [];
-  st.innerHTML = '<div class="mem" id="mem"></div><p class="qs" id="mv">Intentos: 0</p><div class="fb" id="fb" hidden aria-live="polite"></div>';
+  st.innerHTML = '<section class="panel"><div class="mem" id="mem"></div><p class="qs" id="mv">Intentos: 0</p><div class="fb" id="fb" hidden aria-live="polite"></div></section>';
   $('mem').innerHTML = cards.map((c, j) => `<button type="button" class="mc${c.res ? ' res' : ''}" data-j="${j}" aria-label="Carta ${j + 1}">${BALL.replace('<svg', '<svg class="ball"')}</button>`).join('');
   api.dots(res, P);
   const face = (b, c) => { b.textContent = c.txt; b.classList.add('open'); };
@@ -1783,11 +1892,13 @@ RUN.tribuna = (st, api) => {
   st.innerHTML = '<div class="stand-box"><svg id="fans" role="img" aria-label="Tribuna con hinchas en filas"></svg></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente tribuna</button></section>';
   const draw = (r, c, hi) => {
     const W = c * 26 + 34, H = r * 28 + 10, cols = [me.shirt, me.alt === '#ffffff' ? '#f5f5f5' : me.alt];
-    let s = '';
+    const HAIR = ['#3a2a20', '#1b1b1b', '#6b4a2b', '#c99a4a', '#3a2a20'];
+    let s = '<defs><linearGradient id="trs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6576"/><stop offset="1" stop-color="#2b404d"/></linearGradient><radialGradient id="trh" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f3d0ac"/><stop offset="1" stop-color="#c08a5c"/></radialGradient><linearGradient id="trb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>';
     for (let y = 0; y < r; y++) {
-      s += `<rect x="2" y="${y * 28 + 6}" width="${W - 4}" height="24" rx="6" fill="#fff" fill-opacity="${hi && y === 0 ? .22 : .07}"/>`;
-      s += `<text x="16" y="${y * 28 + 23}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#ffcc33">${y + 1}</text>`;
-      for (let x = 0; x < c; x++) { const cx = 42 + x * 26, cy = y * 28 + 13; s += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#e0b48a"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="${cols[(x + y) % 2]}"/>`; }
+      s += `<rect x="2" y="${y * 28 + 6}" width="${W - 4}" height="24" rx="6" fill="url(#trs)"/><rect x="2" y="${y * 28 + 27}" width="${W - 4}" height="3" rx="1.5" fill="#000" fill-opacity=".3"/>`;
+      if (hi && y === 0) s += `<rect x="2" y="6" width="${W - 4}" height="24" rx="6" fill="#ffcc33" fill-opacity=".28"/>`;
+      s += `<circle cx="16" cy="${y * 28 + 18}" r="9" fill="#0f2238"/><text x="16" y="${y * 28 + 23}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#ffcc33">${y + 1}</text>`;
+      for (let x = 0; x < c; x++) { const cx = 42 + x * 26, cy = y * 28 + 13, col = cols[(x + y) % 2]; s += `<ellipse cx="${cx}" cy="${cy + 14.5}" rx="9" ry="2" fill="#000" fill-opacity=".28"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="${col}"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="url(#trb)"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="none" stroke="#000" stroke-opacity=".25" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="url(#trh)"/><path d="M${cx - 5.5} ${cy - .4}a5.5 5.5 0 0 1 11 0q-2.5-2-5.5-1.6q-3 -.4-5.5 1.6z" fill="${HAIR[(x * 3 + y * 5) % HAIR.length]}"/>`; }
     }
     const svg = $('fans'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
   };
@@ -2411,7 +2522,7 @@ RUN.duelo = (st, api) => {
   }
   while (rounds.length < T) { const a = 2 + rand(8); rounds.push([{ a, b: 3 }, { a, b: 4 }]); }
   const cracks = shuffle(LEG);
-  st.innerHTML = '<p class="qs">¿Qué crack tiene más poder?</p><div class="duel" id="du"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente duelo</button>';
+  st.innerHTML = '<section class="panel"><p class="qs">¿Qué crack tiene más poder?</p><div class="duel" id="du"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente duelo</button></section>';
   const card = (l, f, side) => `<button type="button" class="dcard" data-s="${side}" style="--c1:${l.c1}"><span class="dtop">${shirtSVG({ shirt: l.c1, pat: 'solid' }, l.n, l.c2)}</span><b>${esc(l.name)}</b><span class="pw">Poder</span><span class="px">${f.a} × ${f.b}</span><span class="pv" hidden></span></button>`;
   const ask = () => {
     lock = false; api.dots(res, T);
@@ -2572,7 +2683,9 @@ RUN.tirolibre = (st, api) => {
   let i = 0, goals = 0, lock = true, nums = [], drag = null;
   const ZX = j => 12 + 76 * (j + .5) / 4;
   st.innerHTML = `<section class="panel fkq"><p class="qs">Patea al número correcto</p><div class="q" id="q" aria-live="polite"></div></section>
-<div class="fk" id="fk"><div class="fkgoal"><div class="fkzones" id="fz"></div></div><div class="fkkeep" id="fkK" style="--gk:${rival.gk || '#f2a516'}"></div>
+<div class="fk" id="fk">${nightBG({ p: 'fk', W: 400, H: 300, hz: 100, roof: .22, team: rival, par: 'none', pool: [200, 262, 150, 40], lights: [26, 374],
+  lines: '<path d="M0 126H400" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><path d="M98 126L94 150H306L302 126" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/><path d="M0 226H400" stroke="#fff" stroke-opacity=".7" stroke-width="2.2"/><path d="M152 226Q200 252 248 226" stroke="#fff" stroke-opacity=".7" stroke-width="2.2" fill="none"/><circle cx="200" cy="186" r="2.6" fill="#fff" fill-opacity=".8"/>',
+  extra: '<path d="M48 126L56 134H360L352 126Z" fill="#000" fill-opacity=".28"/><ellipse cx="200" cy="268" rx="18" ry="4.5" fill="#000" fill-opacity=".28"/>' })}<div class="fkgoal"><div class="fkzones" id="fz"></div></div><div class="fkkeep" id="fkK" style="--gk:${rival.gk || '#f2a516'}"></div>
 <div class="fkwall" aria-hidden="true">${[0, 1, 2, 3].map(() => shirtSVG(rival)).join('')}</div>
 <svg class="fkaim" id="fkA" viewBox="0 0 100 75" preserveAspectRatio="none" aria-hidden="true"><line id="fkL" x1="50" y1="64" x2="50" y2="64" stroke="#fff" stroke-width=".8" stroke-dasharray="2 1.5" stroke-linecap="round"/></svg>
 <div class="fkball" id="fkB">${BALL}</div><div class="fkban" id="fkN" hidden></div></div>
@@ -2645,7 +2758,9 @@ RUN.dominadas = (st, api) => {
   let r = 0, good = 0, tries = 0, touches = 0, playing = false, lastTap = 0;
   const b = { x: 50, y: 30, vx: 0, vy: 0 };
   st.innerHTML = `<section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="domct"><span id="dc">0</span><small id="dl"></small></div></section>
-<div class="dom" id="dom"><button type="button" class="domball" id="dB" aria-label="Tocar la pelota">${BALL}</button><div class="domkid" aria-hidden="true">${shirtSVG(myTeam(), S.av.num, lightCol(myTeam().shirt) && myTeam().pat === 'solid' ? '#16222b' : '#ffffff')}</div><button class="btn yel domgo" id="dGo" type="button">Empezar</button></div>
+<div class="dom" id="dom">${nightBG({ p: 'dm', W: 400, H: 500, hz: 300, roof: .16, calm: .55, par: 'none', pool: [200, 455, 180, 60], lights: [40, 140, 260, 360],
+  lines: '<ellipse cx="200" cy="410" rx="150" ry="34" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" fill="none"/><path d="M0 410H400" stroke="#fff" stroke-opacity=".3" stroke-width="2.4"/>',
+  extra: '<ellipse cx="200" cy="482" rx="42" ry="7" fill="#000" fill-opacity=".32"/>' })}<button type="button" class="domball" id="dB" aria-label="Tocar la pelota">${BALL}</button><div class="domkid" aria-hidden="true">${shirtSVG(myTeam(), S.av.num, lightCol(myTeam().shirt) && myTeam().pat === 'solid' ? '#16222b' : '#ffffff')}</div><button class="btn yel domgo" id="dGo" type="button">Empezar</button></div>
 <section class="panel" id="dQ" hidden><p class="qs" id="q2"></p><div class="q" id="qq"></div><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Seguir</button></section>`;
   const box = $('dom'), el = $('dB');
   const put = () => { el.style.left = b.x + '%'; el.style.top = b.y + '%'; };
@@ -2715,7 +2830,10 @@ RUN.tacataca = (st, api) => {
   let i = 0, goals = 0, lock = true, off = 0, L = 2, nums = [];
   const LY = l => (l + .5) * 20;
   st.innerHTML = `<section class="panel fkq"><p class="qs">Mueve la barra: el jugador con la respuesta debe quedar frente a la pelota</p><div class="q" id="q" aria-live="polite"></div></section>
-<div class="tt" id="tt"><div class="ttgoal l"></div><div class="ttgoal r"></div><div class="ttrod" style="left:30%"></div><div class="ttrod" style="left:72%"></div>
+<div class="tt" id="tt"><svg class="scenebg" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="ttl" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fffbe6" stop-opacity=".22"/><stop offset=".6" stop-color="#fffbe6" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>
+${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(j => `<rect x="${j * 40}" y="0" width="40" height="250" fill="${j % 2 ? '#287c44' : '#2e8b4d'}"/>`).join('')}
+<g stroke="#fff" stroke-opacity=".75" stroke-width="2.4" fill="none"><rect x="5" y="5" width="390" height="240" rx="3"/><path d="M200 5V245"/><circle cx="200" cy="125" r="34"/><rect x="5" y="70" width="44" height="110"/><rect x="351" y="70" width="44" height="110"/></g><circle cx="200" cy="125" r="3" fill="#fff" fill-opacity=".8"/>
+<rect width="400" height="250" fill="url(#ttl)"/><path d="M60 0H150L40 250H-50Z" fill="#fff" fill-opacity=".05"/></svg><div class="ttgoal l"></div><div class="ttgoal r"></div><div class="ttrod" style="left:30%"></div><div class="ttrod" style="left:72%"></div>
 <div id="ttMe"></div><div id="ttRv">${[1, 2, 3].map(l => `<div class="ttp rv" style="left:72%;top:${LY(l)}%;--c:${rival.shirt}"></div>`).join('')}</div>
 <div class="ttball" id="ttB">${BALL}</div><div class="fkban" id="ttN" hidden></div></div>
 <div class="ttctl"><button type="button" class="btn ghost" id="ttUp" aria-label="Subir la barra">▲</button><button type="button" class="btn yel" id="ttK">¡Patear!</button><button type="button" class="btn ghost" id="ttDn" aria-label="Bajar la barra">▼</button></div>
