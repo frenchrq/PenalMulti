@@ -698,8 +698,9 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
           <button class="btn ghost" id="avTeamBtn" type="button">Cambiar equipo</button>
         </section>
         <section class="panel avopts">
+          <h3>Estilo</h3><div class="chips" id="avStyle" role="group" aria-label="Estilo de los jugadores"></div>
           <h3>Piel</h3><div class="sws" id="avSkin" role="group" aria-label="Color de piel"></div>
-          <h3>Peinado</h3><div class="chips" id="avHair" role="group" aria-label="Peinado"></div>
+          <h3 id="avHairH">Peinado</h3><div class="chips" id="avHair" role="group" aria-label="Peinado"></div>
           <h3>Color de pelo</h3><div class="sws" id="avHc" role="group" aria-label="Color de pelo"></div>
           <h3>Número</h3>
           <div class="numrow"><button type="button" class="nb" id="avMinus" aria-label="Número menos">−</button><output id="avNum" aria-live="polite">10</output><button type="button" class="nb" id="avPlus" aria-label="Número más">+</button></div>
@@ -991,11 +992,12 @@ const AV_HAIR = [['corto', 'Corto'], ['rulos', 'Rulos'], ['largo', 'Largo'], ['r
 const AV_GLOVE = [['#ffcc33', 'amarillos'], ['#7ed957', 'verdes'], ['#ff8a3d', 'naranjos'], ['#5ec8f2', 'celestes']];
 const cleanName = s => String(s || '').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, '').replace(/^ +/, '').replace(/ {2,}/g, ' ').slice(0, 10);
 (() => {
-  const a = Object.assign({ skin: 1, hair: 'corto', hc: 1, num: 10, name: '', gloves: false, gc: 0 }, S.av && typeof S.av === 'object' ? S.av : {});
+  const a = Object.assign({ skin: 1, hair: 'corto', hc: 1, num: 10, name: '', gloves: false, gc: 0, style: 'pintado' }, S.av && typeof S.av === 'object' ? S.av : {});
   const int = (v, lo, hi, d) => Number.isInteger(v) && v >= lo && v <= hi ? v : d;
   a.skin = int(a.skin, 0, AV_SKIN.length - 1, 1); a.hc = int(a.hc, 0, AV_HC.length - 1, 1); a.gc = int(a.gc, 0, AV_GLOVE.length - 1, 0);
   a.num = int(a.num, 1, 99, 10); a.gloves = a.gloves === true; a.name = cleanName(a.name);
   if (!AV_HAIR.some(h => h[0] === a.hair)) a.hair = 'corto';
+  if (a.style !== 'dibujo') a.style = 'pintado';
   S.av = a;
 })();
 const myLook = () => ({ skin: AV_SKIN[S.av.skin], hair: S.av.hair, hc: AV_HC[S.av.hc][0], num: S.av.num, gloves: S.av.gloves, gc: AV_GLOVE[S.av.gc][0] });
@@ -1156,9 +1158,11 @@ let figN = 0;
 const POSE0 = { laf: 1, lef: 1, raf: 1, ref: 1, ltf: 1, lkf: 1, rtf: 1, rkf: 1, bx: 0, by: 0, rot: 0 };
 const poseOf = q => Object.assign({}, FIG_POSE.stand, POSE0, typeof q === 'string' ? FIG_POSE[q] : q || {});
 const FIG_TL = 47, FIG_SL = 46;
-function figDrop(P) {
-  const r = a => a * Math.PI / 180, e = (t, k, tf, kf) => FIG_TL * tf * Math.cos(r(t)) + FIG_SL * kf * Math.cos(r(t + k));
-  return 93 - Math.max(e(P.lt, P.lk, P.ltf, P.lkf), e(P.rt, P.rk, P.rtf, P.rkf));
+const FIG_G = { tl: [FIG_TL, FIG_TL], sl: [FIG_SL, FIG_SL], base: 93 };
+function figDrop(P, G) {
+  G = G || FIG_G;
+  const r = a => a * Math.PI / 180, e = (t, k, tf, kf, i) => G.tl[i] * tf * Math.cos(r(t)) + G.sl[i] * kf * Math.cos(r(t + k));
+  return G.base - Math.max(e(P.lt, P.lk, P.ltf, P.lkf, 0), e(P.rt, P.rk, P.rtf, P.rkf, 1));
 }
 /* ---- drawing helpers: smooth outlines, colour mixing, shading ---- */
 const f1 = v => (Math.round(v * 100) / 100).toString();
@@ -1207,6 +1211,7 @@ const FIG_TORSO = 'M-6.8 29.6C-10.6 30.6-16 31.8-19.4 34.6C-21 36.2-20.8 40.4-19
 const FIG_SHORTS = 'M-16.8 91H16.8C17.8 100 19.4 110 21.2 122.2Q12.8 125.6 2.4 123.2L0 113.4L-2.4 123.2Q-12.8 125.6-21.2 122.2C-19.4 110-17.8 100-16.8 91Z';
 /* o: { t: kit, lk: look, num, name, view: 'front'|'back', pose, keeper, gk, hs: head size, px: eyes look sideways (-1..1), boots, shadow, glow } */
 function figBody(o) {
+  if (paintOn() && !o.vector) { const ph = paintBody(o); if (ph) return ph; }
   const p = o.p || ('fg' + (figN++)), t = o.t || { shirt: '#d52b1e', alt: '#ffffff', shorts: '#0a3a9c', socks: '#ffffff', pat: 'solid' };
   const lk = Object.assign({ skin: '#d9a679', hair: 'corto', hc: '#2b1d14' }, o.lk || {});
   const P = poseOf(o.pose);
@@ -1409,10 +1414,172 @@ function figHeadSVG(lk, px, W) {
   const p = 'fh', l = Object.assign({ skin: '#d9a679', hair: 'corto', hc: '#2b1d14' }, lk);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}" viewBox="-17 -11 34 37"><defs>${figDefs(p)}</defs>${figHead({ px }, p, l, false, 1)}</svg>`;
 }
+/* ---------- painted players: one illustration (front and back) cut into ten pieces that bend like the drawn rig ---------- */
+/* joints in the pixels of img/jugador/frente.png (the back view lines up with it) */
+const PJ = { neck: [186, 110], lsh: [99, 154], lel: [54, 266], lwr: [26, 332], rsh: [273, 154], rel: [319, 266], rwr: [348, 332],
+  lhip: [148, 372], lkn: [139, 484], lan: [125, 626], rhip: [225, 372], rkn: [235, 484], ran: [251, 626] };
+const PK = .299, PX0 = 186, PY0 = 4, PTOP = -5; /* picture pixels to figure units: head top at -5, boots at about 199 */
+const PU = (x, y) => [(x - PX0) * PK, PTOP + (y - PY0) * PK];
+const PART_IDS = ['torso', 'lua', 'lfa', 'rua', 'rfa', 'lth', 'lsn', 'rth', 'rsn'];
+/* each piece: pivot joint, end joint (sets its direction), parent piece and the radius (px) of parent picture it carries round the joint */
+const PBONE = { torso: [null, null, null, 0], lua: ['lsh', 'lel', 'torso', 22], lfa: ['lel', 'lwr', 'lua', 17], rua: ['rsh', 'rel', 'torso', 22], rfa: ['rel', 'rwr', 'rua', 17],
+  lth: ['lhip', 'lkn', 'torso', 26], lsn: ['lkn', 'lan', 'lth', 25], rth: ['rhip', 'rkn', 'torso', 26], rsn: ['rkn', 'ran', 'rth', 25] };
+const plen = (a, b) => Math.hypot(PJ[b][0] - PJ[a][0], PJ[b][1] - PJ[a][1]) * PK;
+/* resting angle of a piece in the picture, in the rig's terms (degrees away from the body, 0 = straight down) */
+const prest = (n, s) => { const [a, b] = PBONE[n], dx = PJ[b][0] - PJ[a][0], dy = PJ[b][1] - PJ[a][1]; return Math.atan2(s * dx, dy) * 180 / Math.PI; };
+const PAINT_G = {
+  hip: [PU(...PJ.lhip), PU(...PJ.rhip)], sh: [PU(...PJ.lsh), PU(...PJ.rsh)],
+  tl: [plen('lhip', 'lkn'), plen('rhip', 'rkn')], sl: [plen('lkn', 'lan'), plen('rkn', 'ran')],
+  al: [plen('lsh', 'lel'), plen('rsh', 'rel')], hy: [plen('lel', 'lwr'), plen('rel', 'rwr')]
+};
+PAINT_G.base = Math.max(PAINT_G.tl[0] + PAINT_G.sl[0], PAINT_G.tl[1] + PAINT_G.sl[1]);
+PAINT_G.boot = PAINT_G.sl;
+const PAINT = { ok: false, v: {}, cache: new Map() };
+const paintOn = () => PAINT.ok && S.av.style !== 'dibujo';
+function paintInit() {
+  const get = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  const px = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
+  const load = (v, f) => Promise.all([get('img/jugador/' + f + '.png'), get('img/jugador/' + f + '-mapa.png')]).then(([a, b]) => { PAINT.v[v] = { img: px(a), map: px(b) }; });
+  const all = Promise.all([load('F', 'frente'), load('B', 'espalda')]).then(() => { PAINT.ok = true; }).catch(() => {});
+  return Promise.race([all, new Promise(r => setTimeout(r, 2500))]);
+}
+const rgbOf = c => { const m = /^rgb\((\d+),(\d+),(\d+)\)/.exec(c); return m ? [+m[1], +m[2], +m[3]] : hexRGB(c); };
+const P_SKIN_REF = [176, 122, 79], P_HAIR_REF = [44, 36, 28];
+/* paints one kit, skin and hair onto the picture and cuts it into pieces; cached */
+function paintParts(view, o, inline) {
+  const V = PAINT.v[view]; if (!V) return null;
+  const t = o.t || { shirt: '#d52b1e', alt: '#ffffff', shorts: '#0a3a9c', socks: '#ffffff', pat: 'solid' };
+  const lk = Object.assign({ skin: AV_SKIN[3], hc: AV_HC[0][0] }, o.lk || {}), kp = !!o.keeper;
+  const gk = o.gk || t.gk || '#f2a516';
+  const shirt = kp ? gk : t.shirt, alt = kp ? shade(gk, .62) : (t.alt || '#ffffff'), pat = kp ? 'solid' : (t.pat || 'solid');
+  const shorts = kp ? '#1c2530' : (t.shorts || shirt), socks = kp ? gk : (t.socks || '#ffffff');
+  const B = bootsOf(lk), boots = o.boots || B[0];
+  const key = [view, shirt, alt, pat, shorts, socks, boots, lk.skin, lk.hc, inline ? 1 : 0].join('|');
+  let hit = PAINT.cache.get(key);
+  if (hit) { PAINT.cache.delete(key); PAINT.cache.set(key, hit); return hit; }
+  const W = V.img.width, H = V.img.height, src = V.img.data, mp = V.map.data, out = new Uint8ClampedArray(src);
+  const C = [null, rgbOf(shirt), rgbOf(shorts), rgbOf(socks), rgbOf(boots)], A = rgbOf(alt), WH = [250, 250, 250];
+  const T = rgbOf(lk.skin), sk = T.map((v, i) => v / P_SKIN_REF[i]), lum = (r, g, b) => .299 * r + .587 * g + .114 * b;
+  const LR = lum(...P_SKIN_REF), LT = lum(...T), dkK = Math.sqrt(LT / LR), hr = rgbOf(lk.hc).map((v, i) => Math.max(.35, v / P_HAIR_REF[i]));
+  const cx = PJ.neck[0];
+  for (let i = 0, n = W * H; i < n; i++) {
+    const j = i * 4; if (src[j + 3] === 0) continue;
+    const reg = Math.round(mp[j + 1] / 40), part = Math.round(mp[j] / 25);
+    const r = src[j], g = src[j + 1], b = src[j + 2];
+    if (reg >= 1 && reg <= 4) {
+      let col = C[reg];
+      if (reg === 1) {
+        const x = i % W, dx = x - cx;
+        if (pat === 'band') col = Math.abs(dx) < 13 ? A : Math.abs(dx) < 17 ? WH : col;
+        else if (pat === 'stripes' && part === 0) col = Math.floor((dx + 200 + 11) / 22) % 2 ? A : col;
+        else if (pat === 'sleeves' && part >= 1 && part <= 4) col = A;
+      }
+      const L = Math.min(1.1, Math.max(r, g, b) / 242), f = Math.pow(L, 1.7);
+      out[j] = col[0] * f; out[j + 1] = col[1] * f; out[j + 2] = col[2] * f;
+    } else if (reg === 5) { out[j] = r * hr[0]; out[j + 1] = g * hr[1]; out[j + 2] = b * hr[2]; }
+    else if (r > 30) {
+      /* new skin tone: half a straight colour ratio, half the tone scaled by brightness; dark details (eyes, brows) keep their own colour */
+      const L = lum(r, g, b), q = L / LR, dk = Math.min(1, Math.max(0, (L - 50) / 60));
+      out[j] = (.45 * r * sk[0] + .55 * T[0] * q) * dk + r * (1 - dk) * dkK;
+      out[j + 1] = (.45 * g * sk[1] + .55 * T[1] * q) * dk + g * (1 - dk) * dkK;
+      out[j + 2] = (.45 * b * sk[2] + .55 * T[2] * q) * dk + b * (1 - dk) * dkK;
+    }
+  }
+  /* cut the pieces: each one also carries a round patch of its parent at the joint (and the parent a patch of it,
+     except at the hips where the shorts sit on top), and every piece reaches 2 px into its neighbours, so no gap or hairline shows */
+  if (!V.lab) {
+    const lab = new Int8Array(W * H).fill(-1);
+    for (let i = 0; i < W * H; i++) if (src[i * 4 + 3] > 0) lab[i] = Math.round(mp[i * 4] / 25);
+    V.lab = lab;
+    V.masks = PART_IDS.map((name, id) => {
+      const m = new Uint8Array(W * H), bone = PBONE[name];
+      const kids = PART_IDS.map((n2, k) => [n2, k]).filter(([n2]) => PBONE[n2][2] === name && !/th$/.test(n2));
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x, l = lab[i]; if (l < 0) continue;
+        if (l === id) { m[i] = 1; continue; }
+        if (bone[0]) { const pv = PJ[bone[0]], pid = PART_IDS.indexOf(bone[2]); if (l === pid && (x - pv[0]) ** 2 + (y - pv[1]) ** 2 < bone[3] * bone[3]) { m[i] = 1; continue; } }
+        for (const [n2, k] of kids) { const pv = PJ[PBONE[n2][0]], r = PBONE[n2][3] * (/sn$/.test(n2) ? .5 : .9); if (l === k && (x - pv[0]) ** 2 + (y - pv[1]) ** 2 < r * r) { m[i] = 1; break; } }
+      }
+      /* grow 2 px (only over the figure) */
+      for (let pass = 0; pass < 2; pass++) {
+        const g = m.slice();
+        for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!m[i] && lab[i] >= 0 && (g[i - 1] || g[i + 1] || g[i - W] || g[i + W])) m[i] = 1; }
+      }
+      return m;
+    });
+  }
+  const parts = {};
+  PART_IDS.forEach((name, id) => {
+    const keep = V.masks[id];
+    if (!V.boxes) V.boxes = [];
+    if (!V.boxes[id]) {
+      let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (keep[y * W + x]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      V.boxes[id] = x1 < 0 ? null : [Math.max(0, x0 - 1), Math.max(0, y0 - 1), Math.min(W - 1, x1 + 1), Math.min(H - 1, y1 + 1)];
+    }
+    if (!V.boxes[id]) return;
+    const [x0, y0, x1, y1] = V.boxes[id];
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const ctx = cv.getContext('2d'), id2 = ctx.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y + y0) * W + x + x0; if (!keep[i]) continue;
+      const a = i * 4, b2 = (y * w + x) * 4;
+      id2.data[b2] = out[a]; id2.data[b2 + 1] = out[a + 1]; id2.data[b2 + 2] = out[a + 2]; id2.data[b2 + 3] = out[a + 3];
+    }
+    ctx.putImageData(id2, 0, 0);
+    let url = cv.toDataURL('image/png');
+    if (!inline) { try { const bin = atob(url.split(',')[1]), u8 = new Uint8Array(bin.length); for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k); url = URL.createObjectURL(new Blob([u8], { type: url.slice(5, url.indexOf(';')) })); } catch (e) {} }
+    parts[name] = { url, x: x0, y: y0, w, h };
+  });
+  PAINT.cache.set(key, parts);
+  if (PAINT.cache.size > 96) { const k0 = PAINT.cache.keys().next().value, old = PAINT.cache.get(k0); PAINT.cache.delete(k0); Object.values(old).forEach(q => { if (q.url.startsWith('blob:')) URL.revokeObjectURL(q.url); }); }
+  return parts;
+}
+function paintBody(o) {
+  const back = o.view === 'back', parts = paintParts(back ? 'B' : 'F', o, !!o.inline);
+  if (!parts) return null;
+  const t = o.t || {}, kp = !!o.keeper, P = poseOf(o.pose), G = PAINT_G;
+  if (o.flip) [['la', 'ra'], ['le', 're'], ['lt', 'rt'], ['lk', 'rk'], ['laf', 'raf'], ['lef', 'ref'], ['ltf', 'rtf'], ['lkf', 'rkf']].forEach(([a, b]) => { const v = P[a]; P[a] = P[b]; P[b] = v; });
+  const shirt = kp ? (o.gk || t.gk || '#f2a516') : (t.shirt || '#d52b1e');
+  const ink = !kp && (t.pat === 'stripes' || t.pat === 'band') ? '#ffffff' : lightCol(shirt) ? '#16222b' : '#ffffff';
+  const img = (name, s) => {
+    const q = parts[name]; if (!q) return '';
+    const b = PBONE[name], piv = PJ[b[0]], rot = f1(s * prest(name, s));
+    return `<image href="${q.url}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" transform="rotate(${rot}) scale(${PK}) translate(${-piv[0]} ${-piv[1]})"/>`;
+  };
+  const leg = s => {
+    const c = s < 0 ? 'l' : 'r', k = s < 0 ? 0 : 1, hp = G.hip[k];
+    return `<g class="j${c}t" transform="translate(${f1(hp[0])} ${f1(hp[1])}) rotate(${-s * P[c + 't']})"><g class="j${c}tf" transform="scale(1 ${P[c + 'tf']})">${img(c + 'th', s)}</g>`
+      + `<g class="j${c}k" transform="translate(0 ${f1(G.tl[k] * P[c + 'tf'])}) rotate(${-s * P[c + 'k']})"><g class="j${c}kf" transform="scale(1 ${P[c + 'kf']})">${img(c + 'sn', s)}</g><g class="j${c}b" transform="translate(0 ${f1(G.sl[k] * P[c + 'kf'])})"></g></g></g>`;
+  };
+  const arm = s => {
+    const c = s < 0 ? 'l' : 'r', k = s < 0 ? 0 : 1, sp = G.sh[k], gl = kp || o.glove;
+    let glove = '';
+    if (gl) { const gc = o.glove || '#f4f6f8', gd = smoothPath([[-4.6, -1.6], [4.6, -1.6], [5.8, 4], [6, 10], [4.8, 15.6], [0, 17.6], [-4.8, 15.8], [-6, 10], [-5.8, 4]]); glove = `<path d="${gd}" fill="${gc}"/><path d="${gd}" fill="url(#pgl)"/><path d="M-5.2 -1.4H5.2V3.6H-5.2Z" fill="${kp ? shade(shirt, .62) : '#2a3440'}" fill-opacity=".9"/><path d="M-2.8 7V15M0 7.4V16M2.8 7V15" stroke="#000" stroke-opacity=".18" stroke-width=".7"/>`; }
+    return `<g class="j${c}a" transform="translate(${f1(sp[0])} ${f1(sp[1])}) rotate(${-s * P[c + 'a']})"><g class="j${c}af" transform="scale(1 ${P[c + 'af']})">${img(c + 'ua', s)}</g>`
+      + `<g class="j${c}e" transform="translate(0 ${f1(G.al[k] * P[c + 'af'])}) rotate(${-s * P[c + 'e']})"><g class="j${c}ef" transform="scale(1 ${P[c + 'ef']})">${img(c + 'fa', s)}</g><g class="j${c}h" transform="translate(0 ${f1(G.hy[k] * P[c + 'ef'])})">${glove}</g></g></g>`;
+  };
+  const q = parts.torso;
+  let h = `<defs><linearGradient id="pgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs>`;
+  h += `<g class="jroot" data-p="1" transform="translate(${P.bx} ${f1(figDrop(P, G) + P.by)}) rotate(${P.rot} 0 100)">`;
+  if (o.glow) h += `<ellipse cx="0" cy="100" rx="50" ry="104" fill="none" stroke="#ffcc33" stroke-opacity=".7" stroke-width="4"/>`;
+  h += leg(-1) + leg(1);
+  h += `<image href="${q.url}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" transform="translate(0 ${PTOP}) scale(${PK}) translate(${-PX0} ${-PY0})"/>`;
+  const fam = `font-family="'Baloo 2',Nunito,Arial,sans-serif" font-weight="800" text-anchor="middle"`, edge = ink === '#ffffff' ? '#000' : '#fff';
+  if (back) {
+    if (o.name) h += `<text x="0" y="45" ${fam} font-size="5.8" letter-spacing=".4" fill="${ink}" fill-opacity=".95">${esc(String(o.name).toUpperCase())}</text>`;
+    if (o.num != null) h += `<text x="0" y="${o.name ? 71 : 68}" ${fam} font-size="24" fill="${ink}" fill-opacity=".95" stroke="${edge}" stroke-opacity=".2" stroke-width=".7">${o.num}</text>`;
+  } else {
+    if (!kp) { const c1 = t.pat === 'solid' || !t.pat ? (t.alt || '#ffffff') : (t.alt || '#ffffff'); h += `<path d="M6 42.4L9 41.2L12 42.4V45.4Q12 48.2 9 49.6Q6 48.2 6 45.4Z" fill="${c1}" stroke="#e8c15a" stroke-width=".55"/><path d="M7.4 43.4L9 42.8L10.6 43.4V45.2Q10.6 46.8 9 47.6Q7.4 46.8 7.4 45.2Z" fill="${shirt}"/>`; }
+    if (o.num != null) h += `<text x="0" y="64" ${fam} font-size="11" fill="${ink}" fill-opacity=".92" stroke="${edge}" stroke-opacity=".18" stroke-width=".5">${o.num}</text>`;
+  }
+  h += arm(-1) + arm(1) + '</g>';
+  return h;
+}
 const FIG_VB = '-46 -14 92 222';
 function figSVG(o, cls) {
   const sh = o.shadow === false ? '' : '<ellipse cx="0" cy="201" rx="24" ry="4.6" fill="#000" fill-opacity=".3"/>';
-  return `<svg class="${cls || 'fig'}" viewBox="${o.vb || FIG_VB}" aria-hidden="true">${sh}${figBody(o)}</svg>`;
+  return `<svg class="${cls || 'fig'}" viewBox="${o.vb || FIG_VB}"${paintOn() ? ' style="overflow:visible"' : ''} aria-hidden="true">${sh}${figBody(o)}</svg>`;
 }
 /* figure as a picture, for the canvas screens (title, my player, end of day, head-ball game) */
 const FIG_IMGS = new Map();
@@ -1428,12 +1595,12 @@ function figImg(svg, onload) {
   if (!ready && onload) im.addEventListener('load', onload, { once: true });
   return ready ? im : null;
 }
-const figPic = o => `<svg xmlns="http://www.w3.org/2000/svg" width="552" height="1392" viewBox="-46 -24 92 232"><ellipse cx="0" cy="201" rx="24" ry="4.6" fill="#000" fill-opacity=".3"/>${figBody(Object.assign({ p: 'ci' }, o))}</svg>`;
+const figPic = o => `<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1488" viewBox="-64 -40 128 248"><ellipse cx="0" cy="201" rx="24" ry="4.6" fill="#000" fill-opacity=".3"/>${figBody(Object.assign({ p: 'ci', inline: true }, o))}</svg>`;
 /* draws the picture with the feet at (x, foot) and the body figH pixels tall */
-function figDraw(c, im, x, foot, figH) { const s = figH / 204; c.drawImage(im, x - 46 * s, foot - 224 * s, 92 * s, 232 * s); }
+function figDraw(c, im, x, foot, figH) { const s = figH / 204; c.drawImage(im, x - 64 * s, foot - 240 * s, 128 * s, 248 * s); }
 const myFig = extra => { const t = myTeam(), lk = myLook(); return Object.assign({ t, lk, num: lk.num, glove: lk.gloves ? lk.gc : null }, extra || {}); };
 const FIG_BUST = '-25 -7 50 64';
-function figBust(t, lk, o) { return `<svg class="bust" viewBox="${FIG_BUST}" aria-hidden="true">${figBody(Object.assign({ t, lk, pose: 'stand' }, o || {}))}</svg>`; }
+function figBust(t, lk, o) { return `<svg class="bust" viewBox="${paintOn() ? '-28 -8 56 66' : FIG_BUST}" aria-hidden="true">${figBody(Object.assign({ t, lk, pose: 'stand' }, o || {}))}</svg>`; }
 /* ---------- movement: bendable players and a small animation clock ---------- */
 const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const ANIMS = new Set();
@@ -1489,18 +1656,20 @@ const f2 = v => Math.round(v * 100) / 100;
 function rigSet(el, q) {
   const r = rigOf(el); if (!r) return;
   const P = q.lt == null || q.ltf == null ? poseOf(q) : q, set = (els, v) => els.forEach(e => e.setAttribute('transform', v));
-  set([r.root], `translate(${f2(P.bx)} ${f2(figDrop(P) + P.by)}) rotate(${f2(P.rot)} 0 100)`);
+  const pg = r.root.hasAttribute('data-p') ? PAINT_G : null;
+  set([r.root], `translate(${f2(P.bx)} ${f2(figDrop(P, pg) + P.by)}) rotate(${f2(P.rot)} 0 100)`);
   [['l', -1], ['r', 1]].forEach(([c, s]) => {
-    set(r[c + 't'], `translate(${s * 7.6} 99) rotate(${f2(-s * P[c + 't'])})`);
+    const i = s < 0 ? 0 : 1, hp = pg ? pg.hip[i] : [s * 7.6, 99], sp = pg ? pg.sh[i] : [s * 16.2, 38.4];
+    set(r[c + 't'], `translate(${f2(hp[0])} ${f2(hp[1])}) rotate(${f2(-s * P[c + 't'])})`);
     set(r[c + 'tf'], `scale(1 ${f2(P[c + 'tf'])})`);
-    set(r[c + 'k'], `translate(0 ${f2(FIG_TL * P[c + 'tf'])}) rotate(${f2(-s * P[c + 'k'])})`);
+    set(r[c + 'k'], `translate(0 ${f2((pg ? pg.tl[i] : FIG_TL) * P[c + 'tf'])}) rotate(${f2(-s * P[c + 'k'])})`);
     set(r[c + 'kf'], `scale(1 ${f2(P[c + 'kf'])})`);
-    set(r[c + 'b'], `translate(0 ${f2((FIG_SL - 5) * P[c + 'kf'])})`);
-    set(r[c + 'a'], `translate(${s * 16.2} 38.4) rotate(${f2(-s * P[c + 'a'])})`);
+    set(r[c + 'b'], `translate(0 ${f2((pg ? pg.sl[i] : FIG_SL - 5) * P[c + 'kf'])})`);
+    set(r[c + 'a'], `translate(${f2(sp[0])} ${f2(sp[1])}) rotate(${f2(-s * P[c + 'a'])})`);
     set(r[c + 'af'], `scale(1 ${f2(P[c + 'af'])})`);
-    set(r[c + 'e'], `translate(0 ${f2(r.al * P[c + 'af'])}) rotate(${f2(-s * P[c + 'e'])})`);
+    set(r[c + 'e'], `translate(0 ${f2((pg ? pg.al[i] : r.al) * P[c + 'af'])}) rotate(${f2(-s * P[c + 'e'])})`);
     set(r[c + 'ef'], `scale(1 ${f2(P[c + 'ef'])})`);
-    set(r[c + 'h'], `translate(0 ${f2(r.hy * P[c + 'ef'])})`);
+    set(r[c + 'h'], `translate(0 ${f2((pg ? pg.hy[i] : r.hy) * P[c + 'ef'])})`);
   });
 }
 /* a gentle "alive" sway for players waiting: breathing, weight shift */
@@ -2112,6 +2281,8 @@ function renderAv() {
   const a = S.av, sw = (i, col, label, on) => `<button type="button" class="swb" data-i="${i}" style="--sw:${col}" aria-label="${label}" aria-pressed="${on}"></button>`;
   $('avSkin').innerHTML = AV_SKIN.map((c, i) => sw(i, c, 'Tono de piel ' + (i + 1), a.skin === i)).join('');
   $('avHc').innerHTML = AV_HC.map(([c, n], i) => sw(i, c, 'Pelo ' + n, a.hc === i)).join('');
+  $('avStyle').innerHTML = [['pintado', 'Pintado'], ['dibujo', 'Dibujo']].map(([id, n]) => `<button type="button" class="chip wd" data-s="${id}" aria-pressed="${a.style === id}">${n}</button>`).join('');
+  $('avHairH').hidden = $('avHair').hidden = paintOn();
   $('avHair').innerHTML = AV_HAIR.map(([id, n]) => `<button type="button" class="chip wd" data-h="${id}" aria-pressed="${a.hair === id}">${n}</button>`).join('');
   $('avGl').innerHTML = `<button type="button" class="swb none" data-i="-1" aria-pressed="${!a.gloves}">Sin guantes</button>` + AV_GLOVE.map(([c, n], i) => sw(i, c, 'Guantes ' + n, a.gloves && a.gc === i)).join('');
   $('avNum').textContent = a.num;
@@ -2125,6 +2296,7 @@ $('avBack').addEventListener('click', renderHome);
 $('avTeamBtn').addEventListener('click', () => $('setBtn').click());
 $('avSkin').addEventListener('click', e => { const b = e.target.closest('.swb'); if (!b) return; S.av.skin = Number(b.dataset.i); tick(); avChanged(); });
 $('avHc').addEventListener('click', e => { const b = e.target.closest('.swb'); if (!b) return; S.av.hc = Number(b.dataset.i); tick(); avChanged(); });
+$('avStyle').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.av.style = b.dataset.s; tick(); avChanged(); renderAvBar(); });
 $('avHair').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.av.hair = b.dataset.h; tick(); avChanged(); });
 $('avGl').addEventListener('click', e => { const b = e.target.closest('.swb'); if (!b) return; const i = Number(b.dataset.i); if (i < 0) S.av.gloves = false; else { S.av.gloves = true; S.av.gc = i; } tick(); avChanged(); });
 $('avMinus').addEventListener('click', () => { S.av.num = S.av.num <= 1 ? 99 : S.av.num - 1; tick(); avChanged(); });
@@ -4228,7 +4400,7 @@ $('gSay').addEventListener('click', () => say($('gHow').textContent));
 
 renderSound();
 renderHome();
-showTitle();
+paintInit().then(() => { renderHome(); showTitle(); });
 }
 </script>
 </body>
