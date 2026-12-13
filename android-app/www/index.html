@@ -593,6 +593,16 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
 .ttp svg{position:absolute;inset:-14%;width:128%;height:128%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
 .ttp.face::before{content:'';position:absolute;inset:-10%;border-radius:50%;box-shadow:0 0 0 4px #ffcc33;background:rgba(255,204,51,.18)}
 .ttp span{position:absolute;right:76%;top:50%;transform:translateY(-50%);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+/* round 15: movement driven frame by frame */
+#sBall,#sKeeper,#sKicker,#sBSh,#sKSh{transition:none!important}
+.fkball,.fkkeep{transition:none!important}
+.fkkeep{transform-origin:50% 56%}
+.fkwall svg{transform-origin:50% 100%}
+.pp.pass{transform:none!important;outline:none!important}
+.pp.pass span{background:#ffcc33;color:#1a1a12}
+.passbox{position:relative}
+.pball{position:absolute;left:0;top:0;width:16px;height:16px;margin:-14px 0 0 -8px;pointer-events:none;z-index:2;display:none}
+.pball svg{width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -1137,19 +1147,27 @@ const FIG_POSE = {
   cheer: { la: 152, le: -18, ra: 152, re: -18, lt: 7, lk: -2, rt: 7, rk: -2 },
   kick: { la: 52, le: -14, ra: 22, re: -20, lt: 5, lk: -2, rt: 10, rk: 128 },
   run: { la: 34, le: -50, ra: 8, re: -62, lt: 2, lk: -4, rt: 14, rk: -30 },
-  juggle: { la: 36, le: -26, ra: 30, re: -22, lt: 3, lk: -1, rt: 10, rk: -4, lift: 1 }
+  juggle: { la: 36, le: -26, ra: 30, re: -22, lt: 3, lk: -1, rt: 10, rk: -4, rtf: .5 }
 };
 const FIG_HAIR = ['corto', 'rapado', 'rulos', 'corto', 'largo', 'rapado'];
 const figLook = seed => { const r = mulberry(hash(String(seed))); return { skin: AV_SKIN[Math.floor(r() * AV_SKIN.length)], hair: FIG_HAIR[Math.floor(r() * FIG_HAIR.length)], hc: AV_HC[Math.floor(r() * 5)][0], beard: r() < .3 }; };
 let figN = 0;
+/* pose helpers: f = how much of the limb faces the screen (1 = all, smaller = pointing toward or away from us) */
+const POSE0 = { laf: 1, lef: 1, raf: 1, ref: 1, ltf: 1, lkf: 1, rtf: 1, rkf: 1, bx: 0, by: 0, rot: 0 };
+const poseOf = q => Object.assign({}, FIG_POSE.stand, POSE0, typeof q === 'string' ? FIG_POSE[q] : q || {});
+const FIG_TL = 47, FIG_SL = 46;
+function figDrop(P) {
+  const r = a => a * Math.PI / 180, e = (t, k, tf, kf) => FIG_TL * tf * Math.cos(r(t)) + FIG_SL * kf * Math.cos(r(t + k));
+  return 93 - Math.max(e(P.lt, P.lk, P.ltf, P.lkf), e(P.rt, P.rk, P.rtf, P.rkf));
+}
 function figPart(d, fill, p, extra) { return `<path d="${d}" fill="${fill}"${extra || ''}/><path d="${d}" fill="url(#${p}sh)"/>`; }
 function figCap(len, w1, w2) { const a = w1 / 2, b = w2 / 2; return `M${-a} 0C${-a} ${-a * 1.25} ${a} ${-a * 1.25} ${a} 0L${b} ${len}C${b} ${len + b * 1.2} ${-b} ${len + b * 1.2} ${-b} ${len}Z`; }
 /* o: { t: kit, lk: look, num, name, view: 'front'|'back', pose, keeper, gk, hs: head size, px: eyes look sideways (-1..1), boots, shadow, glow } */
 function figBody(o) {
   const p = o.p || ('fg' + (figN++)), t = o.t || { shirt: '#d52b1e', alt: '#ffffff', shorts: '#0a3a9c', socks: '#ffffff', pat: 'solid' };
   const lk = Object.assign({ skin: '#d9a679', hair: 'corto', hc: '#2b1d14' }, o.lk || {});
-  const P = Object.assign({}, FIG_POSE.stand, typeof o.pose === 'string' ? FIG_POSE[o.pose] : o.pose || {});
-  if (o.flip) [['la', 'ra'], ['le', 're'], ['lt', 'rt'], ['lk', 'rk']].forEach(([a, b]) => { const v = P[a]; P[a] = P[b]; P[b] = v; });
+  const P = poseOf(o.pose);
+  if (o.flip) [['la', 'ra'], ['le', 're'], ['lt', 'rt'], ['lk', 'rk'], ['laf', 'raf'], ['lef', 'ref'], ['ltf', 'rtf'], ['lkf', 'rkf']].forEach(([a, b]) => { const v = P[a]; P[a] = P[b]; P[b] = v; });
   const back = o.view === 'back', kp = !!o.keeper, hs = o.hs || 1;
   const shirt = kp ? (o.gk || t.gk || '#f2a516') : t.shirt, alt = kp ? shade(o.gk || t.gk || '#f2a516', .62) : (t.alt || '#ffffff');
   const shorts = kp ? '#1c2530' : (t.shorts || shirt), socks = kp ? (o.gk || t.gk || '#f2a516') : (t.socks || '#ffffff');
@@ -1163,35 +1181,35 @@ function figBody(o) {
 <clipPath id="${p}tc"><path d="M-6.6 30C-11 31.2-16.4 32.6-18.8 36.4L-17.6 60C-15.6 74-14.6 85-15 97H15C14.6 85 15.6 74 17.6 60L18.8 36.4C16.4 32.6 11 31.2 6.6 30Q0 35-6.6 30Z"/></clipPath></defs>`;
   /* legs: knee bend lowers the hips so the feet stay on the ground */
   const TL = 47, SL = 46, rad = a => a * Math.PI / 180;
-  const ext = (tA, kA, lift) => (lift ? TL * .5 : TL * Math.cos(rad(tA))) + SL * Math.cos(rad(tA + kA));
-  const lL = o.flip ? P.lift : 0, lR = o.flip ? 0 : P.lift;
-  const drop = 93 - Math.max(ext(P.lt, P.lk, lL), ext(P.rt, P.rk, lR));
-  const leg = (s, tA, kA, lift) => {
-    const tl = lift ? TL * .5 : TL;
-    let g = `<g transform="translate(${s * 7.6} 99) rotate(${S2(s, tA)})">`;
-    g += figPart(figCap(tl, 13.5, 9.6), skin, p);
-    g += `<g transform="translate(0 ${tl}) rotate(${S2(s, kA)})">`;
+  const drop = figDrop(P);
+  const leg = s => {
+    const c = s < 0 ? 'l' : 'r', tA = P[c + 't'], kA = P[c + 'k'], tf = P[c + 'tf'], kf = P[c + 'kf'];
+    let g = `<g class="j${c}t" transform="translate(${s * 7.6} 99) rotate(${S2(s, tA)})"><g class="j${c}tf" transform="scale(1 ${tf})">`;
+    g += figPart(figCap(TL, 13.5, 9.6), skin, p) + '</g>';
+    g += `<g class="j${c}k" transform="translate(0 ${TL * tf}) rotate(${S2(s, kA)})"><g class="j${c}kf" transform="scale(1 ${kf})">`;
     g += figPart(figCap(SL - 6, 9.6, 6.4), skin, p);
-    g += figPart(`M-5 7C-5.4 18-4.4 30-3.6 ${SL - 5}H3.6C4.4 30 5.4 18 5 7Z`, socks, p) + `<path d="M-5 7H5V10.5H-5Z" fill="#000" fill-opacity=".14"/><path d="M-5.2 15.5H5.2" stroke="${shade(socks, .78)}" stroke-width="1.3"/>`;
-    g += `<g transform="translate(0 ${SL - 5})">` + figPart(back ? 'M-4.8 0H4.8Q6 4 5 8H-5Q-6 4-4.8 0Z' : 'M-4.6 0H4.6Q7 3.2 6.2 7.6Q0 9.4-6.2 7.6Q-7 3.2-4.6 0Z', boots, p) + `<path d="${back ? 'M-5 6.6H5' : 'M-6 7H6'}" stroke="#fff" stroke-opacity=".5" stroke-width=".9"/>${back ? '' : `<path d="M${-s * 4} 2.2L${s * 1} 5.6" stroke="#fff" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>`}</g>`;
+    g += figPart(`M-5 7C-5.4 18-4.4 30-3.6 ${SL - 5}H3.6C4.4 30 5.4 18 5 7Z`, socks, p) + `<path d="M-5 7H5V10.5H-5Z" fill="#000" fill-opacity=".14"/><path d="M-5.2 15.5H5.2" stroke="${shade(socks, .78)}" stroke-width="1.3"/></g>`;
+    g += `<g class="j${c}b" transform="translate(0 ${(SL - 5) * kf})">` + figPart(back ? 'M-4.8 0H4.8Q6 4 5 8H-5Q-6 4-4.8 0Z' : 'M-4.6 0H4.6Q7 3.2 6.2 7.6Q0 9.4-6.2 7.6Q-7 3.2-4.6 0Z', boots, p) + `<path d="${back ? 'M-5 6.6H5' : 'M-6 7H6'}" stroke="#fff" stroke-opacity=".5" stroke-width=".9"/>${back ? '' : `<path d="M${-s * 4} 2.2L${s * 1} 5.6" stroke="#fff" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>`}</g>`;
     return g + '</g></g>';
   };
-  const arm = (s, aA, eA) => {
-    let g = `<g transform="translate(${s * 16.2} 38.4) rotate(${S2(s, aA)})">`;
-    g += figPart(figCap(longSl ? 31 : 30, 10.4, 8), longSl ? sleeveCol : skin, p);
-    g += `<g transform="translate(0 ${longSl ? 31 : 30}) rotate(${S2(s, eA)})">`;
-    g += figPart(figCap(25, 8, 6.2), longSl ? sleeveCol : skin, p);
-    if (kp || o.glove) g += `<g transform="translate(0 27)">${figPart('M-5 -2H5L6 7C6 12 3 14 0 14C-3 14-6 12-6 7Z', o.glove || '#f4f6f8', p)}<path d="M-5.4 -1H5.4V2.6H-5.4Z" fill="${shirt}"/><path d="M-3 4V11M0 4.4V12M3 4V11" stroke="#9aa6b0" stroke-width=".7"/></g>`;
-    else g += `<g transform="translate(0 28)">${figPart('M-3.1 -2C-3.8 3-3.6 6.8 0 8.4C3.6 6.8 3.8 3 3.1 -2Z', skin, p)}<path d="M${-s * 3.2} 0Q${-s * 4.6} 2.8 ${-s * 3} 5" stroke="${skD}" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`;
-    g += '</g>';
-    if (!longSl) g += figPart('M-5.9 0C-5.9-5 5.9-5 5.9 0L5.6 14.6Q0 16.2-5.6 14.6Z', sleeveCol, p) + `<path d="M-5.8 13.4Q0 15.2 5.8 13.4" stroke="${alt}" stroke-width="1.5" fill="none"/>`;
+  const AL = longSl ? 31 : 30, HY = kp || o.glove ? 27 : 28;
+  const arm = s => {
+    const c = s < 0 ? 'l' : 'r', aA = P[c + 'a'], eA = P[c + 'e'], af = P[c + 'af'], ef = P[c + 'ef'];
+    let g = `<g class="j${c}a" transform="translate(${s * 16.2} 38.4) rotate(${S2(s, aA)})"><g class="j${c}af" transform="scale(1 ${af})">`;
+    g += figPart(figCap(AL, 10.4, 8), longSl ? sleeveCol : skin, p) + '</g>';
+    g += `<g class="j${c}e" transform="translate(0 ${AL * af}) rotate(${S2(s, eA)})"><g class="j${c}ef" transform="scale(1 ${ef})">`;
+    g += figPart(figCap(25, 8, 6.2), longSl ? sleeveCol : skin, p) + `</g><g class="j${c}h" transform="translate(0 ${HY * ef})">`;
+    if (kp || o.glove) g += `${figPart('M-5 -2H5L6 7C6 12 3 14 0 14C-3 14-6 12-6 7Z', o.glove || '#f4f6f8', p)}<path d="M-5.4 -1H5.4V2.6H-5.4Z" fill="${shirt}"/><path d="M-3 4V11M0 4.4V12M3 4V11" stroke="#9aa6b0" stroke-width=".7"/>`;
+    else g += `${figPart('M-3.1 -2C-3.8 3-3.6 6.8 0 8.4C3.6 6.8 3.8 3 3.1 -2Z', skin, p)}<path d="M${-s * 3.2} 0Q${-s * 4.6} 2.8 ${-s * 3} 5" stroke="${skD}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    g += '</g></g>';
+    if (!longSl) g += `<g class="j${c}af" transform="scale(1 ${af})">` + figPart('M-5.9 0C-5.9-5 5.9-5 5.9 0L5.6 14.6Q0 16.2-5.6 14.6Z', sleeveCol, p) + `<path d="M-5.8 13.4Q0 15.2 5.8 13.4" stroke="${alt}" stroke-width="1.5" fill="none"/></g>`;
     return g + '</g>';
   };
-  h += `<g transform="translate(0 ${drop.toFixed(2)})">`;
+  h += `<g class="jroot" data-al="${AL}" data-hy="${HY}" transform="translate(${P.bx} ${(drop + P.by).toFixed(2)}) rotate(${P.rot} 0 100)">`;
   if (o.glow) h += `<ellipse cx="0" cy="105" rx="44" ry="98" fill="none" stroke="#ffcc33" stroke-opacity=".7" stroke-width="4"/>`;
   /* long hair behind the head */
   if (lk.hair === 'largo') h += `<g transform="translate(0 30) scale(${hs}) translate(0 -30)"><path d="M-12 8C-14 22-14 32-10 37H10C14 32 14 22 12 8Z" fill="${hc}"/><path d="M-12 8C-14 22-14 32-10 37H10C14 32 14 22 12 8Z" fill="url(#${p}sh)"/></g>`;
-  h += leg(-1, P.lt, P.lk, lL) + leg(1, P.rt, P.rk, lR);
+  h += leg(-1) + leg(1);
   /* shorts */
   h += figPart('M-15.5 92H15.5L18.6 119Q10 122 1.6 119.6L0 109L-1.6 119.6Q-10 122-18.6 119Z', shorts, p);
   h += `<path d="M-18.4 116.6Q-10 119.4-2 117.4M18.4 116.6Q10 119.4 2 117.4" stroke="${kp ? '#3a4652' : t.pat === 'solid' ? alt : '#ffffff'}" stroke-opacity=".75" stroke-width="1.3" fill="none"/><path d="M-15.5 92H15.5V95.2H-15.5Z" fill="#000" fill-opacity=".18"/>`;
@@ -1213,7 +1231,7 @@ function figBody(o) {
     if (!kp) h += `<path d="M7.4 44.5l2.6-1.4 2.6 1.4v2.6q0 2.4-2.6 3.6q-2.6-1.2-2.6-3.6z" fill="${ink}" fill-opacity=".85"/>`;
     if (o.num != null) h += `<text x="0" y="66" text-anchor="middle" font-family="Baloo 2,Nunito,system-ui,sans-serif" font-weight="800" font-size="12" fill="${ink}">${o.num}</text>`;
   }
-  h += arm(-1, P.la, P.le) + arm(1, P.ra, P.re);
+  h += arm(-1) + arm(1);
   h += figHead(o, p, lk, back, hs) + '</g>';
   return h;
 }
@@ -1285,6 +1303,106 @@ function figDraw(c, im, x, foot, figH) { const s = figH / 204; c.drawImage(im, x
 const myFig = extra => { const t = myTeam(), lk = myLook(); return Object.assign({ t, lk, num: lk.num, glove: lk.gloves ? lk.gc : null }, extra || {}); };
 const FIG_BUST = '-25 -7 50 64';
 function figBust(t, lk, o) { return `<svg class="bust" viewBox="${FIG_BUST}" aria-hidden="true">${figBody(Object.assign({ t, lk, pose: 'stand' }, o || {}))}</svg>`; }
+/* ---------- movement: bendable players and a small animation clock ---------- */
+const RM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const ANIMS = new Set();
+let animOn = false;
+/* runs fn(k, ms) every frame for dur ms (k goes 0..1); dur Infinity keeps going until stopped */
+function anim(tag, dur, fn, done) {
+  const a = { tag, dur, fn, done, t0: null };
+  ANIMS.add(a);
+  if (!animOn) { animOn = true; requestAnimationFrame(animStep); }
+  return a;
+}
+function animStop(tag) { ANIMS.forEach(a => { if (!tag || a.tag === tag) ANIMS.delete(a); }); }
+function animStep(now) {
+  ANIMS.forEach(a => {
+    if (!ANIMS.has(a)) return;
+    if (a.t0 == null) a.t0 = now;
+    const ms = now - a.t0, k = a.dur > 0 ? Math.min(1, ms / a.dur) : 1;
+    try { if (a.fn(k, ms) === false) { ANIMS.delete(a); return; } } catch (e) { ANIMS.delete(a); return; }
+    if (k >= 1) { ANIMS.delete(a); if (a.done) a.done(); }
+  });
+  if (ANIMS.size) requestAnimationFrame(animStep); else animOn = false;
+}
+const lerp = (a, b, u) => a + (b - a) * u;
+const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+const easeOut = u => 1 - Math.pow(1 - u, 2.2);
+const clamp01 = u => Math.max(0, Math.min(1, u));
+const RIG_KEYS = Object.keys(poseOf('stand'));
+function poseMix(A, B, u) { const o = {}; RIG_KEYS.forEach(k => { o[k] = A[k] + (B[k] - A[k]) * u; }); return o; }
+/* smooth path through key poses: keys = [[time, pose], ...] */
+function poseTrack(keys) {
+  const K = keys.map(([t, q]) => [t, poseOf(q)]);
+  return t => {
+    if (t <= K[0][0]) return K[0][1];
+    const n = K.length - 1;
+    if (t >= K[n][0]) return K[n][1];
+    let i = 0; while (K[i + 1][0] < t) i++;
+    const u = (t - K[i][0]) / (K[i + 1][0] - K[i][0]), p0 = K[Math.max(0, i - 1)][1], p1 = K[i][1], p2 = K[i + 1][1], p3 = K[Math.min(n, i + 2)][1];
+    const u2 = u * u, u3 = u2 * u, o = {};
+    RIG_KEYS.forEach(k => { o[k] = .5 * (2 * p1[k] + (p2[k] - p0[k]) * u + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u2 + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * u3); });
+    return o;
+  };
+}
+/* the joints of one drawn player (the element that holds it) */
+function rigOf(el) {
+  if (el.__rig && el.__rig.root.isConnected) return el.__rig;
+  const root = el.querySelector('.jroot'); if (!root) return null;
+  const r = { root, al: Number(root.getAttribute('data-al')) || 30, hy: Number(root.getAttribute('data-hy')) || 28 };
+  ['l', 'r'].forEach(c => ['t', 'tf', 'k', 'kf', 'b', 'a', 'af', 'e', 'ef', 'h'].forEach(j => { r[c + j] = Array.from(root.querySelectorAll('.j' + c + j)); }));
+  el.__rig = r;
+  return r;
+}
+const f2 = v => Math.round(v * 100) / 100;
+function rigSet(el, q) {
+  const r = rigOf(el); if (!r) return;
+  const P = q.lt == null || q.ltf == null ? poseOf(q) : q, set = (els, v) => els.forEach(e => e.setAttribute('transform', v));
+  set([r.root], `translate(${f2(P.bx)} ${f2(figDrop(P) + P.by)}) rotate(${f2(P.rot)} 0 100)`);
+  [['l', -1], ['r', 1]].forEach(([c, s]) => {
+    set(r[c + 't'], `translate(${s * 7.6} 99) rotate(${f2(-s * P[c + 't'])})`);
+    set(r[c + 'tf'], `scale(1 ${f2(P[c + 'tf'])})`);
+    set(r[c + 'k'], `translate(0 ${f2(FIG_TL * P[c + 'tf'])}) rotate(${f2(-s * P[c + 'k'])})`);
+    set(r[c + 'kf'], `scale(1 ${f2(P[c + 'kf'])})`);
+    set(r[c + 'b'], `translate(0 ${f2((FIG_SL - 5) * P[c + 'kf'])})`);
+    set(r[c + 'a'], `translate(${s * 16.2} 38.4) rotate(${f2(-s * P[c + 'a'])})`);
+    set(r[c + 'af'], `scale(1 ${f2(P[c + 'af'])})`);
+    set(r[c + 'e'], `translate(0 ${f2(r.al * P[c + 'af'])}) rotate(${f2(-s * P[c + 'e'])})`);
+    set(r[c + 'ef'], `scale(1 ${f2(P[c + 'ef'])})`);
+    set(r[c + 'h'], `translate(0 ${f2(r.hy * P[c + 'ef'])})`);
+  });
+}
+/* a gentle "alive" sway for players waiting: breathing, weight shift */
+function idlePose(base, ms, seed, amt) {
+  const P = poseOf(base), a = amt == null ? 1 : amt, w = ms / 1000 + (seed || 0);
+  const b = Math.sin(w * 2.1), sw = Math.sin(w * 1.15);
+  P.by += .9 * a * b; P.bx += 1.1 * a * sw; P.rot += .8 * a * sw;
+  P.la += 2.2 * a * b; P.ra += 2.2 * a * Math.sin(w * 2.1 + .6); P.le -= 2 * a * b; P.re -= 2 * a * b;
+  return P;
+}
+/* back-view running: legs and arms swing toward and away from us, so they get shorter on screen */
+function runBack(ph, amp) {
+  const P = poseOf({ la: 16, le: -24, ra: 16, re: -24, lt: 4, lk: -4, rt: 4, rk: -4 }), T = 2 * Math.PI;
+  [['l', 0], ['r', .5]].forEach(([c, o]) => {
+    const x = Math.sin(T * (ph + o)), sw = Math.max(0, x), st = Math.max(0, -x);
+    P[c + 'tf'] = 1 - .26 * amp * sw; P[c + 'kf'] = 1 - .58 * amp * Math.pow(sw, .8);
+    P[c + 'k'] = -4 - 10 * amp * sw; P[c + 't'] = 4 + 3 * amp * sw - 2 * st;
+    const ac = c === 'l' ? 'r' : 'l';
+    P[ac + 'af'] = 1 - .2 * amp * sw; P[ac + 'ef'] = .95 - .45 * amp * sw; P[ac + 'e'] = -24 - 26 * amp * sw; P[ac + 'a'] = 16 + 8 * amp * sw;
+  });
+  P.by = -2.4 * amp * Math.abs(Math.cos(T * ph)); P.rot = 2.6 * amp * Math.sin(T * ph);
+  return P;
+}
+/* front-view stepping on the spot or sideways (keeper shuffle, juggler) */
+function stepFront(ph, amp) {
+  const P = poseOf({ la: 18, le: -26, ra: 18, re: -26, lt: 6, lk: -8, rt: 6, rk: -8 }), T = 2 * Math.PI;
+  [['l', 0], ['r', .5]].forEach(([c, o]) => {
+    const sw = Math.max(0, Math.sin(T * (ph + o)));
+    P[c + 'tf'] = 1 - .2 * amp * sw; P[c + 'k'] = -8 - 8 * amp * sw; P[c + 't'] = 6 + 4 * amp * sw;
+  });
+  P.by = -1.2 * amp * Math.abs(Math.cos(T * ph)); P.rot = 1.6 * amp * Math.sin(T * ph);
+  return P;
+}
 
 /* ---------- player cards (album) ---------- */
 const CARD_SHAPE = 'M30 22Q100 2 170 22Q176 30 186 32V210Q186 236 100 288Q14 236 14 210V32Q24 30 30 22Z';
@@ -1995,34 +2113,128 @@ function drawCrowd(t) {
 }
 function dressKicker(t, lk) {
   const L = Object.assign(figLook((t.id || 'k') + 'kick'), lk || {}), num = L.num != null ? L.num : 9, name = lk && lk.tag ? lk.tag : '';
-  const f = pose => `<g transform="scale(.36) translate(0 -125)">${figBody({ t, lk: L, view: 'back', num, name, pose })}</g>`;
-  $('sKickFig').innerHTML = `<ellipse cx="1" cy="27" rx="15" ry="3.4" fill="#000" fill-opacity=".28"/><g class="fstand">${f('relax')}</g><g class="fkick">${f('kick')}</g>`;
+  $('sKickFig').innerHTML = `<ellipse cx="1" cy="27" rx="15" ry="3.4" fill="#000" fill-opacity=".28"/><g transform="scale(.36) translate(0 -125)">${figBody({ t, lk: L, view: 'back', num, name, pose: 'relax' })}</g>`;
 }
 function dressKeeper(t, lk, gk, glove) {
-  const f = pose => `<g transform="scale(.33) translate(0 -110)">${figBody({ t, lk, keeper: true, gk, glove, num: 1, pose })}</g>`;
-  $('sKeepFig').innerHTML = `<g class="fready">${f('ready')}</g><g class="fdive">${f('dive')}</g>`;
+  $('sKeepFig').innerHTML = `<g transform="scale(.33) translate(0 -110)">${figBody({ t, lk, keeper: true, gk, glove, num: 1, pose: 'ready' })}</g>`;
 }
-const HOME = { b: 'translate(200px,226px) scale(1) rotate(0deg)', k: 'translate(200px,134px) rotate(0deg)', p: 'translate(164px,230px)' };
+/* where things stand: the kicker a few steps back and to the left, as in a real penalty */
+const KICK0 = { x: 140, f: 258, s: 1 }, KICK1 = { x: 182, f: 239, s: .9 };
 const GOALP = { L: [112, 92], R: [288, 92], C: [200, 80] };
 const SAVEP = { L: [124, 110], R: [276, 110], C: [200, 116] };
-const KEEP = { L: 'translate(128px,128px) rotate(-68deg)', R: 'translate(272px,128px) rotate(68deg)', C: 'translate(200px,128px) rotate(0deg)' };
+const SHOT_MS = RM ? 450 : 1650;
+const sKickAt = (x, f, s) => { $('sKicker').style.transform = `translate(${f2(x)}px,${f2(f - 27 * s)}px) scale(${f2(s)})`; };
+const sKeepAt = (x, y, r) => { $('sKeeper').style.transform = `translate(${f2(x)}px,${f2(y)}px) rotate(${f2(r)}deg)`; };
+const sBallAt = (x, y, s, r) => { $('sBall').style.transform = `translate(${f2(x)}px,${f2(y)}px) scale(${f2(s)}) rotate(${f2(r)}deg)`; };
+const sBShAt = (x, y, s) => { $('sBSh').style.transform = `translate(${f2(x)}px,${f2(y)}px) scale(${f2(s)})`; };
+const sKShAt = (x, sx) => { $('sKSh').style.transform = `translate(${f2(x)}px,166px) scale(${f2(sx)},1)`; };
+const K_READY = { la: 44, le: -44, ra: 44, re: -44, lt: 17, lk: -21, rt: 17, rk: -21 };
 function sceneReset() {
-  const els = [$('sBall'), $('sKeeper'), $('sKicker'), $('sBSh'), $('sKSh')];
-  els.forEach(e => e.classList.add('snap'));
-  $('sBall').style.transform = HOME.b; $('sKeeper').style.transform = HOME.k; $('sKicker').style.transform = HOME.p;
-  $('sBSh').style.transform = 'translate(201px,237px) scale(1)'; $('sKSh').style.transform = 'translate(200px,166px) scale(1)';
-  $('sScene').classList.remove('cheer'); $('sKicker').classList.remove('kicking'); $('sKeeper').classList.remove('diving');
-  void $('sBall').getBoundingClientRect();
-  els.forEach(e => e.classList.remove('snap'));
+  animStop('scene');
+  sKickAt(KICK0.x, KICK0.f, KICK0.s); sKeepAt(200, 134, 0); sBallAt(200, 226, 1, 0); sBShAt(201, 237, 1); sKShAt(200, 1);
+  $('sBall').style.opacity = 1;
+  $('sScene').classList.remove('cheer');
+  rigSet($('sKickFig'), 'relax'); rigSet($('sKeepFig'), K_READY);
   $('sBanner').hidden = true;
+  if (!RM) anim('scene', Infinity, (k, ms) => {
+    if (!$('sKickFig') || !$('sKickFig').isConnected) return false;
+    rigSet($('sKickFig'), idlePose('relax', ms, 0, .8));
+    const q = idlePose(K_READY, ms * 1.6, 2, 1.2); q.bx += 1.6 * Math.sin(ms / 420); rigSet($('sKeepFig'), q);
+  });
 }
-function shoot(ballSide, keeperSide, saved) {
+/* the kick, seen from behind: plant the left foot, swing the right leg back, strike, follow through */
+const KICK_KEYS = [
+  [0, { la: 40, le: -18, ra: 22, re: -26, lt: 5, lk: -9, rt: 5, rk: 70, rkf: .62, rtf: .94, rot: -3, by: 1 }],
+  [.22, { la: 68, le: -12, ra: 30, re: -30, raf: .9, lt: 6, lk: -12, rt: 9, rtf: .86, rk: 160, rkf: .42, rot: -8, by: 2 }],
+  [.45, { la: 76, le: -10, ra: 22, re: -20, lt: 6, lk: -10, rt: -5, rtf: .96, rk: -3, rkf: .9, rot: -11, by: 1 }],
+  [.66, { la: 60, le: -14, ra: 32, re: -42, raf: .85, lt: 4, lk: -4, rt: -6, rtf: .3, rk: 0, rkf: .26, rot: -6, by: -1.5 }],
+  [1, { la: 14, le: -16, ra: 10, re: -10, lt: 4, lk: -2, rt: 2, rk: -1, rot: 0, by: 0 }]
+];
+const KICKER_HAPPY = { la: 150, le: -16, ra: 150, re: -16, lt: 6, lk: -3, rt: 6, rk: -3 };
+const KICKER_SAD = { la: 112, le: -152, ra: 112, re: -152, lt: 3, lk: -1, rt: 3, rk: -1 };
+/* keeper, seen from the front: crouch, push off one leg, fly with arms stretched, land */
+function diveKeys(d, far) {
+  const n = d < 0 ? 'l' : 'r', o = d < 0 ? 'r' : 'l', P = (a, b) => { const q = {}; Object.keys(a).forEach(k => { q[k.replace('N', n).replace('O', o)] = a[k]; }); return Object.assign(q, b || {}); };
+  return [
+    [0, Object.assign({}, K_READY, { lt: 20, lk: -30, rt: 20, rk: -30 })],
+    [.22, P({ Na: 100, Ne: -20, Oa: 84, Oe: -30, Nt: 26, Nk: -40, Ot: 14, Ok: -8 })],
+    [.58, P({ Na: far ? 172 : 152, Ne: 2, Oa: far ? 168 : 146, Oe: 0, Nt: 6, Nk: -2, Ot: 24, Ok: -16 })],
+    [1, P({ Na: 164, Ne: -12, Oa: 158, Oe: -14, Nt: 4, Nk: -4, Ot: 14, Ok: -22 })]
+  ];
+}
+function shoot(ballSide, keeperSide, saved, kickerWins) {
+  animStop('scene');
+  const kf = $('sKickFig'), gf = $('sKeepFig'), TS = RM ? .25 : 1;
+  const RUN = 720 * TS, KICK = 700 * TS, HIT = RUN + .45 * KICK, FLY = 480 * TS, END = HIT + FLY;
   const p = saved ? SAVEP[ballSide] : GOALP[ballSide];
-  $('sKicker').style.transform = 'translate(178px,229px)'; $('sKicker').classList.add('kicking'); $('sKeeper').classList.toggle('diving', keeperSide !== 'C');
-  $('sBall').style.transform = `translate(${p[0]}px,${p[1]}px) scale(${saved ? .7 : .6}) rotate(540deg)`;
-  $('sKeeper').style.transform = KEEP[keeperSide];
-  $('sBSh').style.transform = `translate(${p[0] + 3}px,${saved ? 167 : 163}px) scale(${saved ? .6 : .5})`;
-  $('sKSh').style.transform = `translate(${{ L: 124, R: 276, C: 200 }[keeperSide]}px,167px) scale(${keeperSide === 'C' ? 1 : 1.9},1)`;
+  const kick = poseTrack(KICK_KEYS.map(([u, q]) => [u, q]));
+  const d = keeperSide === 'L' ? -1 : keeperSide === 'R' ? 1 : 0;
+  /* where the keeper's gloves must be: at the ball when he saves it, at the same height on his side when he guesses */
+  const reach = saved ? p : [d < 0 ? 124 : 276, 110];
+  const far = Math.abs(reach[0] - 200) > 50, rEnd = d * (far ? 76 : 62), L = 45.5;
+  const pk = [reach[0] - L * Math.sin(rEnd * Math.PI / 180), reach[1] + L * Math.cos(rEnd * Math.PI / 180)];
+  const dive = d ? poseTrack(diveKeys(d, far)) : null;
+  const D0 = HIT + 40 * TS, D1 = END + 20 * TS, FALL = 360 * TS;
+  let ballDone = false;
+  anim('scene', END + 1400 * TS, (k, ms) => {
+    if (!kf.isConnected) return false;
+    /* kicker */
+    if (ms < RUN) {
+      const u = ms / RUN, m = ease(u);
+      sKickAt(lerp(KICK0.x, KICK1.x, m), lerp(KICK0.f, KICK1.f, m), lerp(KICK0.s, KICK1.s, m));
+      const ph = (ms / (360 * TS)) % 1, amp = .55 + .45 * Math.min(1, u * 2);
+      rigSet(kf, u > .85 ? poseMix(runBack(ph, amp), poseOf(KICK_KEYS[0][1]), (u - .85) / .15) : runBack(ph, amp));
+    } else if (ms < RUN + KICK) {
+      const u = (ms - RUN) / KICK;
+      sKickAt(KICK1.x + 4 * clamp01((u - .5) * 2), KICK1.f - 2 * clamp01((u - .5) * 2), KICK1.s);
+      rigSet(kf, kick(u));
+    } else if (ms > END + 250 * TS) {
+      const u = clamp01((ms - END - 250 * TS) / (320 * TS)), q = poseMix(poseOf(KICK_KEYS[4][1]), poseOf(kickerWins ? KICKER_HAPPY : KICKER_SAD), ease(u));
+      if (kickerWins) q.by -= 3 * Math.max(0, Math.sin((ms - END) / 140)) * u;
+      rigSet(kf, q);
+    }
+    /* keeper: small hop as the kicker plants, then the dive */
+    if (ms < D0) {
+      const hop = clamp01((ms - (RUN + 60 * TS)) / (D0 - RUN - 60 * TS)), q = idlePose(K_READY, ms * 1.6, 2, 1.2 * (1 - hop));
+      q.by -= 5 * Math.sin(Math.PI * hop); if (hop > .7) { q.lk -= 10 * (hop - .7) / .3; q.rk -= 10 * (hop - .7) / .3; }
+      rigSet(gf, q);
+    } else if (d) {
+      const u = clamp01((ms - D0) / (D1 - D0)), m = easeOut(u);
+      if (ms <= D1) {
+        sKeepAt(lerp(200, pk[0], m), lerp(134, pk[1], m) - 6 * Math.sin(Math.PI * u), rEnd * Math.pow(u, 1.3));
+        sKShAt(lerp(200, pk[0], m), 1 + .6 * u); rigSet(gf, dive(u * .58 / 1));
+      } else {
+        const v = clamp01((ms - D1) / FALL), g = v * v;
+        sKeepAt(lerp(pk[0], pk[0] + d * 6, v), lerp(pk[1], 154, g), lerp(rEnd, d * 86, v));
+        sKShAt(pk[0] + d * 6 * v, 1.6 + .4 * v); rigSet(gf, dive(.58 + .42 * v));
+      }
+    } else {
+      /* stays in the middle: catches at the chest, or leans late */
+      const u = clamp01((ms - D0) / (D1 - D0)), m = easeOut(u);
+      const q = saved ? poseMix(poseOf(K_READY), poseOf({ la: 30, le: -122, ra: 30, re: -122, lt: 20, lk: -30, rt: 20, rk: -30, by: 2 }), m)
+        : poseMix(poseOf(K_READY), poseOf({ la: ballSide === 'L' ? 120 : 60, le: -10, ra: ballSide === 'L' ? 60 : 120, re: -10, lt: 16, lk: -16, rt: 16, rk: -16, rot: ballSide === 'L' ? -8 : 8 }), m);
+      rigSet(gf, q);
+    }
+    /* ball */
+    if (ms >= HIT && ms <= END) {
+      const u = (ms - HIT) / FLY, m = 1 - Math.pow(1 - u, 1.35), cx = (200 + p[0]) / 2, cy = Math.min(226, p[1]) + (226 - p[1]) * .35 - 34;
+      const x = (1 - m) * (1 - m) * 200 + 2 * (1 - m) * m * cx + m * m * p[0], y = (1 - m) * (1 - m) * 226 + 2 * (1 - m) * m * cy + m * m * p[1];
+      sBallAt(x, y, lerp(1, saved ? .7 : .6, m), 620 * m); sBShAt(lerp(201, p[0] + 3, m), lerp(237, saved ? 167 : 163, m), lerp(1, .5, m));
+    } else if (ms > END && !ballDone) {
+      const v = clamp01((ms - END) / (460 * TS));
+      if (saved && keeperSide !== 'C') {
+        const dx = (ballSide === 'L' ? -1 : 1) * 58, x = p[0] + dx * v, y = p[1] - 26 * Math.sin(Math.PI * v) + (172 - p[1]) * v * v;
+        sBallAt(x, y, lerp(.7, .74, v), 620 + 400 * v); sBShAt(x + 3, lerp(167, 175, v), lerp(.5, .7, v));
+      } else if (saved) {
+        sBallAt(200, 116 + 2 * Math.sin(v * Math.PI), .7, 620); sBShAt(203, 167, .5);
+      } else {
+        const b = v < .7 ? (v / .7) * (v / .7) : 1 - .12 * Math.sin(Math.PI * (v - .7) / .3), y = lerp(p[1], 152, b);
+        sBallAt(p[0] + (ballSide === 'L' ? -3 : ballSide === 'R' ? 3 : 0) * v, y, .6, 620 + 120 * v); sBShAt(p[0] + 3, 163, .5);
+      }
+      if (v >= 1) ballDone = true;
+    }
+  });
+  return SHOT_MS;
 }
 function banner(text, miss) { const b = $('sBanner'); b.textContent = text; b.className = 'banner' + (miss ? ' miss' : ''); b.hidden = false; }
 
@@ -2055,8 +2267,8 @@ RUN.penales = (st, api) => {
     const f = facts[i], right = f.a * f.b, ok = n === right;
     if (!ok && second(f, bt, multHint(f.a, f.b), f)) { lock = false; return; }
     mark(f, ok); lockChoices($('opts'), right, n);
-    if (ok) { const s = pick(['L', 'R', 'C']); shoot(s, s === 'L' ? 'R' : s === 'R' ? 'L' : pick(['L', 'R']), false); goals++; }
-    else { const s = pick(['L', 'R']); shoot(s, s, true); }
+    if (ok) { const s = pick(['L', 'R', 'C']); shoot(s, s === 'L' ? 'R' : s === 'R' ? 'L' : pick(['L', 'R']), false, true); goals++; }
+    else { const s = pick(['L', 'R']); shoot(s, s, true, false); }
     res.push(ok ? 'g' : 'm');
     api.later(() => {
       const fb = $('fb');
@@ -2064,7 +2276,7 @@ RUN.penales = (st, api) => {
       else { banner('¡Atajado!', true); fb.className = 'fb miss'; fb.textContent = 'Casi. ' + f.a + ' × ' + f.b + ' = ' + right + '. Esta va a volver a salir.'; soft(); }
       fb.hidden = false; api.dots(res, T);
       $('nx').textContent = i + 1 >= T ? 'Ver resultado' : 'Siguiente tiro'; $('nx').hidden = false; $('nx').focus();
-    }, 750);
+    }, SHOT_MS);
   }
   $('nx').addEventListener('click', () => { i++; if (i >= T) api.finish(goals === 5 ? 3 : goals >= 3 ? 2 : 1, goals === 5 ? '¡Partidazo perfecto!' : goals >= 3 ? '¡Muy buen partido!' : 'Buen entrenamiento', goals + ' de ' + T + ' goles.'); else ask(); });
   ask();
@@ -2100,7 +2312,7 @@ RUN.arquero = (st, api) => {
     if (!ok && second(f, b, 'Pista: calcula cada una. ¿Cuál da ' + f.a * f.b + '?', f)) { lock = false; return; }
     mark(f, ok);
     Array.from($('zs').children).forEach((z, j) => { z.disabled = true; if (zones[j] === f) z.classList.add('ok'); else if (j === k) z.classList.add('no'); });
-    shoot(ballSide, side, ok);
+    shoot(ballSide, side, ok, !ok);
     if (ok) saves++;
     res.push(ok ? 'g' : 'm');
     api.later(() => {
@@ -2109,7 +2321,7 @@ RUN.arquero = (st, api) => {
       else { banner('Gol del rival', true); fb.className = 'fb miss'; fb.textContent = 'El ' + n + ' era ' + f.a + ' × ' + f.b + '. La próxima la atajas.'; soft(); }
       fb.hidden = false; api.dots(res, T);
       $('nx').textContent = i + 1 >= T ? 'Ver resultado' : 'Siguiente tiro'; $('nx').hidden = false; $('nx').focus();
-    }, 750);
+    }, SHOT_MS);
   });
   $('nx').addEventListener('click', () => { i++; if (i >= T) api.finish(saves === 5 ? 3 : saves >= 3 ? 2 : 1, saves === 5 ? '¡Arco en cero!' : saves >= 3 ? '¡Qué arquero!' : 'Buen entrenamiento de arquero', saves + ' de ' + T + ' atajadas.'); else ask(); });
   ask();
@@ -2824,13 +3036,29 @@ RUN.pases = (st, api) => {
     const n = steps.length ? steps[k % steps.length] : 2 + rand(4), s = 1 + rand(5), miss = 1 + rand(4);
     return { n, seq: [0, 1, 2, 3, 4].map(j => n * (s + j)), miss };
   });
-  st.innerHTML = '<div class="passbox"><div class="pline" id="pl"></div></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente jugada</button></section>';
+  st.innerHTML = '<div class="passbox" id="pbx"><div class="pline" id="pl"></div><div class="pball" id="pB" aria-hidden="true">' + BALL + '</div></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente jugada</button></section>';
   const draw = (r, show) => {
     $('pl').innerHTML = r.seq.map((v, j) => `<div class="pp" id="pp${j}">${figSVG({ t: me, lk: figLook(me.id + 'p' + j), num: [2, 4, 8, 6, 10, 7, 9, 11][j % 8], pose: j % 2 ? 'relax' : 'stand', vb: '-30 -12 60 218' })}<span class="${j === r.miss && !show ? 'unk' : ''}">${j === r.miss && !show ? '?' : v}</span></div>`).join('') + `<div class="pp goal">${BALL}<span>Gol</span></div>`;
   };
+  /* side-foot passes along the line: each player kicks, the ball rolls to the next */
+  const STEP = RM ? 140 : 320, PASS = poseTrack([[0, 'stand'], [.3, { la: 22, le: -20, ra: 12, re: -14, lt: 6, lk: -10, rt: -10, rk: -16, rot: 2 }], [.55, { la: 30, le: -18, ra: 24, re: -20, lt: 6, lk: -8, rt: 28, rk: -4, rot: -5 }], [1, 'stand']]);
+  const footAt = (el, fx) => { const bx = $('pbx'), R = bx.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - R.left + bx.scrollLeft + r.width * fx, r.top - R.top + r.height * .955]; };
+  const idleP = () => { animStop('pp'); if (!RM) anim('pp', Infinity, (k, ms) => { const ps = $('pl') ? $('pl').querySelectorAll('.pp svg.fig') : []; if (!$('pl') || !$('pl').isConnected) return false; ps.forEach((sv, j) => { if (!sv.__kick) rigSet(sv, idlePose(j % 2 ? 'relax' : 'stand', ms, j * 1.3, .7)); }); }); };
+  const passChain = () => {
+    const pb = $('pB'), ps = Array.from($('pl').querySelectorAll('.pp svg.fig')), gl = $('pl').querySelector('.pp.goal svg');
+    ps.forEach((sv, j) => api.later(() => {
+      if (!sv.isConnected) return;
+      sv.__kick = true; $('pp' + j).classList.add('pass'); tick();
+      anim('pp', STEP * 1.1, u => { if (!sv.isConnected) return false; rigSet(sv, PASS(u)); }, () => { sv.__kick = false; });
+      const a = footAt(sv, .62), bb = j + 1 < ps.length ? footAt(ps[j + 1], .36) : (() => { const g = footAt(gl, .5); return [g[0], g[1] - 10]; })();
+      pb.style.display = 'block';
+      anim('pp', STEP * .85, u => { if (!pb.isConnected) return false; if (u < .32) { pb.style.transform = `translate(${f2(a[0])}px,${f2(a[1])}px)`; return; } const v = (u - .32) / .68, m = 1 - (1 - v) * (1 - v); pb.style.transform = `translate(${f2(lerp(a[0], bb[0], m))}px,${f2(lerp(a[1], bb[1], m) - 6 * Math.sin(Math.PI * v))}px) rotate(${f2(540 * m)}deg)`; });
+    }, STEP * j));
+    api.later(() => { if (pb.isConnected) pb.style.display = 'none'; }, STEP * ps.length + 60);
+  };
   const ask = () => {
     lock = false; api.dots(res, T);
-    const r = rounds[i]; draw(r, false);
+    const r = rounds[i]; draw(r, false); $('pB').style.display = 'none'; idleP();
     $('q').textContent = 'Los pases van de ' + r.n + ' en ' + r.n + '. ¿Qué número falta?';
     const right = r.seq[r.miss];
     choiceButtons($('opts'), options(right, 3, [right + r.n, right - r.n, right + 1, right - 1].filter(v => v > 0)), pickN);
@@ -2840,11 +3068,11 @@ RUN.pases = (st, api) => {
     if (lock) return; lock = true;
     const r = rounds[i], right = r.seq[r.miss], ok = n === right;
     if (!ok && second(r, bt, 'Pista: los números saltan de ' + r.n + ' en ' + r.n + '.')) { lock = false; return; }
-    lockChoices($('opts'), right, n); draw(r, true);
+    lockChoices($('opts'), right, n); draw(r, true); idleP();
     res.push(ok ? 'g' : 'm');
     if (ok) { good++; gotRight(); }
-    r.seq.forEach((_, j) => api.later(() => { const el = $('pp' + j); if (el) el.classList.add('pass'); tick(); }, 140 * j));
-    api.later(() => { ok ? (happy(), roar()) : soft(); }, 720);
+    passChain();
+    api.later(() => { ok ? (happy(), roar()) : soft(); }, STEP * 5 + 140);
     const fb = $('fb'); fb.hidden = false; fb.className = ok ? 'fb' : 'fb miss';
     fb.textContent = (ok ? '¡Pase perfecto! ' : 'Faltaba el ' + right + '. ') + r.seq.join(', ') + ': de ' + r.n + ' en ' + r.n + ', como la tabla del ' + r.n + '.';
     api.dots(res, T);
@@ -2961,11 +3189,52 @@ RUN.tirolibre = (st, api) => {
 <div class="fkball" id="fkB">${BALL}</div><div class="fkban" id="fkN" hidden></div></div>
 <p class="muted fkhint">Desliza el dedo desde la pelota hacia el número. También puedes tocar el número.</p>
 <section class="panel"><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente tiro</button></section>`;
-  const fk = $('fk'), ball = $('fkB'), keep = $('fkK');
-  const place = (el, x, y, sc) => { el.style.left = x + '%'; el.style.top = y + '%'; if (sc != null) el.style.transform = `translate(-50%,-50%) scale(${sc})`; };
+  const fk = $('fk'), ball = $('fkB'), keep = $('fkK'), walls = Array.from(fk.querySelectorAll('.fkwall svg'));
+  const place = (el, x, y, sc, rot) => { el.style.left = f2(x) + '%'; el.style.top = f2(y) + '%'; if (sc != null) el.style.transform = `translate(-50%,-50%) scale(${f2(sc)}) rotate(${f2(rot || 0)}deg)`; };
+  const keepAt = (x, ty, r) => { keep.style.left = f2(x) + '%'; keep.style.transform = `translateX(-50%) translateY(${f2(ty)}%) rotate(${f2(r)}deg)`; };
+  const WALL_JUMP = poseTrack([[0, 'wall'], [.2, { la: -4, le: -58, ra: -4, re: -58, lt: 12, lk: -28, rt: 12, rk: -28, by: 2 }], [.5, { la: -2, le: -60, ra: -2, re: -60, lt: 6, lk: -14, rt: 6, rk: -14, ltf: .9, rtf: .9 }], [.8, { la: -4, le: -58, ra: -4, re: -58, lt: 10, lk: -22, rt: 10, rk: -22 }], [1, 'wall']]);
   const reset = () => {
-    ball.classList.add('still'); place(ball, 50, 85, 1); keep.classList.add('still'); keep.style.left = '50%';
-    void ball.offsetWidth; ball.classList.remove('still'); keep.classList.remove('still');
+    animStop('fk');
+    place(ball, 50, 85, 1, 0); keepAt(50, 0, 0);
+    rigSet(keep, K_READY); walls.forEach(w => { w.style.transform = ''; rigSet(w, 'wall'); });
+    if (!RM) anim('fk', Infinity, (k, ms) => {
+      if (!keep.isConnected) return false;
+      const q = idlePose(K_READY, ms * 1.6, 2, 1.2); q.bx += 1.6 * Math.sin(ms / 420); rigSet(keep, q);
+      walls.forEach((w, n) => rigSet(w, idlePose('wall', ms, n * 1.7, .5)));
+    });
+  };
+  /* the free kick: the wall jumps, the ball curls over it, the keeper dives */
+  const fkShot = (j, kz, save) => {
+    animStop('fk');
+    const TS = RM ? .25 : 1, FLY = 560 * TS, zx = ZX(j), bend = (zx < 50 ? 1 : -1) * 6;
+    const rx = ZX(kz), d = rx < 50 ? -1 : 1, far = Math.abs(rx - 50) > 20, rEnd = d * (far ? 72 : 46);
+    const px = rx - 12.1 * Math.sin(rEnd * Math.PI / 180), D0 = 90 * TS, D1 = FLY + 20 * TS, FALL = 360 * TS;
+    const dive = poseTrack(diveKeys(d, far));
+    let bDone = false;
+    anim('fk', D1 + FALL + 500 * TS, (k, ms) => {
+      if (!keep.isConnected) return false;
+      walls.forEach((w, n) => {
+        const u = clamp01((ms - n * 35 * TS) / (600 * TS)), hop = clamp01((u - .2) / .6);
+        rigSet(w, WALL_JUMP(u)); w.style.transform = `translateY(${f2(-15 * Math.sin(Math.PI * hop))}%)`;
+      });
+      if (ms <= FLY) {
+        const m = 1 - Math.pow(1 - ms / FLY, 1.25);
+        place(ball, 50 + (zx - 50) * m + bend * Math.sin(Math.PI * m), 85 - 59 * (1 - Math.pow(1 - m, 3)), lerp(1, .62, m), 700 * m);
+      } else if (!bDone) {
+        const v = clamp01((ms - FLY) / (420 * TS));
+        if (save) place(ball, zx + d * 16 * v, 26 - 8 * Math.sin(Math.PI * v) + 16 * v * v, .62, 700 + 300 * v);
+        else place(ball, zx, 26 + 9 * v * v, .62, 700 + 60 * v);
+        if (v >= 1) bDone = true;
+      }
+      if (ms < D0) { rigSet(keep, poseMix(poseOf(K_READY), poseOf(diveKeys(d, far)[0][1]), ms / D0)); return; }
+      if (ms <= D1) {
+        const u = (ms - D0) / (D1 - D0), m = easeOut(u);
+        keepAt(lerp(50, px, m), -8 * Math.sin(Math.PI * u * .9), rEnd * Math.pow(u, 1.3)); rigSet(keep, dive(u * .58));
+      } else {
+        const v = clamp01((ms - D1) / FALL);
+        keepAt(px + d * 1.5 * v, lerp(-8 * Math.sin(Math.PI * .9), 29, v * v), lerp(rEnd, d * 86, v)); rigSet(keep, dive(.58 + .42 * v));
+      }
+    });
   };
   const ask = () => {
     api.dots(res, T); reset();
@@ -2983,8 +3252,8 @@ RUN.tirolibre = (st, api) => {
     if (!ok && second(f, zb, multHint(f.a, f.b), f)) { lock = false; return; }
     const others = [0, 1, 2, 3].filter(k => k !== j);
     tone(300, .08, 0, .05);
-    place(ball, ZX(j), 26, .62);
-    keep.style.left = ZX(ok ? pick(others) : j) + '%';
+    const away = others.filter(k => (ZX(k) - 50) * (ZX(j) - 50) < 0);
+    fkShot(j, ok ? pick(away.length ? away : others) : j, !ok);
     Array.from($('fz').children).forEach((b, k) => { b.disabled = true; if (nums[k] === right) b.classList.add('ok'); else if (k === j) b.classList.add('no'); });
     mark(f, ok); res.push(ok ? 'g' : 'm');
     api.later(() => {
@@ -2994,7 +3263,7 @@ RUN.tirolibre = (st, api) => {
       fb.textContent = (ok ? '¡Al ángulo! ' : 'El arquero la sacó. ') + f.a + ' × ' + f.b + ' = ' + right + '.';
       api.dots(res, T);
       $('nx').textContent = i + 1 >= T ? 'Ver resultado' : 'Siguiente tiro'; $('nx').hidden = false; $('nx').focus();
-    }, 620);
+    }, RM ? 300 : 780);
   }
   $('fz').addEventListener('click', e => { const b = e.target.closest('.fkz'); if (b && !b.disabled) shoot(Number(b.dataset.j)); });
   const pt = e => { const r = fk.getBoundingClientRect(); return { x: (e.clientX - r.left) / (r.width || 1) * 100, y: (e.clientY - r.top) / (r.height || 1) * 75 }; };
@@ -3032,13 +3301,37 @@ RUN.dominadas = (st, api) => {
   lines: '<ellipse cx="200" cy="410" rx="150" ry="34" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" fill="none"/><path d="M0 410H400" stroke="#fff" stroke-opacity=".3" stroke-width="2.4"/>',
   extra: '<ellipse cx="200" cy="482" rx="42" ry="7" fill="#000" fill-opacity=".32"/>' })}<button type="button" class="domball" id="dB" aria-label="Tocar la pelota">${BALL}</button><div class="domkid" aria-hidden="true">${figSVG(myFig({ pose: 'juggle', vb: '-34 -16 68 222' }))}</div><button class="btn yel domgo" id="dGo" type="button">Empezar</button></div>
 <section class="panel" id="dQ" hidden><p class="qs" id="q2"></p><div class="q" id="qq"></div><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Seguir</button></section>`;
-  const box = $('dom'), el = $('dB');
+  const box = $('dom'), el = $('dB'), kidEl = box.querySelector('.domkid');
   const put = () => { el.style.left = b.x + '%'; el.style.top = b.y + '%'; };
+  /* the player moves under the ball and uses foot, thigh or head depending on its height */
+  const JREADY = { la: 26, le: -24, ra: 26, re: -24, lt: 6, lk: -10, rt: 6, rk: -10 };
+  const kid = { x: 50, ph: 0, last: 0, touch: null };
+  const touchKeys = (type, c) => {
+    const o = c === 'l' ? 'r' : 'l', P = q => { const r = {}; Object.keys(q).forEach(k => { r[k.replace('C', c).replace('O', o)] = q[k]; }); return r; };
+    if (type === 'head') return poseTrack([[0, JREADY], [.3, { la: 30, le: -30, ra: 30, re: -30, lt: 10, lk: -26, rt: 10, rk: -26, by: 3 }], [.55, { la: 44, le: -14, ra: 44, re: -14, lt: 3, lk: -2, rt: 3, rk: -2, by: -12, rot: 0 }], [1, JREADY]]);
+    if (type === 'thigh') return poseTrack([[0, JREADY], [.45, P({ Ca: 34, Ce: -20, Oa: 40, Oe: -24, Ct: 10, Ctf: .28, Ck: -4, Ot: 4, Ok: -12, rot: c === 'l' ? 3 : -3 })], [1, JREADY]]);
+    return poseTrack([[0, JREADY], [.42, P({ Ca: 40, Ce: -20, Oa: 46, Oe: -24, Ct: 16, Ctf: .78, Ck: 8, Ckf: .42, Ot: 4, Ok: -14, rot: c === 'l' ? 4 : -4 })], [1, JREADY]]);
+  };
+  const kidPut = () => { kidEl.style.left = f2(kid.x) + '%'; };
+  anim('dom', Infinity, (k, ms) => {
+    if (!box.isConnected) return false;
+    const dt = kid.last ? Math.min(2.5, (ms - kid.last) / 16.667) : 1; kid.last = ms;
+    let mv = 0;
+    if (playing && !calmOn) {
+      const dx = Math.max(20, Math.min(80, b.x)) - kid.x, st = Math.sign(dx) * Math.min(Math.abs(dx), .42 * dt);
+      kid.x += st; kid.ph += Math.abs(st) / 7; mv = Math.min(1, Math.abs(dx) / 5); kidPut();
+    }
+    if (kid.touch) {
+      const u = (ms - kid.touch.t0) / (RM ? 120 : 320);
+      if (u >= 1) kid.touch = null; else { rigSet(kidEl, kid.touch.tr(u)); return; }
+    }
+    rigSet(kidEl, mv > .05 ? poseMix(idlePose(JREADY, ms, 0, .6), stepFront(kid.ph, 1), mv) : idlePose(playing ? JREADY : 'relax', ms, 0, RM ? 0 : .8));
+  });
   const intro = () => {
     const n = ns[r]; GOAL = GOALS[r];
     $('q').textContent = 'Ronda ' + (r + 1) + ' de ' + R + ': cada toque vale ' + n + '. Toca la pelota para que no caiga.';
     touches = 0; $('dc').textContent = '0'; $('dl').textContent = 'Meta: ' + GOAL + ' toques';
-    b.x = 50; b.y = 30; b.vx = 0; b.vy = 0; put();
+    b.x = 50; b.y = 30; b.vx = 0; b.vy = 0; put(); kid.x = 50; kid.touch = null; kidPut();
     $('dGo').hidden = false; $('dQ').hidden = true; box.hidden = false;
   };
   const tap = () => {
@@ -3049,6 +3342,7 @@ RUN.dominadas = (st, api) => {
     $('dc').textContent = touches * n; $('dl').textContent = touches + (touches === 1 ? ' toque' : ' toques') + ' de ' + n;
     tone(420 + touches * 30, .09, 0, .05);
     el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    kid.touch = { t0: kid.last, tr: touchKeys(b.y < 60 ? 'head' : b.y < 78 ? 'thigh' : 'foot', b.x < kid.x ? 'l' : 'r') };
     if (touches >= GOAL) stop(true);
   };
   el.addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
