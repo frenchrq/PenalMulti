@@ -1630,13 +1630,13 @@ function figHeadSVG(lk, px, W) {
 }
 /* ---------- painted players: one illustration (front and back) cut into ten pieces that bend like the drawn rig ---------- */
 /* joints in the pixels of img/jugador/frente.png (the back view lines up with it) */
-const PJ = { neck: [186, 110], lsh: [99, 154], lel: [54, 266], lwr: [26, 332], rsh: [273, 154], rel: [319, 266], rwr: [348, 332],
-  lhip: [148, 372], lkn: [139, 484], lan: [125, 626], rhip: [225, 372], rkn: [235, 484], ran: [251, 626] };
+const PJ = { neck: [186, 112], lsh: [110, 160], lel: [83, 290], lwr: [79, 345], rsh: [262, 160], rel: [282, 290], rwr: [284, 345],
+  lhip: [146, 386], lkn: [136, 482], lan: [127, 622], rhip: [226, 386], rkn: [229, 482], ran: [232, 622] };
 const PK = .299, PX0 = 186, PY0 = 4, PTOP = -5; /* picture pixels to figure units: head top at -5, boots at about 199 */
 const PU = (x, y) => [(x - PX0) * PK, PTOP + (y - PY0) * PK];
 const PART_IDS = ['torso', 'lua', 'lfa', 'rua', 'rfa', 'lth', 'lsn', 'rth', 'rsn'];
 /* each piece: pivot joint, end joint (sets its direction), parent piece and the radius (px) of parent picture it carries round the joint */
-const PBONE = { torso: [null, null, null, 0], lua: ['lsh', 'lel', 'torso', 22], lfa: ['lel', 'lwr', 'lua', 17], rua: ['rsh', 'rel', 'torso', 22], rfa: ['rel', 'rwr', 'rua', 17],
+const PBONE = { torso: [null, null, null, 0], lua: ['lsh', 'lel', 'torso', 15], lfa: ['lel', 'lwr', 'lua', 17], rua: ['rsh', 'rel', 'torso', 15], rfa: ['rel', 'rwr', 'rua', 17],
   lth: ['lhip', 'lkn', 'torso', 26], lsn: ['lkn', 'lan', 'lth', 25], rth: ['rhip', 'rkn', 'torso', 26], rsn: ['rkn', 'ran', 'rth', 25] };
 const plen = (a, b) => Math.hypot(PJ[b][0] - PJ[a][0], PJ[b][1] - PJ[a][1]) * PK;
 /* resting angle of a piece in the picture, in the rig's terms (degrees away from the body, 0 = straight down) */
@@ -1693,7 +1693,7 @@ function paintInit() {
   return Promise.race([all, new Promise(r => setTimeout(r, 2500))]);
 }
 const rgbOf = c => { const m = /^rgb\((\d+),(\d+),(\d+)\)/.exec(c); return m ? [+m[1], +m[2], +m[3]] : hexRGB(c); };
-const P_SKIN_REF = [176, 122, 79], P_HAIR_REF = [44, 36, 28];
+const P_SKIN_REF = [212, 145, 114], P_HAIR_REF = [54, 28, 16];
 /* paints one kit, skin and hair onto the picture and cuts it into pieces; cached */
 function paintParts(view, o, inline) {
   const V = PAINT.v[view]; if (!V) return null;
@@ -1747,7 +1747,7 @@ function paintParts(view, o, inline) {
       if (reg === 1 && TD) {
         const u = (UV[j] << 4) | (UV[j + 1] >> 4), v = ((UV[j + 1] & 15) << 8) | UV[j + 2];
         if (u < 4000 && samp(u / 20 * tsc, v / 20 * tsc, tc)) {
-          const s2 = Math.min(1.15, Math.max(.35, f / .9376));
+          const s2 = Math.min(1.15, Math.max(.35, f / .993));
           out[j] = tc[0] * s2; out[j + 1] = tc[1] * s2; out[j + 2] = tc[2] * s2; continue;
         }
       }
@@ -1776,10 +1776,10 @@ function paintParts(view, o, inline) {
         if (bone[0]) { const pv = PJ[bone[0]], pid = PART_IDS.indexOf(bone[2]); if (l === pid && (x - pv[0]) ** 2 + (y - pv[1]) ** 2 < bone[3] * bone[3]) { m[i] = 1; continue; } }
         for (const [n2, k] of kids) { const pv = PJ[PBONE[n2][0]], r = PBONE[n2][3] * (/sn$/.test(n2) ? .5 : .9); if (l === k && (x - pv[0]) ** 2 + (y - pv[1]) ** 2 < r * r) { m[i] = 1; break; } }
       }
-      /* grow 2 px (only over the figure) */
+      /* grow 2 px (only over the figure; the torso does not grow under the sleeves, which cover that edge, so their dark seam is not left on the chest when an arm lifts) */
       for (let pass = 0; pass < 2; pass++) {
         const g = m.slice();
-        for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!m[i] && lab[i] >= 0 && (g[i - 1] || g[i + 1] || g[i - W] || g[i + W])) m[i] = 1; }
+        for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x; if (!m[i] && lab[i] >= 0 && !(id === 0 && (lab[i] === 1 || lab[i] === 3)) && (g[i - 1] || g[i + 1] || g[i - W] || g[i + W])) m[i] = 1; }
       }
       return m;
     });
