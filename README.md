@@ -75,3 +75,10 @@ icons/
 - Build a team: collect players by finishing rounds.
 - Division, and mixed practice.
 - Export or import progress between devices.
+
+## Credits
+
+The real jerseys in `android-app/www/img/camisetas/` come from FM Slovakia kit packs (fmslovakia.com), made for
+Football Manager: CONMEBOL and UEFA packs by einherjer83, Premier League by MarcoDoglio94, Stefanowls and einherjer83,
+Bundesliga by Patres10, LaLiga by Pabgg10, Melladooo and Stefanowls. They are resized to 200 px WebP and credited
+inside the app's Vestuario.

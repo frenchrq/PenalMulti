@@ -33,7 +33,9 @@ are proposed to Víctor first.
   `.at()`, class fields and `||=`. Give `color-mix`, `aspect-ratio` and `inset` fallbacks.
 - Layout must work on phones and on a 10" tablet in both orientations (1280x800 and 800x1280).
 - Console-style graphics and natural motion are wanted. Motion must still respect calm mode / reduced motion.
-- No official club crests or logos bundled in the app. Real players appear only as our own drawn or stylised cards.
+- No official club crests or logos as separate artwork. The one exception, Víctor's decision on Dec 14 2026: the real jerseys in
+  `www/img/camisetas/` come from FM Slovakia kit packs (einherjer83 and others) and stay credited inside the app
+  (`KIT_CREDIT`, shown in the Vestuario) and in the README. Real players appear only as our own drawn or stylised cards.
 - Graphics: whenever new artwork is needed (card art, backgrounds, icons beyond simple SVG), it goes through
   Google Gemini (Nano Banana). Write the prompt with exact size and format; Víctor or a session with his browser
   generates it, and the result is added under `www/img/`.
