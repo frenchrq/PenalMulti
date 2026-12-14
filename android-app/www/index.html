@@ -2085,7 +2085,8 @@ let BALL_IN = ballIn(false), BALL = ballSVG(false), BALL_PIC = ballPic(false);
 function applyBall() {
   const g = !!(S.ballGold && goldWon());
   BALL_IN = ballIn(g); BALL = ballSVG(g); BALL_PIC = ballPic(g);
-  document.querySelectorAll('.bball svg, #sBall, .tball > g').forEach(el => { el.innerHTML = BALL_IN; });
+  document.querySelectorAll('.bball svg, .tball > g').forEach(el => { el.innerHTML = BALL_IN; });
+  if ($('sBall')) $('sBall').innerHTML = `<g transform="translate(0 2.2) scale(.8)">${BALL_IN}</g>`;
 }
 
 const CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffcc33" stroke="#b88a00" stroke-width="1.2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="#b88a00" stroke-width="1.4"/><path d="M10.5 13h3v4h-3z" fill="#e0b400"/><rect x="7.5" y="17" width="9" height="3.5" rx="1" fill="#8a6a00"/></svg>';
@@ -2772,8 +2773,8 @@ function sceneHTML() {
   <path d="M80 171V62H320V171" stroke="url(#spost)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <g id="sKicker" style="transform:translate(164px,230px)"><g id="sKickFig"></g></g>
   <text id="sTag" class="tag" x="246" y="236" display="none"></text>
-  <ellipse id="sBSh" cx="0" cy="0" rx="11" ry="3" fill="#000" fill-opacity=".3" style="transform:translate(201px,237px) scale(1)"/>
-  <g id="sBall" style="transform:translate(200px,226px) scale(1) rotate(0deg)">${BALL_IN}</g>
+  <ellipse id="sBSh" cx="0" cy="0" rx="9" ry="2.5" fill="#000" fill-opacity=".3" style="transform:translate(201px,237px) scale(1)"/>
+  <g id="sBall" style="transform:translate(200px,226px) scale(1) rotate(0deg)"><g transform="translate(0 2.2) scale(.8)">${BALL_IN}</g></g>
   <g class="lamps" aria-hidden="true">
     <path d="M14 0V22M386 0V22" stroke="#25323d" stroke-width="3"/><rect x="2" y="-2" width="26" height="10" rx="2" fill="#25323d"/><rect x="372" y="-2" width="26" height="10" rx="2" fill="#25323d"/>
     ${[5, 11, 17, 23, 375, 381, 387, 393].map(x => `<circle cx="${x}" cy="3" r="2.2" fill="#fff9e0"/>`).join('')}
@@ -2797,7 +2798,7 @@ function drawCrowd(t) {
 }
 function dressKicker(t, lk) {
   const L = Object.assign(figLook((t.id || 'k') + 'kick'), lk || {}), num = L.num != null ? L.num : 9, name = lk && lk.tag ? lk.tag : '';
-  $('sKickFig').innerHTML = `<ellipse cx="1" cy="27" rx="15" ry="3.4" fill="#000" fill-opacity=".28"/><g transform="scale(.36) translate(0 -125)">${figBody({ t, lk: L, view: 'back', num, name, pose: 'relax' })}</g>`;
+  $('sKickFig').innerHTML = `<ellipse cx="1" cy="27" rx="19" ry="4" fill="#000" fill-opacity=".28"/><g transform="scale(.46) translate(0 -141.3)">${figBody({ t, lk: L, view: 'back', num, name, pose: 'relax' })}</g>`;
 }
 function dressKeeper(t, lk, gk, glove) {
   $('sKeepFig').innerHTML = `<g transform="scale(.33) translate(0 -110)">${figBody({ t, lk, keeper: true, gk, glove, num: 1, pose: 'ready' })}</g>`;
