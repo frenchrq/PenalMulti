@@ -725,6 +725,20 @@ button.stk:active{transform:scale(.96)}
   body.printing #vRep .panel{background:#fff!important;color:#111!important;border-color:#bbb!important;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.printing #vRep .muted,body.printing #vRep .repn{color:#444!important}
 }
+.goldbox{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid #e3b23c;border-radius:14px;padding:10px 12px}
+.goldbox p{margin:2px 0 0}
+.goldbox .gbball{flex:0 0 auto;width:52px;height:52px}
+.goldbox .gbball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.goldbox.locked{border-color:var(--line)}
+.goldbox.locked .gbball{opacity:.35;filter:grayscale(.6)}
+.goldbox .gbpick{display:flex;gap:8px;margin-top:6px}
+.goldbox .gbpick .chip{font-size:1.05rem;min-height:44px;padding:0 14px}
+.goldbox .gbpick .chip[aria-pressed="true"]{border-color:#e3b23c;background:#fff4d2}
+.goldwin{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:10px}
+.goldwin .gwball{width:64px;height:64px;animation:float 3.2s ease-in-out infinite}
+.goldwin .gwball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.goldwin p{margin:0;max-width:22em}
+@media (prefers-reduced-motion:reduce){.goldwin .gwball{animation:none}}
 </style>
 </head>
 <body>
@@ -807,7 +821,7 @@ button.stk:active{transform:scale(.96)}
   <main id="vAlbum" hidden>
     <div class="wrap">
       <div class="gtop"><h2 id="alH">Mi álbum</h2><button class="pill" id="alBack" type="button">Volver al vestuario</button></div>
-      <div class="alhead"><div class="meter" aria-hidden="true"><i id="alMeter"></i></div><p class="muted" id="alP"></p></div>
+      <div class="alhead"><div class="meter" aria-hidden="true"><i id="alMeter"></i></div><p class="muted" id="alP"></p><div class="goldbox" id="goldBox"></div></div>
       <div id="alCards" class="wrap"></div>
     </div>
   </main>
@@ -1985,8 +1999,19 @@ const legFace = l => faceSrc(l.id) ? `<img src="${faceSrc(l.id).replace('img/car
 
 const STAR = 'M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z';
 const starSVG = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR}" fill="${on ? '#ffcc33' : 'none'}" stroke="${on ? '#d9a400' : 'currentColor'}" stroke-opacity="${on ? 1 : .35}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
-const BALL_PIC = '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-12 -12 24 24"><circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#c3cad1" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#d62e3a"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#d62e3a" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1f9a4d"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1f9a4d" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#2563c9"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#2563c9" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/></svg>';
-const BALL = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#c3cad1" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#d62e3a"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#d62e3a" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1f9a4d"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1f9a4d" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#2563c9"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#2563c9" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><path d="M7.8-7.8A11 11 0 0 1-7.8 7.8A13.5 13.5 0 0 0 7.8-7.8Z" fill="#0b1a2e" fill-opacity=".17"/><circle cx="-4.6" cy="-5" r="1.7" fill="#fff" fill-opacity=".6"/><circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/></svg>';
+const BALL_W = '<circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#c3cad1" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#d62e3a"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#d62e3a" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1f9a4d"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1f9a4d" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#2563c9"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#2563c9" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g>', BALL_G = '<circle r="11" fill="#e3b23c"/><circle cx="-2.5" cy="-3" r="7.5" fill="#f6d77a" fill-opacity=".55"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#b07d1c" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1c1c1e"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#fff6d6" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1c1c1e" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#fbf8ee"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#8a5d0e" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#fbf8ee" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1c1c1e"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#fff6d6" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1c1c1e" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g>', BALL_SHADE = '<path d="M7.8-7.8A11 11 0 0 1-7.8 7.8A13.5 13.5 0 0 0 7.8-7.8Z" fill="#0b1a2e" fill-opacity=".17"/><circle cx="-4.6" cy="-5" r="1.7" fill="#fff" fill-opacity=".6"/>';
+const ballIn = gold => (gold ? BALL_G : BALL_W) + BALL_SHADE + (gold ? '<circle r="11" fill="none" stroke="#5a3d06" stroke-width="1.1"/>' : '<circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/>');
+const ballPic = gold => '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-12 -12 24 24">' + (gold ? BALL_G + '<circle r="11" fill="none" stroke="#5a3d06" stroke-width="1.1"/>' : BALL_W + '<circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/>') + '</svg>';
+const ballSVG = gold => '<svg viewBox="-12 -12 24 24" aria-hidden="true">' + ballIn(gold) + '</svg>';
+const goldWon = () => S.stickers.length >= LEG.length;
+let BALL_IN = ballIn(false), BALL = ballSVG(false), BALL_PIC = ballPic(false);
+/* the gold ball is the prize for a full album; once won he can switch between the two */
+function applyBall() {
+  const g = !!(S.ballGold && goldWon());
+  BALL_IN = ballIn(g); BALL = ballSVG(g); BALL_PIC = ballPic(g);
+  document.querySelectorAll('.bball svg, #sBall, .tball > g').forEach(el => { el.innerHTML = BALL_IN; });
+}
+
 const CUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#ffcc33" stroke="#b88a00" stroke-width="1.2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="#b88a00" stroke-width="1.4"/><path d="M10.5 13h3v4h-3z" fill="#e0b400"/><rect x="7.5" y="17" width="9" height="3.5" rx="1" fill="#8a6a00"/></svg>';
 const I = {
   arbitro: '<svg viewBox="0 0 80 60"><rect x="16" y="10" width="22" height="32" rx="3" fill="#22a55a" stroke="#fff" stroke-width="2" transform="rotate(-10 27 26)"/><rect x="42" y="12" width="22" height="32" rx="3" fill="#dc3b3b" stroke="#fff" stroke-width="2" transform="rotate(10 53 28)"/><path d="M21 27l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 22l10 10M58 22L48 32" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
@@ -2395,7 +2420,7 @@ function award(stars) {
   S.last = [id].concat(S.last.filter(x => x !== id)).slice(0, 4);
   let stk = null;
   const free = LEG.filter(l => !S.stickers.includes(l.id));
-  if (free.length) { stk = S.stickers.length === 0 ? LEG[0] : pick(free); S.stickers.push(stk.id); }
+  if (free.length) { stk = S.stickers.length === 0 ? LEG[0] : pick(free); S.stickers.push(stk.id); if (goldWon()) { S.ballGold = true; applyBall(); } }
   let cup = false;
   if (cur.train && S.train && S.train.list[S.train.done] === id) { S.train.done++; if (S.train.done === 3) { S.cups++; cup = true; } }
   persist();
@@ -2407,7 +2432,7 @@ function finish(stars, title, line) {
   $('rStars').innerHTML = [1, 2, 3].map(n => starSVG(n <= stars)).join('');
   $('rTitle').textContent = cup ? '¡Entrenamiento completo! Ganaste una copa' : title;
   $('rLine').textContent = stars === 1 && !cup ? line + ' ' + pick(['Cada partido te hace más fuerte.', 'Los cracks también practican así.', 'La próxima vez te sale mejor.']) : line;
-  $('rSticker').innerHTML = stk ? newCardHTML(stk) : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
+  $('rSticker').innerHTML = stk ? newCardHTML(stk) + (goldWon() ? goldWinHTML() : '') : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
   const btns = [];
   const tr = S.train;
   if (lastGame || overToday()) btns.push(`<button class="btn" type="button" data-a="end">Terminar por hoy</button>`);
@@ -2457,6 +2482,7 @@ function renderAlbum() {
   $('alH').textContent = 'Mi álbum: ' + own + ' de ' + LEG.length;
   $('alP').textContent = own === 0 ? 'Termina cualquier juego y te ganas tu primer cromo.' : own < LEG.length ? 'Toca un cromo para verlo en grande. Cada juego que terminas te da uno nuevo.' : '¡Lo completaste! Todas las leyendas y los cracks están aquí.';
   $('alMeter').style.width = (100 * own / LEG.length) + '%';
+  renderGoldBox();
   $('alCards').innerHTML = albumSection('Leyendas y cracks', LEG.filter(l => !l.face), fresh) + albumSection('Nominados al Balón de Oro 2026', LEG.filter(l => l.face), fresh);
   S.albumSeen = own; persist();
   show('vAlbum');
@@ -2662,7 +2688,7 @@ function sceneHTML() {
   <g id="sKicker" style="transform:translate(164px,230px)"><g id="sKickFig"></g></g>
   <text id="sTag" class="tag" x="246" y="236" display="none"></text>
   <ellipse id="sBSh" cx="0" cy="0" rx="11" ry="3" fill="#000" fill-opacity=".3" style="transform:translate(201px,237px) scale(1)"/>
-  <g id="sBall" style="transform:translate(200px,226px) scale(1) rotate(0deg)"><circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#c3cad1" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#d62e3a"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#d62e3a" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1f9a4d"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1f9a4d" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#2563c9"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#2563c9" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><path d="M7.8-7.8A11 11 0 0 1-7.8 7.8A13.5 13.5 0 0 0 7.8-7.8Z" fill="#0b1a2e" fill-opacity=".17"/><circle cx="-4.6" cy="-5" r="1.7" fill="#fff" fill-opacity=".6"/><circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/></g>
+  <g id="sBall" style="transform:translate(200px,226px) scale(1) rotate(0deg)">${BALL_IN}</g>
   <g class="lamps" aria-hidden="true">
     <path d="M14 0V22M386 0V22" stroke="#25323d" stroke-width="3"/><rect x="2" y="-2" width="26" height="10" rx="2" fill="#25323d"/><rect x="372" y="-2" width="26" height="10" rx="2" fill="#25323d"/>
     ${[5, 11, 17, 23, 375, 381, 387, 393].map(x => `<circle cx="${x}" cy="3" r="2.2" fill="#fff9e0"/>`).join('')}
@@ -4720,7 +4746,7 @@ ${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<path d="M${i * 50} 0V${20 + 10 * (1 - M
 <ellipse cx="200" cy="214" rx="120" ry="26" fill="url(#tspot)"/>
 <ellipse cx="200" cy="222" rx="44" ry="6" fill="#000" fill-opacity=".3"/>
 <ellipse cx="293" cy="208" rx="11" ry="3" fill="#000" fill-opacity=".3"/>
-<g class="tball"><g transform="translate(290 196)"><circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#c3cad1" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#d62e3a"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#d62e3a" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1f9a4d"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1f9a4d" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#2563c9"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#2563c9" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><path d="M7.8-7.8A11 11 0 0 1-7.8 7.8A13.5 13.5 0 0 0 7.8-7.8Z" fill="#0b1a2e" fill-opacity=".17"/><circle cx="-4.6" cy="-5" r="1.7" fill="#fff" fill-opacity=".6"/><circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/></g></g>
+<g class="tball"><g transform="translate(290 196)">${BALL_IN}</g></g>
 <path d="M20 0V60M380 0V60" stroke="#0b1828" stroke-width="3"/><rect x="6" y="0" width="28" height="12" rx="2" fill="#1d2b38"/><rect x="366" y="0" width="28" height="12" rx="2" fill="#1d2b38"/>
 ${[10, 16, 22, 28, 372, 378, 384, 390].map(x => `<circle cx="${x}" cy="6" r="2.3" fill="#fffbe6"/>`).join('')}
 <ellipse cx="20" cy="8" rx="64" ry="44" fill="url(#tl1)"/><ellipse cx="380" cy="8" rx="64" ry="44" fill="url(#tl1)"/>
@@ -4948,6 +4974,28 @@ $('repPdf').addEventListener('click', async () => {
   } catch (e) { repMsg('Este aparato no deja imprimir desde aquí. Usa Compartir como imagen.'); }
 });
 window.addEventListener('afterprint', () => { if (!saverOn()) document.body.classList.remove('printing'); });
+/* ---------- gold ball: prize for the full album ---------- */
+function goldWinHTML() {
+  return `<div class="goldwin"><span class="gwball">${ballSVG(true)}</span><p><b>¡Completaste el álbum!</b> Ganaste la pelota dorada. Ahora juegas con ella.</p></div>`;
+}
+function renderGoldBox() {
+  const box = $('goldBox'); if (!box) return;
+  const left = LEG.length - S.stickers.length;
+  if (left > 0) {
+    box.className = 'goldbox locked';
+    box.innerHTML = `<span class="gbball">${ballSVG(true)}</span><div><b>Pelota dorada</b><p>Completa el álbum y te la ganas. ${left === 1 ? 'Te falta 1 cromo.' : 'Te faltan ' + left + ' cromos.'}</p></div>`;
+    return;
+  }
+  const g = !!S.ballGold;
+  box.className = 'goldbox';
+  box.innerHTML = `<span class="gbball">${ballSVG(true)}</span><div><b>Pelota dorada</b><p>¡Es tuya! Elige con qué pelota juegas.</p><div class="gbpick" role="group" aria-label="Pelota para jugar"><button type="button" class="chip" data-ball="gold" aria-pressed="${g}">Dorada</button><button type="button" class="chip" data-ball="wc" aria-pressed="${!g}">Mundial</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#goldBox [data-ball]');
+  if (!b) return;
+  S.ballGold = b.dataset.ball === 'gold'; persist(); applyBall(); renderGoldBox(); tick();
+});
+applyBall();
 renderSound();
 renderHome();
 paintInit().then(() => { renderHome(); showTitle(); });
