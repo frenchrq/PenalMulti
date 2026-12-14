@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estadio Penal Multi</title>
+<title>Cancha Kids</title>
 <meta name="claude:search" content="A soccer learning hub for children, in Spanish, with short games: penalties, free kicks, table soccer, goalkeeping, a league, head-ball matches, memory cards, card duels, a referee game, doubles, counting fans, skip counting, sharing balls, a team bus with addition stories, match stories, building words from syllables or letters, buying players, guessing a player from clues, ordering players, planning moves, shirt patterns and designing a shirt. Wrong answers get a hint and a second try, with a breathing break and a parent-set daily limit. It opens on a stadium title screen.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -27,7 +27,7 @@
 .msm{font-weight:800;font-size:17px}
 
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden;overflow-x:clip;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
 h1,h2,h3{font-family:'Baloo 2','Trebuchet MS',system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(1.6rem,5vw,2.2rem)}
@@ -51,7 +51,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 /* home: today's training band */
 .today{position:relative;border-radius:22px;overflow:hidden;color:#fff;background:repeating-linear-gradient(90deg,#1f7a45 0 56px,#1a6b3c 56px 112px);padding:20px 18px 18px;display:grid;gap:14px}
-.today::after{content:"";position:absolute;inset:12px;border:2px solid rgba(255,255,255,.35);border-radius:14px;pointer-events:none}
+.today::after{content:"";position:absolute;top:12px;right:12px;bottom:12px;left:12px;border:2px solid rgba(255,255,255,.35);border-radius:14px;pointer-events:none}
 .today>*{position:relative;z-index:1}
 .today p{color:#e6f5ea}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -232,7 +232,7 @@ tr.me td{background:var(--goodbg)}
 .hbinfo.warn{border-color:#e0962b;background:#fff1d6;color:#5a3a00}
 .hbwrap{position:relative;border-radius:16px;overflow:hidden;background:#173a63;touch-action:none}
 .hbwrap canvas{display:block;width:100%;aspect-ratio:16/9;touch-action:none}
-.hbover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,20,30,.55);padding:10px;overflow:auto}
+.hbover{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;background:rgba(8,20,30,.55);padding:10px;overflow:auto}
 .hbbox{background:var(--card);color:var(--ink);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;width:min(440px,100%);text-align:center}
 .hbbox .q{font-size:2.2rem}
 .hbbox .opt{min-height:52px;font-size:1.5rem}
@@ -285,14 +285,14 @@ tr.me td{background:var(--goodbg)}
 .fk{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:repeating-linear-gradient(180deg,var(--pa) 0 12%,var(--pb) 12% 24%)}
 .fkgoal{position:absolute;left:12%;top:8%;width:76%;height:34%;border:5px solid #fff;border-bottom:0;border-radius:4px 4px 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 2px,transparent 2px 14px),rgba(0,0,0,.12);transition:transform .2s}
 .fk.net .fkgoal{transform:scale(1.02)}
-.fkzones{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}
+.fkzones{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px}
 .fkz{font:800 clamp(1.3rem,6vw,2rem)/1 'Baloo 2',system-ui,sans-serif;color:#13241b;background:rgba(255,255,255,.86);border:3px solid transparent;border-radius:10px;min-height:44px;font-variant-numeric:tabular-nums}
 .fkz.ok{background:#dff3e7;border-color:#17824a;color:#17824a}
 .fkz.no{background:#f8e6dd;border-color:#a8481f;color:#a8481f}
 .fkkeep{position:absolute;top:22%;left:50%;width:9%;height:20%;transform:translateX(-50%);transition:left .45s ease-out;z-index:2;pointer-events:none}
 .fkwall{position:absolute;left:50%;top:50%;transform:translateX(-50%);display:flex;gap:2px;z-index:1;pointer-events:none}
 
-.fkaim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.fkaim{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .fkball{position:absolute;left:50%;top:85%;width:clamp(30px,8vw,40px);aspect-ratio:1;transform:translate(-50%,-50%) scale(1);transition:left .55s ease-out,top .55s cubic-bezier(.2,.7,.3,1),transform .55s;z-index:3;pointer-events:none}
 .fkball svg,.domball svg{width:100%;height:100%;display:block}
 .fkball.still,.fkkeep.still{transition:none}
@@ -385,7 +385,7 @@ tr.me td{background:var(--goodbg)}
 .breathbtn svg{width:28px;height:28px}
 body{padding-bottom:96px}
 body.ended .breathbtn{display:none}
-.calm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(8,26,19,.96);padding:16px;overflow-y:auto}
+.calm{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:grid;place-items:center;background:rgba(8,26,19,.96);padding:16px;overflow-y:auto}
 .calmbox{background:var(--card);color:var(--ink);border-radius:22px;padding:22px 20px;width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .calmbox .row{width:100%}
 .breath{width:190px;height:190px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#dff3e7 0 55%,transparent 56%)}
@@ -421,7 +421,7 @@ td .nm span.crest{width:22px;height:25px}
 .bdg.got em{color:var(--good)}
 
 .filebtn{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.filebtn input{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;width:100%;height:100%;cursor:pointer}
 .filebtn:focus-within{outline:3px solid var(--blue);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.calm.run .bball,.endp .bball{animation-duration:8s}}
 .kitp{align-items:center;text-align:center}
@@ -459,35 +459,35 @@ body{background:repeating-linear-gradient(180deg,rgba(31,122,69,.045) 0 56px,tra
 .top h1 i{font-style:normal;color:#ffcc33}
 .top .pill{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
 .top .pill[aria-pressed=true]{border-color:#ffcc33}
-.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 78%,#fff),var(--blue));box-shadow:0 5px 0 color-mix(in srgb,var(--blue) 55%,#000),inset 0 2px 0 rgba(255,255,255,.28);transition:transform .08s ease-out,box-shadow .08s ease-out;text-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn{background:linear-gradient(180deg,var(--blue),var(--blue));box-shadow:0 5px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.28);transition:transform .08s ease-out,box-shadow .08s ease-out;text-shadow:0 1px 0 rgba(0,0,0,.18)}@supports (color:color-mix(in srgb,red 50%,blue)){.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--blue) 78%,#fff),var(--blue));box-shadow:0 5px 0 color-mix(in srgb,var(--blue) 55%,#000),inset 0 2px 0 rgba(255,255,255,.28)}}
 .btn.yel{background:linear-gradient(180deg,#ffe27a,#ffc21a);box-shadow:0 5px 0 #b88a00,inset 0 2px 0 rgba(255,255,255,.5);text-shadow:none}
 .btn.ghost{background:var(--card);box-shadow:0 4px 0 var(--line);text-shadow:none}
 .today .btn.ghost{background:rgba(255,255,255,.08);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .recreo .btn{box-shadow:0 5px 0 #0f4d2a,inset 0 2px 0 rgba(255,255,255,.25)}
 .btn:active:not(:disabled),.opt:active:not(:disabled),.gcard:active{transform:translateY(3px)}
-.btn:active:not(:disabled){box-shadow:0 2px 0 color-mix(in srgb,var(--blue) 55%,#000),inset 0 2px 0 rgba(255,255,255,.28)}
+.btn:active:not(:disabled){box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.28)}@supports (color:color-mix(in srgb,red 50%,blue)){.btn:active:not(:disabled){box-shadow:0 2px 0 color-mix(in srgb,var(--blue) 55%,#000),inset 0 2px 0 rgba(255,255,255,.28)}}
 .btn.yel:active:not(:disabled){box-shadow:0 2px 0 #b88a00}
 .opt,.tile,.detc,.fpl,.kitpat{box-shadow:0 4px 0 var(--line);transition:transform .08s ease-out,box-shadow .08s ease-out}
-.opt{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 93%,var(--ink)))}
+.opt{background:linear-gradient(180deg,var(--card),var(--card))}@supports (color:color-mix(in srgb,red 50%,blue)){.opt{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 93%,var(--ink)))}}
 .opt:active:not(:disabled),.tile:active:not(:disabled),.detc:active:not(:disabled),.fpl:active:not(:disabled){box-shadow:0 1px 0 var(--line)}
 .tile{box-shadow:0 4px 0 #d4ad2c}
 .opt.ok,.detc.ok,.fslot.on,.syl.f{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
 .panel{box-shadow:0 6px 20px var(--sh);border-color:transparent}
 .gcard{border:0;box-shadow:0 5px 0 var(--line),0 10px 20px var(--sh);transition:transform .12s ease-out}
-.gcard .art{background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.32),transparent 55%),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 68%,#000));position:relative}
+.gcard .art{background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.32),transparent 55%),linear-gradient(160deg,var(--c),rgba(0,0,0,.3));position:relative}@supports (color:color-mix(in srgb,red 50%,blue)){.gcard .art{background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.32),transparent 55%),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 68%,#000))}}
 .gcard .art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 14px,transparent 14px 28px)}
 .gcard .art svg{filter:drop-shadow(0 3px 2px rgba(0,0,0,.28))}
 h3.gh{display:flex;align-items:center;gap:8px;margin-top:6px}
 h3.gh::before{content:"";width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffcc33 60%,#b88a00)}
 .today{box-shadow:0 6px 0 #0f4d2a,0 12px 24px var(--sh)}
-.dot{background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--card) 80%,var(--ink)));border-color:transparent;box-shadow:0 2px 0 var(--line)}
+.dot{background:radial-gradient(circle at 35% 30%,#fff,var(--card));border-color:transparent;box-shadow:0 2px 0 var(--line)}@supports (color:color-mix(in srgb,red 50%,blue)){.dot{background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--card) 80%,var(--ink)))}}
 .dot.cur{box-shadow:0 0 0 3px var(--blue)}
 .dot.g{background:radial-gradient(circle at 35% 30%,#a8f3c6,var(--good))}
 .dot.m{background:radial-gradient(circle at 35% 30%,#ffd2bd,var(--miss))}
 .dot.d{background:radial-gradient(circle at 35% 30%,#fff1b8,#e0a800)}
-.gtop{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 94%,var(--ink)));border-radius:18px;padding:8px 10px;box-shadow:0 4px 0 var(--line)}
-.gico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.3),transparent 60%),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 65%,#000));box-shadow:0 3px 0 color-mix(in srgb,var(--c) 50%,#000)}
+.gtop{background:linear-gradient(180deg,var(--card),var(--card));border-radius:18px;padding:8px 10px;box-shadow:0 4px 0 var(--line)}@supports (color:color-mix(in srgb,red 50%,blue)){.gtop{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 94%,var(--ink)))}}
+.gico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.3),transparent 60%),linear-gradient(160deg,var(--c),rgba(0,0,0,.3));box-shadow:0 3px 0 rgba(0,0,0,.3)}@supports (color:color-mix(in srgb,red 50%,blue)){.gico{background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.3),transparent 60%),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 65%,#000));box-shadow:0 3px 0 color-mix(in srgb,var(--c) 50%,#000)}}
 .gico svg{width:44px;height:34px}
 .howrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.howrow .how{flex:1 1 220px}
 .bigstars svg{animation:starpop .6s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
@@ -502,11 +502,11 @@ body.hinting #vPlay{padding-bottom:120px}
 .burst i.s{border-radius:2px;width:8px;height:12px}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3);opacity:0}}
 /* title screen */
-.title{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:linear-gradient(180deg,#0b2036 0,#16486a 46%,#1f7a45 46%,#1a6b3c 100%);color:#fff;text-align:center;overflow:hidden}
+.title{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:linear-gradient(180deg,#0b2036 0,#16486a 46%,#1f7a45 46%,#1a6b3c 100%);color:#fff;text-align:center;overflow:hidden}
 .title.out{animation:tout .45s ease-in forwards}
 @keyframes tout{to{opacity:0;transform:scale(1.04)}}
 .tscene{position:relative;width:min(560px,100%);aspect-ratio:400/230}
-.tscene svg{position:absolute;inset:0;width:100%;height:100%}
+.tscene svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .tscene canvas{position:absolute;left:50%;bottom:-2%;width:36%;transform:translateX(-50%)}
 .tlogo{display:flex;flex-direction:column;align-items:center;line-height:.9;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;text-shadow:0 4px 0 #0b2036,0 8px 18px rgba(0,0,0,.35)}
 .tlogo span{font-size:clamp(1.1rem,4.5vw,1.5rem);color:#cfe9d6;letter-spacing:.14em}
@@ -518,7 +518,7 @@ body.hinting #vPlay{padding-bottom:120px}
 @media (prefers-reduced-motion:reduce){.burst,.bigstars svg,main:not([hidden])>.wrap,main:not([hidden])>.panel,.opt.ok,.detc.ok,.fslot.on,.syl.f,.tball,.title.out{animation:none!important}}
 
 /* ---------- round 13: every game is played in a night stadium ---------- */
-.arenabg{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;background:#0b1a2e}
+.arenabg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;display:none;background:#0b1a2e}
 .arenabg svg{width:100%;height:100%;display:block}
 body.inarena{background:#0b1a2e}
 body.inarena .arenabg{display:block}
@@ -527,9 +527,9 @@ body.inarena .dots .left,body.inarena #stage>p.muted,body.inarena #stage>p{color
 body.inarena .gtop{background:linear-gradient(180deg,#1b2f45,#0c1826);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.35)}
 body.inarena .gtop h2{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 body.inarena .gtop .pill{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.28)}
-body.inarena .panel{border:0;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--card) 50%,#fff),0 14px 30px rgba(0,0,0,.45)}
+body.inarena .panel{border:0;box-shadow:inset 0 2px 0 var(--card),0 14px 30px rgba(0,0,0,.45)}@supports (color:color-mix(in srgb,red 50%,blue)){body.inarena .panel{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--card) 50%,#fff),0 14px 30px rgba(0,0,0,.45)}}
 body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
-.scenebg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.scenebg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;pointer-events:none}
 /* tiro libre */
 .fk{background:#0b1a2e;box-shadow:0 12px 26px rgba(0,0,0,.4)}
 .fkgoal{border-color:#f3f6f8;background:repeating-linear-gradient(90deg,rgba(255,255,255,.24) 0 1px,transparent 1px 11px),repeating-linear-gradient(0deg,rgba(255,255,255,.24) 0 1px,transparent 1px 11px),linear-gradient(180deg,rgba(4,14,24,.55),rgba(4,14,24,.2));box-shadow:inset 0 3px 0 rgba(0,0,0,.18),2px 3px 0 rgba(0,0,0,.28)}
@@ -560,10 +560,10 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
 /* cards and pieces get weight */
 .mc{background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.45),transparent 48%),repeating-linear-gradient(90deg,#2f6fd6 0 14px,#e8f0ff 14px 22px);box-shadow:0 4px 0 #143f86,0 8px 14px rgba(0,0,0,.22)}
 .mc.open,.mc.res.open{box-shadow:0 4px 0 var(--line),0 8px 14px rgba(0,0,0,.18)}
-.mc.done{box-shadow:0 4px 0 color-mix(in srgb,var(--good) 55%,#000)}
-.dcard{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--ink)));box-shadow:0 5px 0 var(--line),0 10px 20px rgba(0,0,0,.2)}
+.mc.done{box-shadow:0 4px 0 rgba(0,0,0,.3)}@supports (color:color-mix(in srgb,red 50%,blue)){.mc.done{box-shadow:0 4px 0 color-mix(in srgb,var(--good) 55%,#000)}}
+.dcard{background:linear-gradient(180deg,var(--card),var(--card));box-shadow:0 5px 0 var(--line),0 10px 20px rgba(0,0,0,.2)}@supports (color:color-mix(in srgb,red 50%,blue)){.dcard{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--ink)))}}
 .fcard,.refc,.zone,.bin,.fslot,.syl{box-shadow:0 4px 0 var(--line)}
-.fcard,.refc{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 93%,var(--ink)))}
+.fcard,.refc{background:linear-gradient(180deg,var(--card),var(--card))}@supports (color:color-mix(in srgb,red 50%,blue)){.fcard,.refc{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 93%,var(--ink)))}}
 .refc .rcard,.refc.ok .rcard,.refc.no .rcard{background-image:linear-gradient(135deg,rgba(255,255,255,.45),transparent 50%,rgba(0,0,0,.15))}
 .pile{background:linear-gradient(180deg,#ffe27a,#ffc21a);box-shadow:0 5px 0 #b88a00,inset 0 2px 0 rgba(255,255,255,.5)}
 .seqbox{border:0;box-shadow:0 14px 30px rgba(0,0,0,.35)}
@@ -590,8 +590,8 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
 .fsf{position:relative;display:block}
 .fnum{position:absolute;right:-8px;bottom:2px;min-width:26px;text-align:center;font:800 1.15rem/1.25 'Baloo 2',system-ui,sans-serif;font-style:normal;background:#fff;color:#13241b;border-radius:8px;padding:0 4px;box-shadow:0 2px 0 rgba(0,0,0,.3)}
 .ttp,.ttp.face{background:none;border:0;box-shadow:none;border-radius:50%}
-.ttp svg{position:absolute;inset:-14%;width:128%;height:128%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-.ttp.face::before{content:'';position:absolute;inset:-10%;border-radius:50%;box-shadow:0 0 0 4px #ffcc33;background:rgba(255,204,51,.18)}
+.ttp svg{position:absolute;top:-14%;right:-14%;bottom:-14%;left:-14%;width:128%;height:128%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.ttp.face::before{content:'';position:absolute;top:-10%;right:-10%;bottom:-10%;left:-10%;border-radius:50%;box-shadow:0 0 0 4px #ffcc33;background:rgba(255,204,51,.18)}
 .ttp span{position:absolute;right:76%;top:50%;transform:translateY(-50%);box-shadow:0 2px 0 rgba(0,0,0,.3)}
 /* round 15: movement driven frame by frame */
 #sBall,#sKeeper,#sKicker,#sBSh,#sKSh{transition:none!important}
@@ -603,18 +603,141 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
 .passbox{position:relative}
 .pball{position:absolute;left:0;top:0;width:16px;height:16px;margin:-14px 0 0 -8px;pointer-events:none;z-index:2;display:none}
 .pball svg{width:100%;height:100%;display:block}
+/* ---------- round 16: Cancha Kids on tablets ---------- */
+.stk{position:relative;padding:0;border:0;background:none;width:100%;font:inherit;color:inherit;text-align:center;-webkit-tap-highlight-color:transparent}
+button.stk{cursor:pointer;transition:transform .15s ease-out}
+button.stk:active{transform:scale(.96)}
+.stknew{position:absolute;top:2%;right:-2%;transform:rotate(8deg);background:#e11d48;color:#fff;font:800 .8rem/1 'Baloo 2',system-ui,sans-serif;padding:5px 8px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none}
+.alhead{display:flex;flex-direction:column;gap:8px}
+.alhead .meter{height:14px;border-radius:999px;background:var(--soft);overflow:hidden}
+.alhead .meter i{display:block;height:100%;background:var(--acc);transition:width .5s ease-out}
+.alsec{display:flex;flex-direction:column;gap:12px}
+.alsec h3{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.alsec h3 small{font:800 .95rem 'Nunito',system-ui,sans-serif;color:var(--muted)}
+@media(min-width:760px){.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.alrecent{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.alrecent .stk{width:72px;flex:0 0 auto}
+.alrecent p{flex:1 1 140px;margin:0}
+/* big card viewer */
+.cview{position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:max(14px,env(safe-area-inset-top,0px)) 12px max(14px,env(safe-area-inset-bottom,0px));background:rgba(6,18,28,.95);color:#fff;touch-action:pan-y;animation:cvin .22s ease-out}
+@keyframes cvin{from{opacity:0}}
+.cvx{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.cvbody{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,28px);width:100%}
+.cvcard{position:relative;width:min(78vw,calc((100vh - 190px)*2/3),460px);filter:drop-shadow(0 16px 26px rgba(0,0,0,.55));animation:cvpop .32s cubic-bezier(.2,.8,.3,1.1)}
+.cvcard svg{display:block;width:100%;height:auto}
+@keyframes cvpop{from{transform:scale(.9);opacity:0}}
+.cvnav{flex:0 0 auto;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);display:grid;place-items:center;padding:0}
+.cvnav svg{width:30px;height:30px}
+.cvnav:disabled{opacity:.25}
+.cvinfo{font:800 clamp(1.3rem,3.6vw,1.8rem)/1.1 'Baloo 2',system-ui,sans-serif;text-align:center;margin:0}
+.cvsub{color:#cfdde7;font-weight:800;text-align:center;margin:0}
+@media (max-width:520px){.cvnav{width:52px;height:52px}.cvcard{width:min(66vw,calc((100vh - 190px)*2/3))}}
+/* new card on the result screen: a packet that flips open */
+.stkflip{display:block;width:100%;padding:0;border:0;background:none;-webkit-perspective:900px;perspective:900px;cursor:pointer}
+.sfin{position:relative;display:block;transition:transform .75s cubic-bezier(.3,.7,.3,1);-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+.sfback,.sffront{display:block;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.sffront{position:absolute;top:0;left:0;width:100%;transform:rotateY(180deg)}
+.sfback svg,.sffront .stk svg{display:block;width:100%;height:auto}
+.stkflip.open .sfin{transform:rotateY(180deg)}
+.stkflip:not(.open) .sfback{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
+.newstk .tap{margin-top:8px;text-align:center;font-weight:800;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.sfin{transition:none}.stkflip:not(.open) .sfback,.cvcard,.cviewbutton.stk{transition:none}}
+/* portrait tablets: a little more room */
+@media (min-width:600px) and (min-height:700px){
+  html{font-size:17.5px}
+  body{font-size:18px;padding-top:18px}
+  .btn{min-height:60px}
+  .pill{min-height:48px}
+  .newstk{max-width:260px}
+}
+/* tablets held sideways (and wide screens): game picture on the left, questions on the right */
+@media (orientation:landscape) and (min-width:800px){
+  .wrap{max-width:1180px}
+  body{padding-top:10px}
+  .top{gap:8px}
+  .top h1{font-size:1.7rem}
+  .games{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .alrecent .stk{width:84px}
+  .newstk{max-width:200px}
+  #vPlay>.wrap{gap:12px}
+  #vPlay>.wrap:not(.lsplit)>#stage{max-width:900px;width:100%;margin:0 auto}
+  #vPlay>.wrap.lsplit{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);column-gap:22px;row-gap:0;align-items:start;grid-auto-flow:row dense}
+  #vPlay>.wrap.lsplit>*{grid-column:2;margin-bottom:12px}
+  #vPlay>.wrap.lsplit>.gtop{grid-column:1/-1}
+  #vPlay>.wrap.lsplit>#stage{display:contents}
+  #vPlay>.wrap.lsplit #stage>*{grid-column:2;margin-bottom:12px}
+  #vPlay>.wrap.lsplit #stage>.lvis{grid-column:1;grid-row:2/span 30;position:-webkit-sticky;position:sticky;top:10px;align-self:start;margin-bottom:0}
+  .lsplit .scene,.lsplit .fk,.lsplit .tt,.lsplit .jgrid,.lsplit .passbox,.lsplit .stand-box,.lsplit .seqbox,.lsplit .board{width:100%;margin-left:auto;margin-right:auto}
+  .lsplit .scene{max-width:calc((100vh - 170px)*400/260)}
+  .lsplit .fk{max-width:calc((100vh - 170px)*4/3)}
+  .lsplit .tt{max-width:calc((100vh - 170px)*1.6)}
+  .lsplit .jgrid{max-width:calc((100vh - 170px)*1.25)}
+  .lsplit .dom{width:min(100%,calc((100vh - 170px)*.8));max-height:none}
+  .lsplit .opts{gap:10px}
+  .mem{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .hbwrap{max-width:calc((100vh - 260px)*16/9);width:100%;margin-left:auto;margin-right:auto}
+  .title{gap:8px;padding:12px}
+  .tscene{width:min(560px,100%,calc((100vh - 290px)*400/230))}
+  .title .btn{min-height:58px}
+  .avprev{position:-webkit-sticky;position:sticky;top:10px}
+  .calmbox{max-height:100%;overflow-y:auto}
+}
+/* trivia */
+.qzn{margin:0;text-align:center;font-weight:800;color:var(--muted);font-size:.95rem}
+.qzq{text-align:center}
+.qzfb{display:flex;gap:12px;align-items:center;font-weight:700;line-height:1.35}
+.qzfb b{font-weight:900}
+.qzface{flex:0 0 auto;width:64px;height:76px;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.08);display:flex;align-items:flex-end;justify-content:center}
+.qzface img,.qzface svg{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.qzown{font-style:normal;font-weight:900;white-space:nowrap}
+/* parents: backup and report */
+.bkrow{display:flex;flex-wrap:wrap;gap:10px}
+.bkrow .btn{flex:1 1 200px}
+.repbody{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.repsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.repsum div{background:var(--soft);border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column}
+.repsum b{font:800 2rem/1.1 'Baloo 2',system-ui,sans-serif}
+.repsum span{font-size:.85rem;color:var(--muted);font-weight:700}
+.repchart{width:100%;height:auto;display:block}
+.repchart .rgood{fill:var(--good)}.repchart .rmiss{fill:#e8a33d}.repchart .raxis{stroke:var(--line);stroke-width:1.5}.repchart .rlab{fill:var(--muted);font:700 11px Nunito,system-ui,sans-serif}
+.replegend{margin:0;color:var(--muted);font-size:.9rem;font-weight:700}
+.replegend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-left:8px}
+.replegend .lg{background:var(--good);margin-left:0}.replegend .lm{background:#e8a33d}
+.reptabs,.repgames{display:flex;flex-direction:column;gap:8px}
+.reprow{display:grid;grid-template-columns:7.5em 1fr auto auto;gap:10px;align-items:center;font-size:.95rem}
+.repgames .reprow{grid-template-columns:1fr auto auto auto auto}
+.repbar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.repbar i{display:block;height:100%;background:var(--good);border-radius:6px}
+.repn{color:var(--muted);font-weight:700;white-space:nowrap}
+.reptag{font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--soft)}
+.reptag.ok{background:var(--goodbg);color:var(--good)}.reptag.hard{background:var(--missbg);color:var(--miss)}.reptag.mid{color:var(--blue)}
+.rephard{display:flex;flex-wrap:wrap;gap:8px}
+.rephard span{background:var(--missbg);color:var(--miss);border-radius:12px;padding:6px 12px;font-weight:700}
+@media (max-width:520px){.repsum{grid-template-columns:repeat(2,minmax(0,1fr))}.reprow{grid-template-columns:6.5em 1fr auto}.reprow .reptag{grid-column:1/-1;justify-self:start}.repgames .reprow{grid-template-columns:1fr auto auto}}
+@media print{
+  body.printing{background:#fff!important;color:#111!important;padding:0!important}
+  body.printing *{visibility:hidden!important}
+  body.printing #vRep,body.printing #vRep *{visibility:visible!important}
+  body.printing #vRep{position:absolute;left:0;top:0;width:100%}
+  body.printing #vRep .noprint{display:none!important}
+  body.printing #vRep .panel{background:#fff!important;color:#111!important;border-color:#bbb!important;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing #vRep .muted,body.printing #vRep .repn{color:#444!important}
+}
 </style>
 </head>
 <body>
 <div class="arenabg" id="arena" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="cview" id="cView" role="dialog" aria-modal="true" aria-labelledby="cvI" hidden><button class="pill cvx" id="cvX" type="button">Cerrar</button><div class="cvbody"><button class="cvnav" id="cvP" type="button" aria-label="Cromo anterior"></button><div class="cvcard" id="cvC"></div><button class="cvnav" id="cvN" type="button" aria-label="Cromo siguiente"></button></div><p class="cvinfo" id="cvI"></p><p class="cvsub" id="cvS"></p><p class="cvsub" id="cvK"></p></div>
 <div class="hint" id="hint" role="status" hidden></div>
-<div class="title" id="vTitle" hidden><div class="tscene" id="tScene"></div><div class="tlogo"><span>ESTADIO</span><b>PENAL MULTI</b></div><p id="tHi">¡Hola! ¿Listo para jugar?</p><button class="btn yel" id="tPlay" type="button">Jugar</button></div>
+<div class="title" id="vTitle" hidden><div class="tscene" id="tScene"></div><div class="tlogo"><span>CANCHA</span><b>KIDS</b></div><p id="tHi">¡Hola! ¿Listo para jugar?</p><button class="btn yel" id="tPlay" type="button">Jugar</button></div>
 <div class="calm" id="calm" role="dialog" aria-modal="true" aria-labelledby="calmH" hidden><div class="calmbox"><h2 id="calmH">Respira con la pelota</h2><div class="breath"><span class="bball"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="#fff" stroke="#1b1b1b" stroke-width="1.4"/><polygon points="0,-5 4.8,-1.5 3,4 -3,4 -4.8,-1.5" fill="#1b1b1b"/></svg></span></div><p class="btxt" id="btxt" aria-live="polite">Inspira por la nariz…</p><div class="bdots" id="bdots" aria-hidden="true"></div><p class="muted">Cuando la pelota crece, toma aire. Cuando se achica, bótalo.</p><div class="row"><button class="btn" id="calmDone" type="button">Ya estoy mejor</button></div></div></div>
 <div class="calm" id="brk" role="dialog" aria-modal="true" aria-labelledby="brkH" hidden><div class="calmbox"><h2 id="brkH">¿Hacemos una pausa cortita?</h2><p>Las preguntas difíciles cansan a cualquiera. Ahora vienen unas más fáciles.</p><div class="row"><button class="btn" id="brkCalm" type="button">Respirar con la pelota</button><button class="btn ghost" id="brkGo" type="button">Seguir jugando</button></div></div></div>
 <div class="wrap">
   <div class="top">
-    <h1>Penal <i>Multi</i></h1>
+    <h1>Cancha <i>Kids</i></h1>
     <button class="breathbtn" id="calmBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#dff3e7" stroke="#2e8b4d" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#2e8b4d"/></svg>Respirar</button>
     <button class="pill" id="soundBtn" type="button" aria-pressed="true">Sonido: sí</button>
     <button class="pill" id="setBtn" type="button">Ajustes</button>
@@ -653,6 +776,7 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
           <div class="meter" aria-hidden="true"><i id="albumMeter"></i></div>
           <button class="btn ghost" id="albumBtn" type="button" style="flex:0 0 auto">Ver álbum</button>
         </div>
+        <div class="alrecent" id="alRecent" hidden></div>
         <p class="muted">Cada juego que terminas te da un cromo nuevo: leyendas y los cracks nominados al Balón de Oro 2026.</p>
       </section>
     </div>
@@ -683,8 +807,8 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
   <main id="vAlbum" hidden>
     <div class="wrap">
       <div class="gtop"><h2 id="alH">Mi álbum</h2><button class="pill" id="alBack" type="button">Volver al vestuario</button></div>
-      <p class="muted" id="alP"></p>
-      <div class="cards" id="alCards"></div>
+      <div class="alhead"><div class="meter" aria-hidden="true"><i id="alMeter"></i></div><p class="muted" id="alP"></p></div>
+      <div id="alCards" class="wrap"></div>
     </div>
   </main>
 
@@ -760,12 +884,32 @@ body.inarena .top{box-shadow:0 6px 0 #050f1c,0 10px 24px rgba(0,0,0,.4)}
           <div class="chips" id="limChips"></div>
           <p class="muted" id="limTxt"></p>
           <button class="btn ghost" id="moreBtn" type="button">Dar 15 minutos más hoy</button>
+          <p><b>Informe de avance</b></p>
+          <p class="muted">Qué tablas domina, cuáles le cuestan y cuánto ha practicado. Se puede guardar como PDF o imagen para mostrarlo a su médico o al colegio.</p>
+          <button class="btn ghost" id="repBtn" type="button">Ver informe de avance</button>
+          <p><b>Copia de seguridad</b></p>
+          <p class="muted">Guarda estrellas, cromos, copas e informe en un archivo. Así pasas todo de un teléfono a la tablet.</p>
+          <div class="bkrow"><button class="btn ghost" id="bkSave" type="button">Guardar copia</button><button class="btn ghost" id="bkLoad" type="button">Cargar copia</button></div>
+          <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+          <p class="muted" id="bkMsg" aria-live="polite"></p>
+          <div class="bkrow"><button class="btn" id="bkGo" type="button" hidden>Reemplazar con la copia</button><button class="btn ghost" id="bkNo" type="button" hidden>Cancelar</button></div>
         </div>
       </section>
       <section class="panel">
         <h3>Empezar de cero</h3>
         <p class="muted">Borra estrellas, cromos y copas guardados en este aparato.</p>
         <button class="btn ghost" id="resetBtn" type="button">Borrar progreso</button>
+      </section>
+    </div>
+  </main>
+  <main id="vRep" hidden>
+    <div class="wrap rep">
+      <div class="gtop"><h2>Informe de avance</h2><button class="pill noprint" id="repBack" type="button">Volver</button></div>
+      <div id="repBody" class="repbody"></div>
+      <section class="panel noprint">
+        <h3>Guardar o compartir</h3>
+        <div class="bkrow"><button class="btn" id="repPdf" type="button">Imprimir o guardar PDF</button><button class="btn ghost" id="repImg" type="button">Compartir como imagen</button></div>
+        <p class="muted" id="repMsg" aria-live="polite"></p>
       </section>
     </div>
   </main>
@@ -868,7 +1012,7 @@ if (!Array.isArray(S.tables)) S.tables = [2, 3, 4, 5];
 S.tables = S.tables.filter(n => n >= 1 && n <= 9);
 if (!S.tables.length) S.tables = [2, 3, 4, 5];
 if (!findTeam(S.team)) S.team = 'chi';
-['best', 'plays', 'missed'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
+['best', 'plays', 'missed', 'fs', 'gs', 'ts', 'hist', 'gl', 'tl'].forEach(k => { if (!S[k] || typeof S[k] !== 'object') S[k] = {}; });
 if (!Array.isArray(S.stickers)) S.stickers = [];
 if (!Array.isArray(S.last)) S.last = [];
 S.cfg = Object.assign({ on: true, need: 20, min: 10, ball: 'slow' }, S.cfg && typeof S.cfg === 'object' ? S.cfg : {});
@@ -889,21 +1033,62 @@ if (!['slow', 'normal', 'fast'].includes(S.cfg.ball)) S.cfg.ball = 'slow';
   }
 });
 if (!['syl', 'let'].includes(S.silMode)) S.silMode = 'syl';
+if (!Array.isArray(S.quizLast)) S.quizLast = [];
 const persist = () => { save('ph-state', S); save('pm-team', S.team); save('pm-tables', S.tables); save('pm-sound', S.sound); };
 const myTeam = () => findTeam(S.team);
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+/* ---------- progress log for the parents' report (stays on this device) ---------- */
+function dkey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function histDay(k) { if (!S.hist[k] || typeof S.hist[k] !== 'object') S.hist[k] = { r: 0, w: 0 }; return S.hist[k]; }
+function trimHist() { const ks = Object.keys(S.hist).sort(); while (ks.length > 120) delete S.hist[ks.shift()]; }
+function archiveDay(d) {
+  const p = String(d && d.date || '').split('-').map(Number);
+  if (p.length !== 3 || p.some(x => !(x > 0))) return;
+  const h = histDay(dkey(new Date(p[0], p[1] - 1, p[2])));
+  h.sec = Math.max(h.sec || 0, d.sec || 0); h.games = Math.max(h.games || 0, d.games || 0); h.stars = Math.max(h.stars || 0, d.stars || 0);
+  trimHist();
+}
+function logAns(ok) {
+  const h = histDay(dkey()); if (ok) h.r = (h.r || 0) + 1; else h.w = (h.w || 0) + 1;
+  const id = cur && cur.id;
+  if (id && RUN[id]) { const g = Array.isArray(S.gs[id]) ? S.gs[id] : (S.gs[id] = [0, 0]); g[ok ? 0 : 1]++; }
+}
+/* difficulty per times table: up after 5 right in a row on that table, down after 2 misses in a row. Nothing on screen changes. */
+const TB = {};
+function tlv(t) { if (!(S.tl[t] >= 0 && S.tl[t] <= 2)) S.tl[t] = S.lvl === 0 ? 0 : 1; return S.tl[t]; }
+function factTable(f) {
+  if (f.t) return f.t;
+  const ia = S.tables.includes(f.a), ib = S.tables.includes(f.b);
+  return ia && ib ? Math.max(f.a, f.b) : ia ? f.a : ib ? f.b : Math.max(f.a, f.b);
+}
+function tableStep(t, ok) {
+  if (!(t >= 1 && t <= 10)) return;
+  const s = TB[t] || (TB[t] = { s: 0, m: 0 });
+  if (ok) { s.m = 0; s.s++; if (s.s >= 5 && tlv(t) < 2) { S.tl[t] = tlv(t) + 1; s.s = 0; } }
+  else { s.s = 0; s.m++; if (s.m >= 2 && tlv(t) > 0) { S.tl[t] = tlv(t) - 1; s.m = 0; } }
+}
+function logFact(f, ok) {
+  if (!f || !(f.a > 0) || !(f.b > 0) || f.a > 12 || f.b > 12) return;
+  const k = Math.min(f.a, f.b) + 'x' + Math.max(f.a, f.b);
+  const e = Array.isArray(S.fs[k]) ? S.fs[k] : (S.fs[k] = [0, 0, 0]);
+  e[ok ? 0 : 1]++; e[2] = Date.now();
+  const t = factTable(f);
+  if (t >= 1 && t <= 10) { const e2 = Array.isArray(S.ts[t]) ? S.ts[t] : (S.ts[t] = [0, 0]); e2[ok ? 0 : 1]++; }
+  tableStep(t, ok);
+}
+if (!S.logStart) S.logStart = dkey();
 
 /* ---------- multiplication facts ---------- */
 function fact() {
-  if (S.lvl === 0) { let a = pick(S.tables), b = 1 + rand(5); if (rand(2)) [a, b] = [b, a]; return { a, b }; }
+  const t = pick(S.tables), lv = tlv(t);
   const miss = Object.keys(S.missed);
-  if (miss.length && Math.random() < 0.3) {
+  if (lv > 0 && miss.length && Math.random() < 0.3) {
     const [a, b] = pick(miss).split('x').map(Number);
     if (S.tables.includes(a) || S.tables.includes(b)) return { a, b };
   }
-  let a = pick(S.tables), b = 1 + rand(9);
+  let a = t, b = lv === 0 ? 1 + rand(5) : lv === 1 ? 1 + rand(9) : 4 + rand(6);
   if (rand(2)) [a, b] = [b, a];
-  return { a, b };
+  return { a, b, t };
 }
 function factSeq(n, distinctProduct) {
   const out = [], seen = new Set();
@@ -918,6 +1103,7 @@ function factSeq(n, distinctProduct) {
 let toastT = 0;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3600); }
 function gotRight() {
+  logAns(true);
   adapt(true);
   if (!S.cfg.on) return;
   S.rc.progress++;
@@ -930,6 +1116,7 @@ function gotRight() {
 }
 function mark(f, ok) {
   const k = f.a + 'x' + f.b;
+  logFact(f, ok);
   if (ok) { gotRight(); if (S.missed[k]) { S.missed[k]--; if (S.missed[k] <= 0) delete S.missed[k]; } }
   else { S.missed[k] = 2; adapt(false); }
   persist();
@@ -1824,6 +2011,7 @@ const I = {
   silabas: '<svg viewBox="0 0 80 60"><g font-family="Baloo 2,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#3a2c00"><rect x="4" y="18" width="22" height="24" rx="5" fill="#fff4cc"/><text x="15" y="35">PE</text><rect x="29" y="18" width="22" height="24" rx="5" fill="#fff4cc"/><text x="40" y="35">LO</text><rect x="54" y="18" width="22" height="24" rx="5" fill="#fff" fill-opacity=".6"/><text x="65" y="35">TA</text></g></svg>',
   bus: '<svg viewBox="0 0 80 60"><rect x="6" y="12" width="66" height="32" rx="8" fill="#fff"/><g fill="#0369a1"><rect x="12" y="18" width="11" height="11" rx="2"/><rect x="27" y="18" width="11" height="11" rx="2"/><rect x="42" y="18" width="11" height="11" rx="2"/><rect x="57" y="18" width="9" height="18" rx="2"/></g><circle cx="20" cy="46" r="6" fill="#1b1b1b" stroke="#fff" stroke-width="2"/><circle cx="56" cy="46" r="6" fill="#1b1b1b" stroke="#fff" stroke-width="2"/></svg>',
   quien: '<svg viewBox="0 0 80 60"><circle cx="34" cy="26" r="15" fill="none" stroke="#fff" stroke-width="5"/><path d="M45 37l16 16" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="34" y="33" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="18" fill="#ffcc33">?</text></svg>',
+  quiz: '<svg viewBox="0 0 80 60"><path d="M28 8h24v10a12 12 0 0 1-24 0z" fill="#ffcc33"/><path d="M28 11h-6a6 6 0 0 0 6 9M52 11h6a6 6 0 0 1-6 9" fill="none" stroke="#ffcc33" stroke-width="3"/><rect x="37" y="29" width="6" height="8" fill="#ffcc33"/><rect x="30" y="37" width="20" height="6" rx="2" fill="#fff"/><circle cx="64" cy="40" r="12" fill="#fff"/><text x="64" y="46" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="17" fill="#9a6700">?</text></svg>',
   dobles: '<svg viewBox="0 0 80 60"><g fill="#fff"><circle cx="16" cy="22" r="7"/><circle cx="16" cy="40" r="7"/></g><path d="M40 8v44" stroke="#ffcc33" stroke-width="3" stroke-dasharray="4 3"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 2"><circle cx="64" cy="22" r="7"/><circle cx="64" cy="40" r="7"/></g></svg>',
   palabras: '<svg viewBox="0 0 80 60"><g font-family="Baloo 2,sans-serif" font-weight="800" font-size="18" text-anchor="middle" fill="#3a2c00"><rect x="6" y="16" width="20" height="24" rx="4" fill="#fff4cc"/><text x="16" y="34">G</text><rect x="30" y="16" width="20" height="24" rx="4" fill="#fff4cc"/><text x="40" y="34">O</text><rect x="54" y="16" width="20" height="24" rx="4" fill="#fff4cc"/><text x="64" y="34">L</text></g></svg>'
 };
@@ -1852,18 +2040,19 @@ const GAMES = [
   { id: 'camiseta', name: 'Camiseta', skill: 'Crear', line: 'Diseña tu propia camiseta.', how: 'Elige un color, un diseño y un segundo color. Después guárdala en tu vestuario. Aquí no hay respuestas malas.', col: '#0891b2' },
   { id: 'bus', name: 'Bus', skill: 'Sumar y restar', line: 'Viaje al estadio: suma y resta en el camino.', how: 'Lee lo que pasa en el viaje y elige el número. Son 5 cuentas: paradas del bus e historias del equipo.', col: '#0369a1' },
   { id: 'quien', name: '¿Quién es?', skill: 'Lógica', line: 'Lee las pistas y encuentra al jugador.', how: 'Lee las pistas: color de camiseta y número. Toca al único jugador que cumple todas. Son 4 jugadores.', col: '#7e22ce' },
+  { id: 'quiz', name: 'Trivia', skill: 'Fútbol', line: 'Balón de Oro y Mundiales. ¿Cuánto sabes?', how: 'Lee la pregunta y elige la respuesta. Si fallas, tienes otro intento. Son 6 preguntas.', col: '#9a6700' },
   { id: 'dobles', name: 'Dobles', skill: 'Multiplicar', line: 'El espejo repite las pelotas. Cuenta el doble.', how: 'Mira las pelotas y su reflejo. Elige cuántas hay en total. El doble es lo mismo que la tabla del 2. Son 5 dobles.', col: '#be185d' }
 ];
 const GROUPS = [
   { name: 'Partidos y tiros', ids: ['penales', 'tirolibre', 'cabezazo', 'tacataca', 'arquero', 'liga'] },
   { name: 'Cartas y conteo', ids: ['memoria', 'duelo', 'arbitro', 'dobles', 'tribuna', 'pases', 'dominadas', 'reparto'] },
   { name: 'Leer y sumar', ids: ['bus', 'fichajes', 'relato', 'silabas'] },
-  { name: 'Pensar y crear', ids: ['quien', 'jugada', 'secuencias', 'formacion', 'camiseta'] }
+  { name: 'Pensar y crear', ids: ['quiz', 'quien', 'jugada', 'secuencias', 'formacion', 'camiseta'] }
 ];
 const G = id => GAMES.find(g => g.id === id);
 
 /* ---------- views ---------- */
-const VIEWS = ['vHome', 'vPlay', 'vResult', 'vAlbum', 'vSet', 'vAv', 'vEnd'];
+const VIEWS = ['vHome', 'vPlay', 'vResult', 'vAlbum', 'vSet', 'vAv', 'vEnd', 'vRep'];
 function show(v) { VIEWS.forEach(k => { $(k).hidden = k !== v; }); arenaOn(v === 'vPlay' || v === 'vResult'); window.scrollTo(0, 0); }
 /* round 13: night-stadium backdrops shared by the game screen and the scene games */
 function nightBG(o) {
@@ -1923,7 +2112,7 @@ function newTrain() {
   const recent = S.last.slice(0, 3);
   let pool = shuffle(GAMES.map(g => g.id)).sort((x, y) => recent.includes(x) - recent.includes(y));
   let list = pool.slice(0, 3);
-  if (!list.some(id => G(id).skill !== 'Multiplicar')) list[2] = pick(['secuencias', 'fichajes', 'jugada', 'relato', 'silabas', 'formacion', 'camiseta', 'bus', 'quien'].filter(id => !list.includes(id)));
+  if (!list.some(id => G(id).skill !== 'Multiplicar')) list[2] = pick(['quiz', 'secuencias', 'fichajes', 'jugada', 'relato', 'silabas', 'formacion', 'camiseta', 'bus', 'quien'].filter(id => !list.includes(id)));
   S.train = { date: todayStr(), list: shuffle(list), done: 0 };
   persist();
 }
@@ -1946,6 +2135,7 @@ function renderHome() {
   renderRecreo();
   $('albumTxt').textContent = 'Mi álbum: ' + S.stickers.length + ' de ' + LEG.length;
   $('albumMeter').style.width = (100 * S.stickers.length / LEG.length) + '%';
+  renderRecent();
   renderAvBar();
   show('vHome');
 }
@@ -2002,7 +2192,7 @@ function multHint(a, b) {
 function second(key, btn, hint, f) {
   if (retryOf === key) { hideHint(); if (!(f && f.a)) { retryPending = false; adapt(false); } return false; }
   retryOf = key;
-  if (f && f.a && f.b) S.missed[f.a + 'x' + f.b] = 2;
+  if (f && f.a && f.b) { S.missed[f.a + 'x' + f.b] = 2; logFact(f, false); }
   adapt(false);
   retryPending = true;
   if (btn) { btn.disabled = true; btn.classList.add('tried'); }
@@ -2016,12 +2206,14 @@ function adapt(ok) {
     hideHint();
     if (retryPending) { retryPending = false; return; }
     AD.run = 0; AD.streak++;
-    if (S.lvl === 0 && AD.streak >= 6) { S.lvl = 1; AD.streak = 0; persist(); }
+    if (S.lvl === 0 && AD.streak >= 6) { S.lvl = 1; if (cur) S.gl[cur.id] = 1; AD.streak = 0; persist(); }
     return;
   }
   retryPending = false;
-  AD.streak = 0; AD.run++;
-  if (AD.run >= 2 && S.lvl !== 0) { S.lvl = 0; persist(); }
+  logAns(false);
+  AD.streak = 0; AD.run++; AD.roundMiss = (AD.roundMiss || 0) + 1;
+  { const now = Date.now(); if (now - (AD.lastMiss || 0) < 2500) AD.run++; AD.lastMiss = now; }
+  if (AD.run >= 2 && S.lvl !== 0) { S.lvl = 0; if (cur) S.gl[cur.id] = 0; persist(); }
   if (AD.run >= 4 && Date.now() - AD.brkAt > 240000) { AD.brkAt = Date.now(); AD.run = 0; setTimeout(breakSuggest, 1500); }
 }
 function breakSuggest() {
@@ -2062,6 +2254,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('calm')
 /* ---------- daily play time ---------- */
 let lastGame = false, ended = false;
 function dayRec() {
+  if (S.day && typeof S.day === 'object' && S.day.date && S.day.date !== todayStr()) archiveDay(S.day);
   if (!S.day || typeof S.day !== 'object' || S.day.date !== todayStr()) S.day = { date: todayStr(), sec: 0, warned: false, extra: 0, games: 0, stars: 0 };
   return S.day;
 }
@@ -2173,6 +2366,8 @@ function startGame(id, train, opts) {
   token++; retryOf = null; retryPending = false; hideHint();
   const my = token, g = G(id), free = !!(opts && opts.free);
   cur = { id, train };
+  if (!(S.gl[id] === 0 || S.gl[id] === 1)) S.gl[id] = S.lvl === 0 ? 0 : 1;
+  S.lvl = S.gl[id]; AD.roundMiss = 0; AD.done = false;
   $('gTitle').textContent = free ? 'Recreo: cabezazos libres' : g.name;
   $('gIcon').innerHTML = I[id] || ''; $('gIcon').style.setProperty('--c', g.col);
   $('gHow').textContent = free ? 'Juego libre, sin preguntas. Cuando quede 1 minuto te aviso.' : g.how;
@@ -2188,9 +2383,10 @@ function startGame(id, train, opts) {
   };
   RUN[id](stage, api, opts || {});
 }
-$('backBtn').addEventListener('click', () => { token++; hideHint(); try { speechSynthesis.cancel(); } catch (e) {} renderHome(); });
+$('backBtn').addEventListener('click', () => { if (cur && !AD.done && AD.roundMiss > 0 && S.gl[cur.id] === 1) { S.gl[cur.id] = 0; persist(); } token++; hideHint(); try { speechSynthesis.cancel(); } catch (e) {} renderHome(); });
 
 function award(stars) {
+  AD.done = true;
   const id = cur.id;
   S.best[id] = Math.max(S.best[id] || 0, stars);
   S.plays[id] = (S.plays[id] || 0) + 1;
@@ -2210,7 +2406,7 @@ function finish(stars, title, line) {
   $('rStars').innerHTML = [1, 2, 3].map(n => starSVG(n <= stars)).join('');
   $('rTitle').textContent = cup ? '¡Entrenamiento completo! Ganaste una copa' : title;
   $('rLine').textContent = stars === 1 && !cup ? line + ' ' + pick(['Cada partido te hace más fuerte.', 'Los cracks también practican así.', 'La próxima vez te sale mejor.']) : line;
-  $('rSticker').innerHTML = stk ? `<p class="resmsg" style="font-weight:800;margin-bottom:8px">¡Cromo nuevo para tu álbum!</p><div class="newstk">${stickerHTML(stk, true)}</div>` : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
+  $('rSticker').innerHTML = stk ? newCardHTML(stk) : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
   const btns = [];
   const tr = S.train;
   if (lastGame || overToday()) btns.push(`<button class="btn" type="button" data-a="end">Terminar por hoy</button>`);
@@ -2240,17 +2436,88 @@ $('rBtns').addEventListener('click', e => {
 });
 
 /* ---------- album ---------- */
-function stickerHTML(l, owned) {
-  return owned ? `<div class="stk${l.face ? ' gold' : ' icon'}">${cardSVG(l)}</div>` : `<div class="stk lock">${lockedCardSVG(LEG.indexOf(l) + 1)}</div>`;
+const ARROW = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 4L7 12L15 20' : 'M9 4L17 12L9 20'}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function stickerHTML(l, owned, fresh) {
+  return owned ? `<button type="button" class="stk${l.face ? ' gold' : ' icon'}" data-card="${l.id}" aria-label="Ver el cromo de ${esc(l.name)}">${cardSVG(l)}${fresh ? '<span class="stknew">¡Nuevo!</span>' : ''}</button>`
+    : `<div class="stk lock" data-lock="1">${lockedCardSVG(LEG.indexOf(l) + 1)}</div>`;
+}
+function cardBackSVG() {
+  return `<svg viewBox="0 0 200 300" role="img" aria-label="Sobre con un cromo nuevo" font-family="'Baloo 2',Nunito,system-ui,sans-serif"><defs><linearGradient id="cbk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fa65d"/><stop offset=".55" stop-color="#1f7a45"/><stop offset="1" stop-color="#145c33"/></linearGradient><pattern id="cbp" width="22" height="300" patternUnits="userSpaceOnUse"><rect width="11" height="300" fill="#fff" fill-opacity=".07"/></pattern></defs>
+<path d="${CARD_SHAPE}" fill="#ffcc33"/><path d="${CARD_SHAPE}" transform="translate(100 150) scale(.93) translate(-100 -150)" fill="url(#cbk)"/><path d="${CARD_SHAPE}" transform="translate(100 150) scale(.93) translate(-100 -150)" fill="url(#cbp)"/>
+<circle cx="100" cy="128" r="46" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><g transform="translate(100 128) scale(2.6)">${BALL.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>
+<text x="100" y="212" text-anchor="middle" font-size="24" font-weight="800" fill="#ffcc33">CANCHA KIDS</text><text x="100" y="238" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" fill-opacity=".85">CROMO NUEVO</text></svg>`;
+}
+function albumSection(title, list, fresh) {
+  const n = list.filter(l => S.stickers.includes(l.id)).length;
+  return `<section class="alsec"><h3>${esc(title)} <small>${n} de ${list.length}</small></h3><div class="cards">${list.map(l => stickerHTML(l, S.stickers.includes(l.id), fresh.includes(l.id))).join('')}</div></section>`;
 }
 function renderAlbum() {
-  $('alH').textContent = 'Mi álbum: ' + S.stickers.length + ' de ' + LEG.length;
-  $('alP').textContent = S.stickers.length < LEG.length ? 'Termina cualquier juego para ganar el siguiente cromo.' : '¡Lo completaste! Todas las leyendas están aquí.';
-  $('alCards').innerHTML = LEG.map(l => stickerHTML(l, S.stickers.includes(l.id))).join('');
+  const own = S.stickers.length, seen = typeof S.albumSeen === 'number' ? Math.min(S.albumSeen, own) : own, fresh = S.stickers.slice(seen);
+  $('alH').textContent = 'Mi álbum: ' + own + ' de ' + LEG.length;
+  $('alP').textContent = own === 0 ? 'Termina cualquier juego y te ganas tu primer cromo.' : own < LEG.length ? 'Toca un cromo para verlo en grande. Cada juego que terminas te da uno nuevo.' : '¡Lo completaste! Todas las leyendas y los cracks están aquí.';
+  $('alMeter').style.width = (100 * own / LEG.length) + '%';
+  $('alCards').innerHTML = albumSection('Leyendas y cracks', LEG.filter(l => !l.face), fresh) + albumSection('Nominados al Balón de Oro 2026', LEG.filter(l => l.face), fresh);
+  S.albumSeen = own; persist();
   show('vAlbum');
 }
 $('albumBtn').addEventListener('click', renderAlbum);
 $('alBack').addEventListener('click', renderHome);
+function renderRecent() {
+  const box = $('alRecent'); if (!box) return;
+  const ids = S.stickers.slice(-3).reverse(), list = ids.map(id => LEG.find(l => l.id === id)).filter(Boolean);
+  box.innerHTML = list.length ? list.map(l => stickerHTML(l, true, false)).join('') + `<p class="muted">${list.length === 1 ? 'Tu cromo más nuevo.' : 'Tus cromos más nuevos.'} Tócalos para verlos en grande.</p>` : '';
+  box.hidden = !list.length;
+}
+/* big card viewer: the owned cards in album order, with arrows and swipe */
+let cvList = [], cvAt = 0, cvBack = null;
+function cvDraw() {
+  const l = cvList[cvAt];
+  $('cvC').innerHTML = cardSVG(l);
+  $('cvC').style.animation = 'none'; void $('cvC').offsetWidth; $('cvC').style.animation = '';
+  $('cvI').textContent = l.name;
+  $('cvS').textContent = 'N.º ' + l.n + ' · ' + l.pos + ' · ' + l.from;
+  $('cvK').textContent = (cvAt + 1) + ' de ' + cvList.length + ' en tu álbum';
+  $('cvP').disabled = cvAt === 0; $('cvN').disabled = cvAt === cvList.length - 1;
+}
+function openCard(id) {
+  cvList = LEG.filter(l => S.stickers.includes(l.id));
+  cvAt = Math.max(0, cvList.findIndex(l => l.id === id));
+  if (!cvList.length) return;
+  cvBack = document.activeElement;
+  $('cView').hidden = false; cvDraw(); $('cvX').focus();
+}
+function closeCard() { $('cView').hidden = true; if (cvBack && cvBack.focus) cvBack.focus(); }
+function cvGo(d) { const n = cvAt + d; if (n < 0 || n >= cvList.length) return; cvAt = n; tick(); cvDraw(); }
+$('cvX').addEventListener('click', closeCard);
+$('cvP').addEventListener('click', () => cvGo(-1));
+$('cvN').addEventListener('click', () => cvGo(1));
+$('cView').addEventListener('click', e => { if (e.target === $('cView')) closeCard(); });
+document.addEventListener('keydown', e => { if ($('cView').hidden) return; if (e.key === 'Escape') closeCard(); else if (e.key === 'ArrowLeft') cvGo(-1); else if (e.key === 'ArrowRight') cvGo(1); });
+(() => {
+  let x0 = null, y0 = 0;
+  $('cView').addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  $('cView').addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) cvGo(dx < 0 ? 1 : -1); });
+})();
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button.stk[data-card]');
+  if (b && !b.closest('#cView')) { openCard(b.dataset.card); return; }
+  const lk = e.target.closest && e.target.closest('.stk[data-lock]');
+  if (lk) toast('Este cromo todavía está escondido. Termina un juego para ganar uno nuevo.');
+});
+/* result screen: the new card comes in a packet; one tap opens it */
+function newCardHTML(stk) {
+  return `<p class="resmsg" style="font-weight:800;margin-bottom:8px">¡Ganaste un cromo nuevo!</p><div class="newstk"><button type="button" class="stkflip" id="stkFlip" data-id="${stk.id}" aria-label="Abrir el cromo nuevo"><span class="sfin"><span class="sfback">${cardBackSVG()}</span><span class="sffront">${stickerHTML(stk, true, false).replace('<button type="button" class="stk', '<span class="stk').replace(/<\/button>$/, '</span>')}</span></span></button><p class="tap" id="stkTap">Toca el sobre para abrirlo</p></div>`;
+}
+document.addEventListener('click', e => {
+  const f = e.target.closest && e.target.closest('#stkFlip');
+  if (!f) return;
+  if (!f.classList.contains('open')) {
+    f.classList.add('open'); f.setAttribute('aria-label', 'Ver el cromo en grande');
+    tone(784, .15, 0); tone(1047, .32, .14);
+    $('stkTap').textContent = 'Tócalo para verlo en grande. Ya está en tu álbum.';
+  } else openCard(f.dataset.id);
+});
+$('cvP').innerHTML = ARROW(-1); $('cvN').innerHTML = ARROW(1);
 
 /* ---------- my player editor ---------- */
 function drawAvatar(cv, mini) {
@@ -3134,7 +3401,7 @@ RUN.cabezazo = (st, api, o) => {
     }
   }
   const GRASS = []; { const gr = mulberry(7); for (let n = 0; n < 420; n++) { const gy = 228 + Math.pow(gr(), .7) * (H - 230); GRASS.push([gr() * W, gy]); } }
-  const BOARDS = [['PENAL MULTI', '#1d4e89', '#ffffff'], ['2 × 5 = 10', '#f4f1e8', '#1d4e89'], ['¡VAMOS!', '#1f7a45', '#ffffff'], ['3 × 4 = 12', '#f4f1e8', '#1f7a45'], ['PENAL MULTI', '#1d4e89', '#ffffff'], ['6 × 2 = 12', '#f4f1e8', '#9a3412'], ['¡GOLAZO!', '#9a3412', '#ffffff'], ['5 × 5 = 25', '#f4f1e8', '#1d4e89']];
+  const BOARDS = [['CANCHA KIDS', '#1d4e89', '#ffffff'], ['2 × 5 = 10', '#f4f1e8', '#1d4e89'], ['¡VAMOS!', '#1f7a45', '#ffffff'], ['3 × 4 = 12', '#f4f1e8', '#1f7a45'], ['CANCHA KIDS', '#1d4e89', '#ffffff'], ['6 × 2 = 12', '#f4f1e8', '#9a3412'], ['¡GOLAZO!', '#9a3412', '#ffffff'], ['5 × 5 = 25', '#f4f1e8', '#1d4e89']];
   function drawStadium() {
     const c = cx;
     let g = c.createLinearGradient(0, 0, 0, 70); g.addColorStop(0, '#0d2340'); g.addColorStop(1, '#2a5a8a');
@@ -3959,6 +4226,84 @@ RUN.jugada = (st, api) => {
 };
 
 /* ---------- 19. Relato (read a short match story) ---------- */
+/* ---------- trivia: Balón de Oro y Mundiales (datos revisados al 13 de diciembre de 2026) ---------- */
+const QUIZ = [
+  ['¿Quién ganó el Balón de Oro 2026?', ['Harry Kane', 'Kylian Mbappé', 'Lamine Yamal'], 'Kane lo recibió en Londres en octubre de 2026. Mbappé fue segundo y Yamal tercero.', 'kane'],
+  ['¿Quién ganó el Balón de Oro 2025?', ['Ousmane Dembélé', 'Lamine Yamal', 'Vitinha'], 'Dembélé lo ganó jugando en el PSG.', 'dembele'],
+  ['¿Quién ganó el Balón de Oro 2024?', ['Rodri', 'Vinícius Júnior', 'Jude Bellingham'], 'Rodri, volante de España, lo ganó en 2024.', 'rodri'],
+  ['¿Quién tiene más Balones de Oro en la historia?', ['Lionel Messi', 'Cristiano Ronaldo', 'Johan Cruyff'], 'Messi tiene 8. Cristiano tiene 5.', 'messi'],
+  ['¿Cuántos Balones de Oro ganó Cristiano Ronaldo?', ['5', '3', '8'], 'Los ganó en 2008, 2013, 2014, 2016 y 2017.', 'cr7'],
+  ['¿Quién ganó el Balón de Oro 2022?', ['Karim Benzema', 'Sadio Mané', 'Kevin De Bruyne'], 'Benzema lo ganó jugando en el Real Madrid. Mané fue segundo.', ''],
+  ['¿Quién ganó el Balón de Oro 2018?', ['Luka Modrić', 'Cristiano Ronaldo', 'Lionel Messi'], 'Modrić cortó 10 años seguidos de Messi y Cristiano.', ''],
+  ['¿Qué brasileño ganó el Balón de Oro 2005?', ['Ronaldinho', 'Kaká', 'Neymar'], 'Ronaldinho jugaba en el Barcelona.', 'dinho'],
+  ['¿Quién ganó el Trofeo Kopa 2026, al mejor jugador joven, por tercera vez seguida?', ['Lamine Yamal', 'Pau Cubarsí', 'Kylian Mbappé'], 'Yamal lo ganó en 2024, 2025 y 2026.', 'yamal'],
+  ['¿En qué año ganó Zidane el Balón de Oro?', ['1998', '2006', '1990'], 'Ese mismo año fue campeón del mundo con Francia.', 'zizou'],
+  ['¿Cuántos Balones de Oro ganó Ronaldo Nazário, el Fenómeno?', ['2', '1', '5'], 'Los ganó en 1997 y en 2002.', 'r9'],
+  ['Johan Cruyff ganó 3 Balones de Oro. ¿De qué país era?', ['Países Bajos', 'Alemania', 'Argentina'], 'Los ganó en 1971, 1973 y 1974.', 'cruyff'],
+  ['¿Qué selección ganó el Mundial 2026?', ['España', 'Argentina', 'Francia'], 'España le ganó 1 a 0 a Argentina en la final. El gol fue de Ferran Torres en el alargue.', 'ferran-torres'],
+  ['¿Dónde se jugó el Mundial 2026?', ['Estados Unidos, México y Canadá', 'Brasil', 'Catar'], 'Fue el primer Mundial en tres países y con 48 selecciones.', ''],
+  ['¿Quién fue el goleador del Mundial 2026?', ['Kylian Mbappé', 'Lionel Messi', 'Harry Kane'], 'Mbappé hizo 10 goles en ese Mundial.', 'mbappe'],
+  ['¿Quién fue elegido el mejor jugador del Mundial 2026?', ['Rodri', 'Lionel Messi', 'Kylian Mbappé'], 'Rodri ganó el Balón de Oro del Mundial. Messi fue segundo.', 'rodri'],
+  ['¿Quién fue el mejor arquero del Mundial 2026?', ['Unai Simón', 'Emiliano Martínez', 'Thibaut Courtois'], 'El arquero de España ganó el Guante de Oro.', ''],
+  ['¿Quién fue elegido el mejor jugador joven del Mundial 2026?', ['Pau Cubarsí', 'Lamine Yamal', 'Jude Bellingham'], 'Cubarsí, defensa de España, ganó el premio.', 'cubarsi'],
+  ['¿Quién tiene más goles en la historia de los Mundiales?', ['Kylian Mbappé', 'Miroslav Klose', 'Pelé'], 'Después del Mundial 2026, Mbappé tiene 22 goles. Antes el récord era de Klose, con 16.', 'mbappe'],
+  ['¿Qué selección ganó el Mundial 2022?', ['Argentina', 'Francia', 'Croacia'], 'Argentina empató 3 a 3 con Francia y ganó en penales. Messi era el capitán.', 'messi'],
+  ['¿Qué país ganó más Mundiales?', ['Brasil', 'Alemania', 'Italia'], 'Brasil tiene 5: 1958, 1962, 1970, 1994 y 2002. Pelé ganó 3 de ellos.', 'pele'],
+  ['¿En qué año Chile organizó el Mundial?', ['1962', '1998', '2014'], 'Chile terminó tercero, su mejor resultado en un Mundial.', ''],
+  ['¿Qué selección ganó el Mundial 2018?', ['Francia', 'Croacia', 'Bélgica'], 'Francia le ganó 4 a 2 a Croacia. Mbappé tenía 19 años.', 'mbappe'],
+  ['¿Qué selección ganó el Mundial 2014?', ['Alemania', 'Argentina', 'Brasil'], 'Götze hizo el gol de la final en el alargue: 1 a 0 contra Argentina.', ''],
+  ['¿Qué selección ganó el Mundial 2010?', ['España', 'Países Bajos', 'Alemania'], 'Iniesta hizo el gol de la final. Casillas era el capitán.', 'casillas'],
+  ['¿Quién ganó el primer Mundial, en 1930?', ['Uruguay', 'Brasil', 'Argentina'], 'Se jugó en Uruguay, que le ganó la final a Argentina 4 a 2.', ''],
+  ['¿En qué Mundial hizo Maradona el gol del siglo?', ['México 1986', 'Italia 1990', 'Estados Unidos 1994'], 'Ese año Argentina fue campeona del mundo.', 'mara'],
+  ['¿Quién fue el goleador del Mundial 2018?', ['Harry Kane', 'Cristiano Ronaldo', 'Antoine Griezmann'], 'Kane hizo 6 goles en Rusia.', 'kane'],
+  ['¿Quién fue el goleador del Mundial 2002?', ['Ronaldo Nazário', 'Miroslav Klose', 'Rivaldo'], 'Hizo 8 goles, 2 en la final, y Brasil fue campeón.', 'r9'],
+  ['Beckenbauer ganó el Mundial como jugador y como entrenador. ¿Con qué país?', ['Alemania', 'Italia', 'Francia'], 'Como jugador en 1974 y como entrenador en 1990.', 'kaiser'],
+  ['En el Mundial de Francia 1998, ¿cómo le decían a la dupla de Salas y Zamorano?', ['La dupla Sa-Za', 'Los Gemelos', 'Los Magos'], 'Salas hizo 4 goles en ese Mundial.', 'salas']
+];
+RUN.quiz = (st, api) => {
+  const T = 6, res = [];
+  const recent = Array.isArray(S.quizLast) ? S.quizLast : [];
+  const fresh = shuffle(QUIZ.map((q, k) => k).filter(k => !recent.includes(k)));
+  const order = fresh.concat(shuffle(recent.filter(k => k < QUIZ.length))).slice(0, T);
+  S.quizLast = recent.concat(order).slice(-18); persist();
+  let i = 0, good = 0, lock = false, firstTry = true;
+  st.innerHTML = `<section class="panel"><p class="qzn" id="qzn"></p><p class="story qzq" id="sq"></p>${canSay ? '<button class="btn ghost" id="ls" type="button">Escuchar</button>' : ''}
+<div class="opts one" id="opts"></div><div class="fb qzfb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente pregunta</button></section>`;
+  const Q = () => QUIZ[order[i]];
+  const ask = () => {
+    lock = false; firstTry = true; api.dots(res, T);
+    const [q, ans] = Q();
+    $('qzn').textContent = 'Pregunta ' + (i + 1) + ' de ' + T;
+    $('sq').textContent = q;
+    $('opts').innerHTML = shuffle(ans.map((a, j) => [a, j])).map(([a, j]) => `<button type="button" class="opt txt" data-j="${j}">${esc(a)}</button>`).join('');
+    $('fb').hidden = true; $('nx').hidden = true;
+  };
+  $('opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b || lock || b.disabled) return; lock = true;
+    const ok = b.dataset.j === '0', [, ans, fact, card] = Q();
+    if (!ok && second(order[i] + ':' + i, b, 'Casi. Quedan dos opciones.')) { firstTry = false; lock = false; return; }
+    $('opts').querySelectorAll('.opt').forEach(o => { o.disabled = true; if (o.dataset.j === '0') o.classList.add('ok'); else if (o === b) o.classList.add('no'); });
+    const win = ok && firstTry;
+    res.push(ok ? 'g' : 'm'); if (win) good++;
+    if (ok) { gotRight(); happy(); } else soft();
+    const l = card && LEG.find(x => x.id === card);
+    const own = l && S.stickers.includes(l.id);
+    const fb = $('fb'); fb.hidden = false; fb.className = ok ? 'fb qzfb' : 'fb qzfb miss';
+    fb.innerHTML = (l ? `<span class="qzface">${legFace(l)}</span>` : '') +
+      `<span><b>${ok ? (firstTry ? '¡Sí! ' : '¡Ahí está! ') : 'Era ' + esc(ans[0]) + '. '}</b>${esc(fact)}` +
+      (own ? ' <i class="qzown">Está en tu álbum.</i>' : '') + '</span>';
+    api.dots(res, T);
+    $('nx').textContent = i + 1 >= T ? 'Ver resultado' : 'Siguiente pregunta'; $('nx').hidden = false; $('nx').focus();
+  });
+  if ($('ls')) $('ls').addEventListener('click', () => say(Q()[0] + ' ' + Q()[1].join(', ')));
+  $('nx').addEventListener('click', () => {
+    i++;
+    if (i < T) return ask();
+    api.finish(good >= 6 ? 3 : good >= 4 ? 2 : 1, good >= 5 ? '¡Sabes un montón de fútbol!' : good >= 3 ? '¡Buen hincha!' : 'Ahora sabes más de fútbol',
+      good + ' de ' + T + ' respuestas al primer intento.');
+  });
+  ask();
+};
 RUN.relato = (st, api) => {
   const BANK = [
     ['Tomás corrió por la izquierda y le pasó la pelota a Sofía. Sofía pateó fuerte y metió el gol.', '¿Quién metió el gol?', ['Sofía', 'Tomás', 'El arquero']],
@@ -4398,6 +4743,205 @@ $('tPlay').addEventListener('click', () => {
 $('gSay').hidden = !canSay;
 $('gSay').addEventListener('click', () => say($('gHow').textContent));
 
+/* ---------- round 16: tablets sideways put the game picture beside the questions ---------- */
+(() => {
+  const st = $('stage'), w = st.parentNode, VIS = '.scene,.stand-box,.board,.passbox,.seqbox,.fk,.dom,.tt,.jgrid';
+  const mark = () => {
+    let any = false;
+    for (let c = st.firstElementChild; c; c = c.nextElementSibling) { const v = c.matches(VIS); c.classList.toggle('lvis', v); if (v) any = true; }
+    w.classList.toggle('lsplit', any);
+  };
+  new MutationObserver(mark).observe(st, { childList: true });
+  mark();
+})();
+/* older Android WebViews (some Huawei tablets) have no CSS aspect-ratio: size those boxes by hand */
+(() => {
+  if (window.CSS && CSS.supports && CSS.supports('aspect-ratio', '1 / 1')) return;
+  const W = [['.fk', 4 / 3], ['.tt', 1.6], ['.jgrid', 1.25], ['.mc', 3 / 3.6], ['.tscene', 400 / 230], ['.dom', .8], ['.fkball', 1], ['.domball', 1], ['.ttp', 1], ['.ttball', 1]];
+  const H = [['.fkkeep', 92 / 222], ['.domkid', 68 / 222]];
+  const fit = () => {
+    W.forEach(([q, r]) => document.querySelectorAll(q).forEach(el => { const w = el.getBoundingClientRect().width; if (w) el.style.height = (w / r) + 'px'; }));
+    H.forEach(([q, r]) => document.querySelectorAll(q).forEach(el => { const h = el.getBoundingClientRect().height; if (h) el.style.width = (h * r) + 'px'; }));
+  };
+  let q = 0;
+  const later = () => { if (!q) q = requestAnimationFrame(() => { q = 0; fit(); }); };
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('resize', later);
+  later();
+})();
+/* ---------- files out of the app: native share/save on Android, a download on the web ---------- */
+function saverOn() { try { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform() && C.nativePromise); } catch (e) { return false; } }
+function textB64(t) { return btoa(unescape(encodeURIComponent(t))); }
+async function saveFile(name, mime, b64, title) {
+  if (saverOn()) {
+    const r = await window.Capacitor.nativePromise('Saver', 'share', { name, mime, data: b64, title });
+    return r && r.saved ? 'saved' : 'shared';
+  }
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) u8[k] = bin.charCodeAt(k);
+  const url = URL.createObjectURL(new Blob([u8], { type: mime }));
+  const a = document.createElement('a'); a.href = url; a.download = name; a.hidden = true;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  return 'download';
+}
+const SAVED_MSG = { saved: 'Listo. Quedó guardado en Descargas, carpeta CanchaKids. También puedes enviarlo desde el menú Compartir.', shared: 'Listo. Elige dónde enviarlo en el menú Compartir.', download: 'Listo. Si no ves el archivo, revisa las descargas de este navegador.' };
+
+/* ---------- progress backup ---------- */
+function backupText() {
+  return JSON.stringify({ app: 'cancha-kids', v: 1, saved: new Date().toISOString(),
+    data: { 'ph-state': S, 'pm-team': S.team, 'pm-tables': S.tables, 'pm-sound': S.sound, 'ph-badges': load('ph-badges', {}) } });
+}
+function readBackup(txt) {
+  let o; try { o = JSON.parse(txt); } catch (e) { return null; }
+  const st = o && o.app === 'cancha-kids' && o.data && o.data['ph-state'];
+  if (!st || typeof st !== 'object' || Array.isArray(st)) return null;
+  const ids = new Set(LEG.map(l => l.id));
+  st.stickers = (Array.isArray(st.stickers) ? st.stickers : []).filter(x => typeof x === 'string' && ids.has(x)).filter((x, k, a) => a.indexOf(x) === k);
+  const best = st.best && typeof st.best === 'object' ? st.best : {};
+  const stars = Object.keys(best).reduce((n, k) => n + (Number(best[k]) || 0), 0);
+  return { o, st, cards: st.stickers.length, stars, cups: Number(st.cups) || 0, when: o.saved ? new Date(o.saved) : null };
+}
+let bkPending = null;
+const bkMsg = t => { $('bkMsg').textContent = t; };
+$('bkSave').addEventListener('click', async () => {
+  bkMsg('Guardando…');
+  try { const r = await saveFile('cancha-kids-progreso-' + dkey() + '.json', 'application/json', textB64(backupText()), 'Copia de Cancha Kids'); bkMsg(SAVED_MSG[r]); }
+  catch (e) { bkMsg('No se pudo guardar la copia en este aparato. Intenta otra vez fuera del modo niños.'); }
+});
+$('bkLoad').addEventListener('click', () => { bkPending = null; $('bkGo').hidden = true; $('bkNo').hidden = true; $('bkFile').value = ''; $('bkFile').click(); });
+$('bkFile').addEventListener('change', () => {
+  const f = $('bkFile').files && $('bkFile').files[0]; if (!f) return;
+  if (f.size > 3e6) { bkMsg('Ese archivo no es una copia de Cancha Kids.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const b = readBackup(String(rd.result || ''));
+    if (!b) { bkMsg('Ese archivo no es una copia de Cancha Kids.'); return; }
+    bkPending = b;
+    const fecha = b.when && !isNaN(b.when) ? ' guardada el ' + b.when.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    bkMsg('Copia' + fecha + ': ' + b.cards + ' cromos, ' + b.stars + ' estrellas y ' + b.cups + (b.cups === 1 ? ' copa' : ' copas') +
+      '. Este aparato tiene ahora ' + S.stickers.length + ' cromos. Si la cargas, reemplaza el progreso de este aparato.');
+    $('bkGo').hidden = false; $('bkNo').hidden = false;
+  };
+  rd.onerror = () => bkMsg('No se pudo leer el archivo.');
+  rd.readAsText(f);
+});
+$('bkNo').addEventListener('click', () => { bkPending = null; $('bkGo').hidden = true; $('bkNo').hidden = true; bkMsg('No se cambió nada.'); });
+$('bkGo').addEventListener('click', () => {
+  if (!bkPending) return;
+  const d = bkPending.o.data;
+  save('ph-state', bkPending.st);
+  if (typeof d['pm-team'] === 'string') save('pm-team', d['pm-team']);
+  if (Array.isArray(d['pm-tables'])) save('pm-tables', d['pm-tables'].filter(n => n >= 1 && n <= 9));
+  if (typeof d['pm-sound'] === 'boolean') save('pm-sound', d['pm-sound']);
+  if (d['ph-badges'] && typeof d['ph-badges'] === 'object') save('ph-badges', d['ph-badges']);
+  bkMsg('Listo. Cargando el progreso…');
+  setTimeout(() => location.reload(), 400);
+});
+
+/* ---------- progress report (parents only) ---------- */
+const FMT_D = d => d.toLocaleDateString('es-CL', { day: 'numeric', month: 'short' });
+const pct = (r, w) => r + w ? Math.round(100 * r / (r + w)) : 0;
+function tableState(r, w) {
+  const n = r + w, a = n ? r / n : 0;
+  if (n < 8) return ['Pocos datos', 'na'];
+  if (a >= 0.85 && n >= 15) return ['Dominada', 'ok'];
+  if (a < 0.65) return ['Le cuesta', 'hard'];
+  return ['En práctica', 'mid'];
+}
+function repData() {
+  const now = new Date(), days = [];
+  dayRec();
+  for (let i = 27; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i), k = dkey(d), h = S.hist[k] || {};
+    days.push({ d, r: h.r || 0, w: h.w || 0, sec: i === 0 ? Math.max(h.sec || 0, S.day.sec || 0) : (h.sec || 0) });
+  }
+  const sum = days.reduce((a, x) => { a.r += x.r; a.w += x.w; a.sec += x.sec; if (x.r + x.w > 0 || x.sec >= 60) a.days++; return a; }, { r: 0, w: 0, sec: 0, days: 0 });
+  const tabs = [];
+  for (let t = 1; t <= 10; t++) {
+    const e = Array.isArray(S.ts[t]) ? S.ts[t] : [0, 0], r = e[0] || 0, w = e[1] || 0;
+    if (r + w > 0 || S.tables.includes(t)) tabs.push({ t, r, w, st: tableState(r, w), on: S.tables.includes(t) });
+  }
+  const hard = Object.keys(S.fs).map(k => { const e = S.fs[k] || []; return { k, r: e[0] || 0, w: e[1] || 0 }; })
+    .filter(x => x.w >= 2 && x.r / (x.r + x.w) < 0.7).sort((x, y) => y.w - x.w || x.r / (x.r + x.w) - y.r / (y.r + y.w)).slice(0, 8);
+  const games = GAMES.filter(g => (S.plays[g.id] || 0) > 0).sort((a, b) => (S.plays[b.id] || 0) - (S.plays[a.id] || 0))
+    .map(g => { const e = Array.isArray(S.gs[g.id]) ? S.gs[g.id] : [0, 0]; return { name: g.name, skill: g.skill, plays: S.plays[g.id] || 0, best: S.best[g.id] || 0, r: e[0], w: e[1] }; });
+  return { days, sum, tabs, hard, games, from: S.logStart, cards: S.stickers.length, total: LEG.length };
+}
+function dayChart(days) {
+  const W = 560, H = 120, bw = W / days.length, max = Math.max(10, ...days.map(x => x.r + x.w));
+  const bars = days.map((x, i) => {
+    const hr = Math.round((H - 18) * x.r / max), hw = Math.round((H - 18) * x.w / max), X = (i * bw + 2).toFixed(1), w = (bw - 4).toFixed(1);
+    return `<rect x="${X}" y="${H - 18 - hr}" width="${w}" height="${hr}" rx="2" class="rgood"/><rect x="${X}" y="${H - 18 - hr - hw}" width="${w}" height="${hw}" rx="2" class="rmiss"/>`;
+  }).join('');
+  return `<svg class="repchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Respuestas por día en las últimas 4 semanas">${bars}<line x1="0" y1="${H - 17}" x2="${W}" y2="${H - 17}" class="raxis"/>` +
+    `<text x="0" y="${H - 2}" class="rlab">${FMT_D(days[0].d)}</text><text x="${W}" y="${H - 2}" text-anchor="end" class="rlab">Hoy</text></svg>`;
+}
+function renderReport() {
+  const D = repData(), s = D.sum, mins = Math.round(s.sec / 60);
+  const since = D.from ? new Date(D.from + 'T12:00:00') : null;
+  $('repBody').innerHTML = `
+<section class="panel"><p class="muted">Últimas 4 semanas, hasta el ${new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })}.${since && !isNaN(since) ? ' El detalle de tablas y juegos se registra desde el ' + since.toLocaleDateString('es-CL', { day: 'numeric', month: 'long' }) + '.' : ''}</p>
+<div class="repsum"><div><b>${s.days}</b><span>días con práctica</span></div><div><b>${mins}</b><span>minutos de juego</span></div><div><b>${s.r}</b><span>respuestas buenas</span></div><div><b>${s.r + s.w ? pct(s.r, s.w) + '%' : '—'}</b><span>de acierto</span></div></div></section>
+<section class="panel"><h3>Práctica por día</h3>${dayChart(D.days)}<p class="replegend"><i class="lg"></i> buenas <i class="lm"></i> intentos fallidos</p></section>
+<section class="panel"><h3>Tablas de multiplicar</h3><div class="reptabs">${D.tabs.map(t => `<div class="reprow"><b>Tabla del ${t.t}</b><span class="repbar"><i style="width:${t.r + t.w ? pct(t.r, t.w) : 0}%"></i></span><span class="repn">${t.r + t.w ? pct(t.r, t.w) + '% de ' + (t.r + t.w) : 'Sin datos'}</span><span class="reptag ${t.st[1]}">${t.st[0]}</span></div>`).join('')}</div>
+<p class="muted">Dominada: 85% o más con al menos 15 respuestas. Le cuesta: menos de 65%. Pocos datos: menos de 8 respuestas.${D.tabs.some(t => !t.on) ? ' También aparecen tablas que ya no están elegidas pero que practicó.' : ''}</p></section>
+<section class="panel"><h3>Las que más le cuestan</h3>${D.hard.length ? `<div class="rephard">${D.hard.map(x => { const [a, b] = x.k.split('x'); return `<span><b>${a} × ${b}</b> ${x.r} de ${x.r + x.w} bien</span>`; }).join('')}</div>` : '<p class="muted">Todavía no hay multiplicaciones que le cuesten de forma repetida.</p>'}</section>
+<section class="panel"><h3>Juegos</h3>${D.games.length ? `<div class="repgames">${D.games.map(g => `<div class="reprow"><b>${esc(g.name)}</b><span class="repn">${esc(g.skill)}</span><span class="repn">${g.plays} ${g.plays === 1 ? 'vez' : 'veces'}</span><span class="repn">${'★'.repeat(g.best)}${'☆'.repeat(3 - g.best)}</span><span class="repn">${g.r + g.w ? pct(g.r, g.w) + '% acierto' : ''}</span></div>`).join('')}</div>` : '<p class="muted">Aún no termina ningún juego.</p>'}
+<p class="muted">Cromos en el álbum: ${D.cards} de ${D.total}. El acierto cuenta cada intento, también el segundo intento después de una pista.</p></section>`;
+}
+function reportPNG() {
+  const D = repData(), s = D.sum, W = 1080, pad = 60;
+  const rowsT = D.tabs.length, rowsG = Math.min(D.games.length, 10);
+  const H = 560 + rowsT * 52 + (D.hard.length ? 150 : 90) + 90 + Math.max(1, rowsG) * 46 + 80;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+  const T = (t, X, Y, size, wt, col, al) => { x.font = (wt || 400) + ' ' + size + 'px Nunito, system-ui, sans-serif'; x.fillStyle = col || '#13241b'; x.textAlign = al || 'left'; x.fillText(t, X, Y); };
+  let y = 80;
+  T('Cancha Kids · Informe de avance', pad, y, 44, 800, '#17824a'); y += 44;
+  T('Últimas 4 semanas, hasta el ' + new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }), pad, y, 24, 400, '#4d6157'); y += 60;
+  [[s.days, 'días con práctica'], [Math.round(s.sec / 60), 'minutos de juego'], [s.r, 'respuestas buenas'], [s.r + s.w ? pct(s.r, s.w) + '%' : '—', 'de acierto']].forEach((v, i) => {
+    const X = pad + i * 240; x.fillStyle = '#e2ebe0'; x.fillRect(X, y, 220, 120); T(String(v[0]), X + 110, y + 62, 48, 800, '#13241b', 'center'); T(v[1], X + 110, y + 100, 20, 600, '#4d6157', 'center');
+  });
+  y += 160;
+  T('Práctica por día', pad, y, 30, 800); y += 20;
+  const bw = (W - pad * 2) / D.days.length, max = Math.max(10, ...D.days.map(d => d.r + d.w)), ch = 150;
+  D.days.forEach((d, i) => { const hr = ch * d.r / max, hw = ch * d.w / max, X = pad + i * bw + 3; x.fillStyle = '#17824a'; x.fillRect(X, y + ch - hr, bw - 6, hr); x.fillStyle = '#e8a33d'; x.fillRect(X, y + ch - hr - hw, bw - 6, hw); });
+  x.fillStyle = '#cfdcd2'; x.fillRect(pad, y + ch + 2, W - pad * 2, 2);
+  T(FMT_D(D.days[0].d), pad, y + ch + 30, 18, 600, '#4d6157'); T('Hoy', W - pad, y + ch + 30, 18, 600, '#4d6157', 'right');
+  y += ch + 80;
+  T('Tablas de multiplicar', pad, y, 30, 800); y += 20;
+  const COL = { ok: '#17824a', mid: '#1f5fd1', hard: '#a8481f', na: '#6b7c72' };
+  D.tabs.forEach(t => {
+    y += 52; T('Tabla del ' + t.t, pad, y, 24, 700);
+    x.fillStyle = '#e2ebe0'; x.fillRect(pad + 200, y - 20, 380, 22); x.fillStyle = COL[t.st[1]]; x.fillRect(pad + 200, y - 20, 380 * (t.r + t.w ? t.r / (t.r + t.w) : 0), 22);
+    T(t.r + t.w ? pct(t.r, t.w) + '% de ' + (t.r + t.w) : 'Sin datos', pad + 600, y, 22, 600, '#4d6157'); T(t.st[0], W - pad, y, 22, 800, COL[t.st[1]], 'right');
+  });
+  y += 70; T('Las que más le cuestan', pad, y, 30, 800); y += 44;
+  if (D.hard.length) { let X = pad; D.hard.forEach((h, i) => { const [a, b] = h.k.split('x'); if (i === 4) { X = pad; y += 44; } T(a + ' × ' + b + ': ' + h.r + ' de ' + (h.r + h.w), X, y, 22, 700); X += 240; }); y += 50; }
+  else { T('Todavía no hay multiplicaciones que le cuesten de forma repetida.', pad, y, 22, 400, '#4d6157'); y += 40; }
+  y += 30; T('Juegos más jugados', pad, y, 30, 800);
+  if (!rowsG) { y += 46; T('Aún no termina ningún juego.', pad, y, 22, 400, '#4d6157'); }
+  D.games.slice(0, 10).forEach(g => { y += 46; T(g.name, pad, y, 22, 700); T(g.skill, pad + 260, y, 20, 400, '#4d6157'); T(g.plays + (g.plays === 1 ? ' vez' : ' veces'), pad + 560, y, 20, 600, '#4d6157'); T(g.r + g.w ? pct(g.r, g.w) + '% acierto' : '', W - pad, y, 20, 600, '#4d6157', 'right'); });
+  y += 60; T('Cromos en el álbum: ' + D.cards + ' de ' + D.total + '. El acierto cuenta cada intento, también el segundo intento después de una pista.', pad, Math.min(y, H - 24), 18, 400, '#4d6157');
+  return c.toDataURL('image/png').split(',')[1];
+}
+const repMsg = t => { $('repMsg').textContent = t; };
+$('repBtn').addEventListener('click', () => { renderReport(); repMsg(''); show('vRep'); });
+$('repBack').addEventListener('click', () => { document.body.classList.remove('printing'); show('vSet'); });
+$('repImg').addEventListener('click', async () => {
+  repMsg('Preparando la imagen…');
+  try { const r = await saveFile('cancha-kids-informe-' + dkey() + '.png', 'image/png', reportPNG(), 'Informe de Cancha Kids'); repMsg(SAVED_MSG[r]); }
+  catch (e) { repMsg('No se pudo guardar la imagen en este aparato.'); }
+});
+$('repPdf').addEventListener('click', async () => {
+  document.body.classList.add('printing');
+  try {
+    if (saverOn()) { await window.Capacitor.nativePromise('Saver', 'print', { name: 'Cancha Kids informe ' + dkey() }); repMsg('En la pantalla de impresión puedes elegir “Guardar como PDF”.'); }
+    else { window.print(); }
+  } catch (e) { repMsg('Este aparato no deja imprimir desde aquí. Usa Compartir como imagen.'); }
+});
+window.addEventListener('afterprint', () => { if (!saverOn()) document.body.classList.remove('printing'); });
 renderSound();
 renderHome();
 paintInit().then(() => { renderHome(); showTitle(); });
