@@ -808,7 +808,7 @@ button.stk:active{transform:scale(.96)}
           <button class="btn ghost" id="albumBtn" type="button" style="flex:0 0 auto">Ver álbum</button>
         </div>
         <div class="alrecent" id="alRecent" hidden></div>
-        <p class="muted">Cada juego que terminas te da un cromo nuevo: leyendas y los cracks nominados al Balón de Oro 2026.</p>
+        <p class="muted">Cada juego que terminas te da un cromo nuevo: leyendas, los nominados al Balón de Oro 2026 y los 100 mejores de la temporada.</p>
       </section>
     </div>
   </main>
@@ -1027,7 +1027,79 @@ const LEG = [
   { id: 'luis-diaz', face: 1, name: 'Luis Díaz', n: 14, pos: 'Delantero', from: 'Colombia', c1: '#fcd116', c2: '#003893' },
   { id: 'mane', face: 1, name: 'Sadio Mané', n: 10, pos: 'Delantero', from: 'Senegal', c1: '#ffffff', c2: '#00853f' },
   { id: 'pacho', face: 1, name: 'Willian Pacho', n: 51, pos: 'Defensa', from: 'Ecuador', c1: '#ffdd00', c2: '#034ea2' },
-  { id: 'quinones', face: 1, name: 'Julián Quiñones', n: 33, pos: 'Delantero', from: 'México', c1: '#006847', c2: '#ffffff' }
+  { id: 'quinones', face: 1, name: 'Julián Quiñones', n: 33, pos: 'Delantero', from: 'México', c1: '#006847', c2: '#ffffff' },
+  /* Los 100 de MARCA 2025-26: the ones not already above. top = place in the list. No shirt number: we only show
+     numbers we can confirm. The card photo is img/cartas/<id>.png (cut from the DF11 mini face) */
+  { id: 'raphinha', face: 1, top: 13, name: 'Raphinha', pos: 'Delantero', from: 'Brasil', c1: '#f9d71c', c2: '#1a7a3c' },
+  { id: 'pedri', face: 1, top: 14, name: 'Pedri', pos: 'Volante', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'oyarzabal', face: 1, top: 19, name: 'Mikel Oyarzabal', pos: 'Delantero', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'olmo', face: 1, top: 21, name: 'Dani Olmo', pos: 'Volante', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'raya', face: 1, top: 24, name: 'David Raya', pos: 'Arquero', from: 'España', c1: '#f2a516', c2: '#1b2a5c' },
+  { id: 'courtois', face: 1, top: 28, name: 'Thibaut Courtois', pos: 'Arquero', from: 'Bélgica', c1: '#2a9d8f', c2: '#ffffff' },
+  { id: 'unai-simon', face: 1, top: 29, name: 'Unai Simón', pos: 'Arquero', from: 'España', c1: '#f2a516', c2: '#1b2a5c' },
+  { id: 'porro', face: 1, top: 34, name: 'Pedro Porro', pos: 'Defensa', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'nico-paz', face: 1, top: 35, name: 'Nico Paz', pos: 'Volante', from: 'Argentina', c1: '#74acdf', c2: '#0f2238' },
+  { id: 'fermin', face: 1, top: 36, name: 'Fermín López', pos: 'Volante', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'griezmann', face: 1, top: 37, name: 'Antoine Griezmann', pos: 'Delantero', from: 'Francia', c1: '#1b3a8c', c2: '#ffffff' },
+  { id: 'dimarco', face: 1, top: 39, name: 'Federico Dimarco', pos: 'Defensa', from: 'Italia', c1: '#1f4fa3', c2: '#ffffff' },
+  { id: 'vozinha', face: 1, top: 40, name: 'Vozinha', pos: 'Arquero', from: 'Cabo Verde', c1: '#2a9d8f', c2: '#ffffff' },
+  { id: 'joan-garcia', face: 1, top: 42, name: 'Joan García', pos: 'Arquero', from: 'España', c1: '#f2a516', c2: '#1b2a5c' },
+  { id: 'palazon', face: 1, top: 43, name: 'Isi Palazón', pos: 'Delantero', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'diomande', top: 45, name: 'Yan Diomandé', pos: 'Delantero', from: 'Costa de Marfil', c1: '#f77f00', c2: '#ffffff' },
+  { id: 'llorente', face: 1, top: 46, name: 'Marcos Llorente', pos: 'Volante', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'guler', face: 1, top: 47, name: 'Arda Güler', pos: 'Volante', from: 'Turquía', c1: '#e30a17', c2: '#ffffff' },
+  { id: 'cherki', face: 1, top: 48, name: 'Rayan Cherki', pos: 'Volante', from: 'Francia', c1: '#1b3a8c', c2: '#ffffff' },
+  { id: 'szoboszlai', face: 1, top: 49, name: 'Dominik Szoboszlai', pos: 'Volante', from: 'Hungría', c1: '#cd2a3e', c2: '#ffffff' },
+  { id: 'muriqi', face: 1, top: 50, name: 'Vedat Muriqi', pos: 'Delantero', from: 'Kosovo', c1: '#244aa5', c2: '#ffd100' },
+  { id: 'modric', face: 1, top: 51, name: 'Luka Modrić', pos: 'Volante', from: 'Croacia', c1: '#ffffff', c2: '#d0102f' },
+  { id: 'greenwood', face: 1, top: 52, name: 'Mason Greenwood', pos: 'Delantero', from: 'Jamaica', c1: '#fed100', c2: '#009b3a' },
+  { id: 'rogers', face: 1, top: 53, name: 'Morgan Rogers', pos: 'Volante', from: 'Inglaterra', c1: '#ffffff', c2: '#1b2a5c' },
+  { id: 'osimhen', face: 1, top: 54, name: 'Victor Osimhen', pos: 'Delantero', from: 'Nigeria', c1: '#008751', c2: '#ffffff' },
+  { id: 'eric-garcia', face: 1, top: 55, name: 'Eric García', pos: 'Defensa', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'berg', face: 1, top: 56, name: 'Patrick Berg', pos: 'Volante', from: 'Noruega', c1: '#ba0c2f', c2: '#ffffff' },
+  { id: 'tresoldi', face: 1, top: 57, name: 'Nicolò Tresoldi', pos: 'Delantero', from: 'Alemania', c1: '#ffffff', c2: '#111111' },
+  { id: 'manzambi', face: 1, top: 58, name: 'Johan Manzambi', pos: 'Volante', from: 'Suiza', c1: '#d52b1e', c2: '#ffffff' },
+  { id: 'wharton', face: 1, top: 59, name: 'Adam Wharton', pos: 'Volante', from: 'Inglaterra', c1: '#ffffff', c2: '#1b2a5c' },
+  { id: 'saibari', face: 1, top: 60, name: 'Ismael Saibari', pos: 'Volante', from: 'Marruecos', c1: '#c1272d', c2: '#ffffff' },
+  { id: 'joao-pedro', face: 1, top: 61, name: 'João Pedro', pos: 'Delantero', from: 'Brasil', c1: '#f9d71c', c2: '#1a7a3c' },
+  { id: 'gordon', face: 1, top: 62, name: 'Anthony Gordon', pos: 'Delantero', from: 'Inglaterra', c1: '#ffffff', c2: '#1b2a5c' },
+  { id: 'lisandro', face: 1, top: 63, name: 'Lisandro Martínez', pos: 'Defensa', from: 'Argentina', c1: '#74acdf', c2: '#0f2238' },
+  { id: 'pubill', face: 1, top: 65, name: 'Marc Pubill', pos: 'Defensa', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'fornals', face: 1, top: 66, name: 'Pablo Fornals', pos: 'Volante', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'casemiro', face: 1, top: 67, name: 'Casemiro', pos: 'Volante', from: 'Brasil', c1: '#f9d71c', c2: '#1a7a3c' },
+  { id: 'mcginn', face: 1, top: 68, name: 'John McGinn', pos: 'Volante', from: 'Escocia', c1: '#1b2a5c', c2: '#ffffff' },
+  { id: 'svilar', face: 1, top: 69, name: 'Mile Svilar', pos: 'Arquero', from: 'Serbia', c1: '#2a9d8f', c2: '#ffffff' },
+  { id: 'joao-felix', face: 1, top: 70, name: 'João Félix', pos: 'Delantero', from: 'Portugal', c1: '#c8102e', c2: '#ffffff' },
+  { id: 'kimmich', face: 1, top: 71, name: 'Joshua Kimmich', pos: 'Volante', from: 'Alemania', c1: '#ffffff', c2: '#111111' },
+  { id: 'igor-thiago', face: 1, top: 72, name: 'Igor Thiago', pos: 'Delantero', from: 'Brasil', c1: '#f9d71c', c2: '#1a7a3c' },
+  { id: 'tzolis', face: 1, top: 73, name: 'Christos Tzolis', pos: 'Delantero', from: 'Grecia', c1: '#0d5eaf', c2: '#ffffff' },
+  { id: 'malen', face: 1, top: 74, name: 'Donyell Malen', pos: 'Delantero', from: 'Países Bajos', c1: '#f36c21', c2: '#ffffff' },
+  { id: 'sarr', face: 1, top: 75, name: 'Ismaïla Sarr', pos: 'Delantero', from: 'Senegal', c1: '#ffffff', c2: '#00853f' },
+  { id: 'pavlidis', face: 1, top: 76, name: 'Vangelis Pavlidis', pos: 'Delantero', from: 'Grecia', c1: '#0d5eaf', c2: '#ffffff' },
+  { id: 'bouaddi', top: 77, name: 'Ayyoub Bouaddi', pos: 'Volante', from: 'Marruecos', c1: '#c1272d', c2: '#ffffff' },
+  { id: 'buendia', face: 1, top: 78, name: 'Emiliano Buendía', pos: 'Volante', from: 'Argentina', c1: '#74acdf', c2: '#0f2238' },
+  { id: 'panichelli', face: 1, top: 79, name: 'Joaquín Panichelli', pos: 'Delantero', from: 'Argentina', c1: '#74acdf', c2: '#0f2238' },
+  { id: 'gueye', face: 1, top: 80, name: 'Pape Gueye', pos: 'Volante', from: 'Senegal', c1: '#ffffff', c2: '#00853f' },
+  { id: 'froholdt', face: 1, top: 81, name: 'Victor Froholdt', pos: 'Volante', from: 'Dinamarca', c1: '#c8102e', c2: '#ffffff' },
+  { id: 'parrott', face: 1, top: 82, name: 'Troy Parrott', pos: 'Delantero', from: 'Irlanda', c1: '#169b62', c2: '#ffffff' },
+  { id: 'lepaul', face: 1, top: 83, name: 'Esteban Lepaul', pos: 'Delantero', from: 'Francia', c1: '#1b3a8c', c2: '#ffffff' },
+  { id: 'pau-torres', face: 1, top: 84, name: 'Pau Torres', pos: 'Defensa', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'luis-suarez', face: 1, top: 85, name: 'Luis Suárez', pos: 'Delantero', from: 'Colombia', c1: '#fcd116', c2: '#003893' },
+  { id: 'godts', face: 1, top: 86, name: 'Mika Godts', pos: 'Delantero', from: 'Bélgica', c1: '#c8102e', c2: '#111111' },
+  { id: 'undav', face: 1, top: 87, name: 'Deniz Undav', pos: 'Delantero', from: 'Alemania', c1: '#ffffff', c2: '#111111' },
+  { id: 'ryerson', face: 1, top: 88, name: 'Julian Ryerson', pos: 'Defensa', from: 'Noruega', c1: '#ba0c2f', c2: '#ffffff' },
+  { id: 'abde', face: 1, top: 89, name: 'Abde Ezzalzouli', pos: 'Delantero', from: 'Marruecos', c1: '#c1272d', c2: '#ffffff' },
+  { id: 'semenyo', face: 1, top: 90, name: 'Antoine Semenyo', pos: 'Delantero', from: 'Ghana', c1: '#ffffff', c2: '#111111' },
+  { id: 'hauge', face: 1, top: 91, name: 'Jens Petter Hauge', pos: 'Delantero', from: 'Noruega', c1: '#ba0c2f', c2: '#ffffff' },
+  { id: 'toney', face: 1, top: 92, name: 'Ivan Toney', pos: 'Delantero', from: 'Inglaterra', c1: '#ffffff', c2: '#1b2a5c' },
+  { id: 'ueda', face: 1, top: 93, name: 'Ayase Ueda', pos: 'Delantero', from: 'Japón', c1: '#1b2a6b', c2: '#ffffff' },
+  { id: 'zalazar', face: 1, top: 94, name: 'Rodrigo Zalazar', pos: 'Volante', from: 'Uruguay', c1: '#75aadb', c2: '#111111' },
+  { id: 'samu', face: 1, top: 95, name: 'Samu Aghehowa', pos: 'Delantero', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'asensio', face: 1, top: 96, name: 'Marco Asensio', pos: 'Delantero', from: 'España', c1: '#c8102e', c2: '#f2c200' },
+  { id: 'lejeune', face: 1, top: 97, name: 'Florian Lejeune', pos: 'Defensa', from: 'Francia', c1: '#1b3a8c', c2: '#ffffff' },
+  { id: 'meichtry', face: 1, top: 98, name: 'Franz-Ethan Meichtry', pos: 'Delantero', from: 'Suiza', c1: '#d52b1e', c2: '#ffffff' },
+  { id: 'spertsyan', face: 1, top: 99, name: 'Eduard Spertsyan', pos: 'Volante', from: 'Armenia', c1: '#d90012', c2: '#f2a800' },
+  { id: 'milne', face: 1, top: 100, name: 'Harry Milne', pos: 'Defensa', from: 'Escocia', c1: '#1b2a5c', c2: '#ffffff' }
 ];
 
 /* ---------- saved state ---------- */
@@ -1985,8 +2057,12 @@ function stepFront(ph, amp) {
 const CARD_SHAPE = 'M30 22Q100 2 170 22Q176 30 186 32V210Q186 236 100 288Q14 236 14 210V32Q24 30 30 22Z';
 const CARD_OVR = { pele: 98, mara: 97, messi: 96, cr7: 95, r9: 95, zizou: 95, cruyff: 95, kaiser: 94, dinho: 93, buffon: 92, casillas: 91, mbappe: 91, bam: 88, salas: 88, alexis: 86, bravo: 85,
   haaland: 91, yamal: 90, dembele: 90, kane: 90, vinicius: 89, bellingham: 89, rodri: 89, vitinha: 88, hakimi: 88, olise: 87, rice: 87, saliba: 87, kvaratskhelia: 87, lautaro: 87, 'nuno-mendes': 87, 'bruno-fernandes': 87,
-  'joao-neves': 86, marquinhos: 86, gabriel: 86, 'luis-diaz': 86, cubarsi: 85, 'fabian-ruiz': 85, upamecano: 85, cucurella: 84, mane: 84, pacho: 84, 'ferran-torres': 83, quinones: 80 };
-const CARD_SHORT = { cr7: 'Cristiano', r9: 'Ronaldo', zizou: 'Zidane', mara: 'Maradona', kaiser: 'Beckenbauer', vinicius: 'Vini Jr.', 'bruno-fernandes': 'B. Fernandes', 'fabian-ruiz': 'Fabián', 'ferran-torres': 'Ferran', 'joao-neves': 'João Neves', 'nuno-mendes': 'Nuno Mendes', 'luis-diaz': 'Luis Díaz', gabriel: 'Gabriel' };
+  'joao-neves': 86, marquinhos: 86, gabriel: 86, 'luis-diaz': 86, cubarsi: 85, 'fabian-ruiz': 85, upamecano: 85, cucurella: 84, mane: 84, pacho: 84, 'ferran-torres': 83, quinones: 80,
+  raphinha: 89, pedri: 88, oyarzabal: 88, olmo: 88, raya: 87, courtois: 87, 'unai-simon': 87, porro: 86, 'nico-paz': 86, fermin: 86, griezmann: 86, dimarco: 85, vozinha: 85, 'joan-garcia': 85, palazon: 85, diomande: 85, llorente: 85, guler: 84, cherki: 84, szoboszlai: 84, muriqi: 84, modric: 84, greenwood: 84, rogers: 84, osimhen: 84, 'eric-garcia': 84, berg: 83, tresoldi: 83, manzambi: 83, wharton: 83, saibari: 83, 'joao-pedro': 83, gordon: 83, lisandro: 83, pubill: 82, fornals: 82, casemiro: 82, mcginn: 82, svilar: 82, 'joao-felix': 82, kimmich: 82, 'igor-thiago': 81, tzolis: 81, malen: 81, sarr: 81, pavlidis: 81, bouaddi: 81, buendia: 81, panichelli: 81, gueye: 81, froholdt: 80, parrott: 80, lepaul: 80, 'pau-torres': 80, 'luis-suarez': 80, godts: 80, undav: 80, ryerson: 80, abde: 79, semenyo: 79, hauge: 79, toney: 79, ueda: 79, zalazar: 79, samu: 79, asensio: 79, lejeune: 78, meichtry: 78, spertsyan: 78, milne: 78 };
+const CARD_SHORT = { cr7: 'Cristiano', r9: 'Ronaldo', zizou: 'Zidane', mara: 'Maradona', kaiser: 'Beckenbauer', vinicius: 'Vini Jr.', 'bruno-fernandes': 'B. Fernandes', 'fabian-ruiz': 'Fabián', 'ferran-torres': 'Ferran', 'joao-neves': 'João Neves', 'nuno-mendes': 'Nuno Mendes', 'luis-diaz': 'Luis Díaz', gabriel: 'Gabriel',
+  fermin: 'Fermín', 'eric-garcia': 'Eric García', 'joan-garcia': 'Joan García', 'luis-suarez': 'Luis Suárez', 'pau-torres': 'Pau Torres',
+  'unai-simon': 'Unai Simón', 'nico-paz': 'Nico Paz', 'joao-pedro': 'João Pedro', 'joao-felix': 'João Félix', 'igor-thiago': 'Igor Thiago',
+  lisandro: 'Lisandro', abde: 'Abde', samu: 'Samu', pedri: 'Pedri', raphinha: 'Raphinha', casemiro: 'Casemiro', vozinha: 'Vozinha' };
 const CARD_POS = { Delantero: 'DEL', Volante: 'VOL', Defensa: 'DEF', Arquero: 'ARQ' };
 const CARD_BASE = {
   DEL: [['RIT', 88], ['TIR', 89], ['PAS', 79], ['REG', 86], ['DEF', 40], ['FÍS', 77]],
@@ -1995,8 +2071,11 @@ const CARD_BASE = {
   ARQ: [['EST', 88], ['MAN', 84], ['SAQ', 80], ['REF', 90], ['VEL', 58], ['POS', 87]]
 };
 const CARD_FIX = { messi: { REG: 97, PAS: 93 }, mbappe: { RIT: 97 }, vinicius: { RIT: 95, REG: 92 }, yamal: { REG: 93, PAS: 87 }, haaland: { TIR: 94, 'FÍS': 90 }, kaiser: { DEF: 94, PAS: 88 }, mara: { REG: 97 }, pele: { TIR: 97 }, r9: { RIT: 95, TIR: 96 }, dinho: { REG: 96 }, kane: { TIR: 94, PAS: 86 } };
-const CARD_CREST = { Portugal: 'portugal', Argentina: 'argentina', Brasil: 'brasil', Francia: 'francia', Chile: 'chile', 'España': 'espana', 'Países Bajos': 'paises-bajos', Alemania: 'alemania', Inglaterra: 'inglaterra' };
-const CARD_CODE = { Italia: 'ITA', Noruega: 'NOR', Marruecos: 'MAR', Georgia: 'GEO', Colombia: 'COL', Senegal: 'SEN', Ecuador: 'ECU', 'México': 'MEX' };
+const CARD_CREST = { Portugal: 'portugal', Argentina: 'argentina', Brasil: 'brasil', Francia: 'francia', Chile: 'chile', 'España': 'espana', 'Países Bajos': 'paises-bajos', Alemania: 'alemania', Inglaterra: 'inglaterra', 'Bélgica': 'belgica' };
+const CARD_CODE = { Italia: 'ITA', Noruega: 'NOR', Marruecos: 'MAR', Georgia: 'GEO', Colombia: 'COL', Senegal: 'SEN', Ecuador: 'ECU', 'México': 'MEX',
+  'Cabo Verde': 'CPV', 'Costa de Marfil': 'CIV', 'Turquía': 'TUR', 'Hungría': 'HUN', Kosovo: 'KOS', Croacia: 'CRO', Jamaica: 'JAM',
+  Nigeria: 'NGA', Suiza: 'SUI', Escocia: 'SCO', Serbia: 'SRB', Grecia: 'GRE', Dinamarca: 'DEN', Irlanda: 'IRL', Ghana: 'GHA',
+  'Japón': 'JPN', Uruguay: 'URU', Armenia: 'ARM' };
 const LEG_LOOK = {
   pele: { skin: '#875632', hair: 'corto', hc: '#1c1410' }, mara: { skin: '#d19e72', hair: 'rulos', hc: '#1c1410' }, r9: { skin: '#b07a4f', hair: 'rapado', hc: '#1c1410' },
   salas: { skin: '#d19e72', hair: 'corto', hc: '#1c1410' }, cruyff: { skin: '#f6d7bb', hair: 'corto', hc: '#4a2e1c' }, kaiser: { skin: '#f6d7bb', hair: 'corto', hc: '#4a2e1c' }
@@ -2025,6 +2104,25 @@ function flagArt(from) {
     case 'Ecuador': return '<rect width="30" height="20" fill="#ffdd00"/><rect y="10" width="30" height="5" fill="#034ea2"/><rect y="15" width="30" height="5" fill="#ed1c24"/><ellipse cx="15" cy="10" rx="2.4" ry="3" fill="#8a6d3b" stroke="#fff" stroke-width=".5"/>';
     case 'Senegal': return v('#00853f', '#fdef42', '#e31b23') + `<polygon points="${starPts(15, 10.3, 3, 1.2)}" fill="#00853f"/>`;
     case 'México': return v('#006847', '#ffffff', '#ce1126') + '<circle cx="15" cy="10" r="2.3" fill="#8c5b2a"/>';
+    case 'Bélgica': return v('#000000', '#fdda24', '#ef3340');
+    case 'Irlanda': return v('#169b62', '#ffffff', '#ff883e');
+    case 'Costa de Marfil': return v('#f77f00', '#ffffff', '#009e60');
+    case 'Nigeria': return v('#008751', '#ffffff', '#008751');
+    case 'Hungría': return hz('#cd2a3e', '#ffffff', '#436f4d');
+    case 'Armenia': return hz('#d90012', '#0033a0', '#f2a800');
+    case 'Serbia': return hz('#c6363c', '#0c4076', '#ffffff') + '<rect x="7" y="4" width="5" height="7" rx="1.5" fill="#c6363c" stroke="#fff" stroke-width=".8"/>';
+    case 'Croacia': return hz('#ff0000', '#ffffff', '#171796') + '<path d="M12 5h6v6.5q-3 2.6-6 0z" fill="#fff" stroke="#ff0000" stroke-width=".6"/><path d="M12 5h2v2h-2zM16 5h2v2h-2zM14 7h2v2h-2zM12 9h2v2h-2zM16 9h2v2h-2z" fill="#ff0000"/>';
+    case 'Ghana': return hz('#ce1126', '#fcd116', '#006b3f') + `<polygon points="${starPts(15, 10.2, 3, 1.2)}" fill="#000"/>`;
+    case 'Japón': return '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>';
+    case 'Suiza': return '<rect width="30" height="20" fill="#d52b1e"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/>';
+    case 'Dinamarca': return '<rect width="30" height="20" fill="#c8102e"/><rect x="9" width="4" height="20" fill="#fff"/><rect y="8" width="30" height="4" fill="#fff"/>';
+    case 'Escocia': return '<rect width="30" height="20" fill="#005eb8"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.4"/>';
+    case 'Turquía': return '<rect width="30" height="20" fill="#e30a17"/><circle cx="11.5" cy="10" r="5" fill="#fff"/><circle cx="12.8" cy="10" r="4" fill="#e30a17"/>' + `<polygon points="${starPts(18.4, 10, 2.3, .95)}" fill="#fff" transform="rotate(-18 18.4 10)"/>`;
+    case 'Grecia': return '<rect width="30" height="20" fill="#0d5eaf"/>' + [1, 3, 5, 7].map(k => `<rect y="${k * 20 / 9}" width="30" height="${20 / 9}" fill="#fff"/>`).join('') + '<rect width="11.1" height="11.1" fill="#0d5eaf"/><rect x="4.4" width="2.3" height="11.1" fill="#fff"/><rect y="4.4" width="11.1" height="2.3" fill="#fff"/>';
+    case 'Uruguay': return '<rect width="30" height="20" fill="#fff"/>' + [1, 3, 5, 7].map(k => `<rect y="${k * 20 / 9}" width="30" height="${20 / 9}" fill="#0038a8"/>`).join('') + '<rect width="11.1" height="11.1" fill="#fff"/><circle cx="5.5" cy="5.5" r="2.8" fill="#fcd116" stroke="#7b3f00" stroke-width=".4"/>';
+    case 'Jamaica': return '<rect width="30" height="20" fill="#009b3a"/><path d="M0 0L15 10L0 20zM30 0L15 10L30 20z" fill="#000"/><path d="M0 0L30 20M30 0L0 20" stroke="#fed100" stroke-width="2.6"/>';
+    case 'Kosovo': return '<rect width="30" height="20" fill="#244aa5"/><path d="M11 9.5l3-2.4 3.2.6 2 2.2-1 2.6-2.8 1.6-3.1-1z" fill="#d0a650"/>' + [0, 1, 2, 3, 4, 5].map(k => `<polygon points="${starPts(7.5 + k * 3, 5.2 - Math.sin(k / 5 * Math.PI) * 1.4, 1, .42)}" fill="#fff"/>`).join('');
+    case 'Cabo Verde': return '<rect width="30" height="20" fill="#003893"/><rect y="10" width="30" height="4" fill="#fff"/><rect y="11.33" width="30" height="1.33" fill="#cf2027"/>' + Array.from({ length: 10 }, (_, k) => { const a = k * Math.PI / 5; return `<polygon points="${starPts(11 + Math.cos(a) * 4.4, 12 + Math.sin(a) * 4.4, .9, .38)}" fill="#f7d116"/>`; }).join('');
     default: return '<rect width="30" height="20" fill="#9aa6b0"/>';
   }
 }
@@ -2033,7 +2131,7 @@ function cardStats(l, pos, ovr) {
   return CARD_BASE[pos].map(([k, b]) => [k, fix[k] || Math.max(30, Math.min(99, Math.round(b + (ovr - 88) * .9 + (r() * 8 - 4))))]);
 }
 function cardSVG(l) {
-  const id = 'cd' + (uid++), icon = !l.face, pos = CARD_POS[l.pos] || 'DEL', ovr = CARD_OVR[l.id] || 84;
+  const id = 'cd' + (uid++), icon = !l.face && !l.top, pos = CARD_POS[l.pos] || 'DEL', ovr = CARD_OVR[l.id] || 84;
   const G = icon ? ['#fff8e8', '#efe2c0', '#dcc791', '#f7eccd'] : ['#fff0b3', '#ecc964', '#c99a2e', '#f3d97f'];
   const ink = icon ? '#3a2c10' : '#33240a', edge = icon ? '#b8964a' : '#8a6514';
   const short = CARD_SHORT[l.id] || l.name.split(' ').slice(-1)[0];
@@ -2079,7 +2177,11 @@ const BALL_W = '<circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0
 const ballIn = gold => (gold ? BALL_G : BALL_W) + BALL_SHADE + (gold ? '<circle r="11" fill="none" stroke="#5a3d06" stroke-width="1.1"/>' : '<circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/>');
 const ballPic = gold => '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="-12 -12 24 24">' + (gold ? BALL_G + '<circle r="11" fill="none" stroke="#5a3d06" stroke-width="1.1"/>' : BALL_W + '<circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/>') + '</svg>';
 const ballSVG = gold => '<svg viewBox="-12 -12 24 24" aria-hidden="true">' + ballIn(gold) + '</svg>';
-const goldWon = () => S.stickers.length >= LEG.length;
+/* the gold ball is for the first album (legends + Ballon d'Or nominees); the top-100 cards came later and do not
+   take it away from a child who already won it */
+const GOLD_SET = LEG.filter(l => !l.top);
+const goldLeft = () => GOLD_SET.filter(l => !S.stickers.includes(l.id)).length;
+const goldWon = () => goldLeft() === 0;
 let BALL_IN = ballIn(false), BALL = ballSVG(false), BALL_PIC = ballPic(false);
 /* the gold ball is the prize for a full album; once won he can switch between the two */
 function applyBall() {
@@ -2495,21 +2597,25 @@ function award(stars) {
   S.plays[id] = (S.plays[id] || 0) + 1;
   { const d = dayRec(); d.games = (d.games || 0) + 1; d.stars = (d.stars || 0) + stars; }
   S.last = [id].concat(S.last.filter(x => x !== id)).slice(0, 4);
-  let stk = null;
-  const free = LEG.filter(l => !S.stickers.includes(l.id));
-  if (free.length) { stk = S.stickers.length === 0 ? LEG[0] : pick(free); S.stickers.push(stk.id); if (goldWon()) { S.ballGold = true; applyBall(); } }
+  let stk = null, gold = false;
+  const free = LEG.filter(l => !S.stickers.includes(l.id)), first = free.filter(l => !l.top);
+  if (free.length) {
+    const had = goldWon();
+    stk = S.stickers.length === 0 ? LEG[0] : pick(first.length ? first : free); S.stickers.push(stk.id);
+    if (!had && goldWon()) { S.ballGold = true; gold = true; applyBall(); }
+  }
   let cup = false;
   if (cur.train && S.train && S.train.list[S.train.done] === id) { S.train.done++; if (S.train.done === 3) { S.cups++; cup = true; } }
   persist();
-  return { stk, cup };
+  return { stk, cup, gold };
 }
 function finish(stars, title, line) {
   stars = Math.max(1, Math.min(3, stars));
-  const { stk, cup } = award(stars);
+  const { stk, cup, gold } = award(stars);
   $('rStars').innerHTML = [1, 2, 3].map(n => starSVG(n <= stars)).join('');
   $('rTitle').textContent = cup ? '¡Entrenamiento completo! Ganaste una copa' : title;
   $('rLine').textContent = stars === 1 && !cup ? line + ' ' + pick(['Cada partido te hace más fuerte.', 'Los cracks también practican así.', 'La próxima vez te sale mejor.']) : line;
-  $('rSticker').innerHTML = stk ? newCardHTML(stk) + (goldWon() ? goldWinHTML() : '') : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
+  $('rSticker').innerHTML = stk ? newCardHTML(stk) + (gold ? goldWinHTML() : '') : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
   const btns = [];
   const tr = S.train;
   if (lastGame || overToday()) btns.push(`<button class="btn" type="button" data-a="end">Terminar por hoy</button>`);
@@ -2560,7 +2666,8 @@ function renderAlbum() {
   $('alP').textContent = own === 0 ? 'Termina cualquier juego y te ganas tu primer cromo.' : own < LEG.length ? 'Toca un cromo para verlo en grande. Cada juego que terminas te da uno nuevo.' : '¡Lo completaste! Todas las leyendas y los cracks están aquí.';
   $('alMeter').style.width = (100 * own / LEG.length) + '%';
   renderGoldBox();
-  $('alCards').innerHTML = albumSection('Leyendas y cracks', LEG.filter(l => !l.face), fresh) + albumSection('Nominados al Balón de Oro 2026', LEG.filter(l => l.face), fresh);
+  $('alCards').innerHTML = albumSection('Leyendas y cracks', LEG.filter(l => !l.face && !l.top), fresh) + albumSection('Nominados al Balón de Oro 2026', LEG.filter(l => l.face && !l.top), fresh) +
+    albumSection('Los 100 de MARCA 2025-26', LEG.filter(l => l.top), fresh);
   S.albumSeen = own; persist();
   show('vAlbum');
 }
@@ -2579,7 +2686,7 @@ function cvDraw() {
   $('cvC').innerHTML = cardSVG(l);
   $('cvC').style.animation = 'none'; void $('cvC').offsetWidth; $('cvC').style.animation = '';
   $('cvI').textContent = l.name;
-  $('cvS').textContent = 'N.º ' + l.n + ' · ' + l.pos + ' · ' + l.from;
+  $('cvS').textContent = (l.n ? 'N.º ' + l.n + ' · ' : '') + l.pos + ' · ' + l.from + (l.top ? ' · puesto ' + l.top + ' de los 100 de MARCA' : '');
   $('cvK').textContent = (cvAt + 1) + ' de ' + cvList.length + ' en tu álbum';
   $('cvP').disabled = cvAt === 0; $('cvN').disabled = cvAt === cvList.length - 1;
 }
@@ -5062,14 +5169,14 @@ $('repPdf').addEventListener('click', async () => {
 window.addEventListener('afterprint', () => { if (!saverOn()) document.body.classList.remove('printing'); });
 /* ---------- gold ball: prize for the full album ---------- */
 function goldWinHTML() {
-  return `<div class="goldwin"><span class="gwball">${ballSVG(true)}</span><p><b>¡Completaste el álbum!</b> Ganaste la pelota dorada. Ahora juegas con ella.</p></div>`;
+  return `<div class="goldwin"><span class="gwball">${ballSVG(true)}</span><p><b>¡Completaste las leyendas y los nominados!</b> Ganaste la pelota dorada. Ahora juegas con ella.</p></div>`;
 }
 function renderGoldBox() {
   const box = $('goldBox'); if (!box) return;
-  const left = LEG.length - S.stickers.length;
+  const left = goldLeft();
   if (left > 0) {
     box.className = 'goldbox locked';
-    box.innerHTML = `<span class="gbball">${ballSVG(true)}</span><div><b>Pelota dorada</b><p>Completa el álbum y te la ganas. ${left === 1 ? 'Te falta 1 cromo.' : 'Te faltan ' + left + ' cromos.'}</p></div>`;
+    box.innerHTML = `<span class="gbball">${ballSVG(true)}</span><div><b>Pelota dorada</b><p>Completa las leyendas y los nominados y te la ganas. ${left === 1 ? 'Te falta 1 cromo.' : 'Te faltan ' + left + ' cromos.'}</p></div>`;
     return;
   }
   const g = !!S.ballGold;
