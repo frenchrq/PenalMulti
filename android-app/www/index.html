@@ -756,6 +756,19 @@ button.stk:active{transform:scale(.96)}
 .goldwin .gwball svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
 .goldwin p{margin:0;max-width:22em}
 @media (prefers-reduced-motion:reduce){.goldwin .gwball{animation:none}}
+
+/* cromos in Duelo and Fichajes; Dominadas: small ball, big touch area, touch button */
+.dcard .dcromo{display:block;width:100%;max-width:min(140px,20vh)}
+.dcard .dcromo svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
+.dcard{min-height:0;padding:8px 6px 10px}
+.fcard .fcromo{display:block;width:100%;max-width:min(118px,15vh)}
+.fcard .fcromo svg{display:block;width:100%;height:auto}
+.fcard{padding:6px 4px 8px}
+.domball{width:clamp(70px,20vw,92px);padding:clamp(18px,5.5vw,26px)}
+.domtap{position:absolute;right:3%;bottom:3%;z-index:3;width:clamp(78px,22vw,104px);aspect-ratio:1;border-radius:50%;border:4px solid #fff;background:radial-gradient(circle at 50% 35%,#ffe066,#f2b705);box-shadow:0 6px 0 #a87b00,0 10px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;color:#2a1e00;touch-action:none}
+.domtap svg{width:42%;height:auto}
+.domtap b{font:800 clamp(.9rem,3.6vw,1.1rem)/1 'Baloo 2',system-ui,sans-serif}
+.domtap:active{transform:translateY(4px);box-shadow:0 2px 0 #a87b00,0 6px 12px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -2234,7 +2247,7 @@ const GAMES = [
   { id: 'reparto', name: 'Reparto', skill: 'Repartir', line: 'Reparte las pelotas en partes iguales.', how: 'Toca la bolsa para dar una pelota a cada equipo, por turnos. Después cuenta cuántas tiene cada uno. Son 4 repartos.', col: '#9a3412' },
   { id: 'secuencias', name: 'Filas', skill: 'Lógica', line: 'Descubre qué camiseta sigue.', how: 'Mira la fila de camisetas. Se repite un patrón. Elige la que sigue. Son 5 filas.', col: '#1e3a8a' },
   { id: 'tirolibre', name: 'Tiro libre', skill: 'Multiplicar', line: 'Desliza y pásala por encima de la barrera.', how: 'Mira la multiplicación. Desliza el dedo desde la pelota hacia el número correcto, o toca el número. Son 5 tiros.', col: '#0e7490' },
-  { id: 'dominadas', name: 'Dominadas', skill: 'Contar de a saltos', line: 'Que no se caiga. Cada toque suma.', how: 'Toca la pelota para que no caiga al suelo. Cada toque vale lo mismo, como una tabla. Llega a la meta de toques. Son 3 rondas.', col: '#4338ca' },
+  { id: 'dominadas', name: 'Dominadas', skill: 'Contar de a saltos', line: 'Que no se caiga. Cada toque suma.', how: 'Toca la pelota, la cancha o el botón amarillo para que no caiga al suelo. Cada toque vale lo mismo, como una tabla. Llega a la meta de toques. Son 3 rondas.', col: '#4338ca' },
   { id: 'tacataca', name: 'Taca-taca', skill: 'Multiplicar', line: 'Mueve la barra y patea con el jugador correcto.', how: 'Sube o baja la barra hasta que el jugador con la respuesta quede frente a la pelota. Después toca Patear. Son 5 pelotas.', col: '#7c4a1e' },
   { id: 'fichajes', name: 'Fichajes', skill: 'Sumar', line: 'Arma tu equipo con las monedas justas.', how: 'Elige jugadores cuyos precios sumen justo las monedas que tienes. Toca Fichar para revisar. Son 4 fichajes.', col: '#a16207' },
   { id: 'arbitro', name: 'Árbitro', skill: 'Multiplicar', line: '¿Está bien o está mal? Saca tu tarjeta.', how: 'Mira la multiplicación. Si está bien, toca la tarjeta verde. Si está mal, toca la roja. Son 8 jugadas.', col: '#be123c' },
@@ -3802,7 +3815,7 @@ RUN.duelo = (st, api) => {
   while (rounds.length < T) { const a = 2 + rand(8); rounds.push([{ a, b: 3 }, { a, b: 4 }]); }
   const cracks = shuffle(LEG);
   st.innerHTML = '<section class="panel"><p class="qs">¿Qué crack tiene más poder?</p><div class="duel" id="du"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente duelo</button></section>';
-  const card = (l, f, side) => `<button type="button" class="dcard" data-s="${side}" style="--c1:${l.c1}"><span class="dtop">${legFace(l)}</span><b>${esc(l.name)}</b><span class="pw">Poder</span><span class="px">${f.a} × ${f.b}</span><span class="pv" hidden></span></button>`;
+  const card = (l, f, side) => `<button type="button" class="dcard" data-s="${side}" style="--c1:${l.c1}"><span class="dcromo">${cardSVG(l)}</span><span class="pw">Poder</span><span class="px">${f.a} × ${f.b}</span><span class="pv" hidden></span></button>`;
   const ask = () => {
     lock = false; api.dots(res, T);
     const [x, y] = rounds[i];
@@ -4096,7 +4109,7 @@ RUN.dominadas = (st, api) => {
   st.innerHTML = `<section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="domct"><span id="dc">0</span><small id="dl"></small></div></section>
 <div class="dom" id="dom">${nightBG({ p: 'dm', W: 400, H: 500, hz: 300, roof: .16, calm: .55, par: 'none', pool: [200, 455, 180, 60], lights: [40, 140, 260, 360],
   lines: '<ellipse cx="200" cy="410" rx="150" ry="34" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" fill="none"/><path d="M0 410H400" stroke="#fff" stroke-opacity=".3" stroke-width="2.4"/>',
-  extra: '<ellipse cx="200" cy="482" rx="42" ry="7" fill="#000" fill-opacity=".32"/>' })}<button type="button" class="domball" id="dB" aria-label="Tocar la pelota">${BALL}</button><div class="domkid" aria-hidden="true">${figSVG(myFig({ pose: 'juggle', vb: '-34 -16 68 222' }))}</div><button class="btn yel domgo" id="dGo" type="button">Empezar</button></div>
+  extra: '<ellipse cx="200" cy="482" rx="42" ry="7" fill="#000" fill-opacity=".32"/>' })}<button type="button" class="domball" id="dB" aria-label="Tocar la pelota">${BALL}</button><div class="domkid" aria-hidden="true">${figSVG(myFig({ pose: 'juggle', vb: '-34 -16 68 222' }))}</div><button class="btn yel domgo" id="dGo" type="button">Empezar</button><button type="button" class="domtap" id="dTap" hidden aria-label="Tocar la pelota">${BALL}<b>Tocar</b></button></div>
 <section class="panel" id="dQ" hidden><p class="qs" id="q2"></p><div class="q" id="qq"></div><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Seguir</button></section>`;
   const box = $('dom'), el = $('dB'), kidEl = box.querySelector('.domkid');
   const put = () => { el.style.left = b.x + '%'; el.style.top = b.y + '%'; };
@@ -4115,7 +4128,7 @@ RUN.dominadas = (st, api) => {
     const dt = kid.last ? Math.min(2.5, (ms - kid.last) / 16.667) : 1; kid.last = ms;
     let mv = 0;
     if (playing && !calmOn) {
-      const dx = Math.max(20, Math.min(80, b.x)) - kid.x, st = Math.sign(dx) * Math.min(Math.abs(dx), .42 * dt);
+      const dx = Math.max(20, Math.min(68, b.x)) - kid.x, st = Math.sign(dx) * Math.min(Math.abs(dx), .42 * dt);
       kid.x += st; kid.ph += Math.abs(st) / 7; mv = Math.min(1, Math.abs(dx) / 5); kidPut();
     }
     if (kid.touch) {
@@ -4126,7 +4139,7 @@ RUN.dominadas = (st, api) => {
   });
   const intro = () => {
     const n = ns[r]; GOAL = GOALS[r];
-    $('q').textContent = 'Ronda ' + (r + 1) + ' de ' + R + ': cada toque vale ' + n + '. Toca la pelota para que no caiga.';
+    $('q').textContent = 'Ronda ' + (r + 1) + ' de ' + R + ': cada toque vale ' + n + '. Toca la pelota, la cancha o el botón amarillo para que no caiga.';
     touches = 0; $('dc').textContent = '0'; $('dl').textContent = 'Meta: ' + GOAL + ' toques';
     b.x = 50; b.y = 30; b.vx = 0; b.vy = 0; put(); kid.x = 50; kid.touch = null; kidPut();
     $('dGo').hidden = false; $('dQ').hidden = true; box.hidden = false;
@@ -4144,8 +4157,10 @@ RUN.dominadas = (st, api) => {
   };
   el.addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
   el.addEventListener('click', e => { if (e.detail === 0) tap(); });
-  box.addEventListener('pointerdown', e => { if (e.target === box && playing && b.y > 45) tap(); });
-  $('dGo').addEventListener('click', () => { $('dGo').hidden = true; playing = true; lastT = 0; b.vy = -1; requestAnimationFrame(loop); el.focus(); });
+  box.addEventListener('pointerdown', e => { if (!playing || e.target.closest('#dB, #dGo, #dTap')) return; e.preventDefault(); tap(); });
+  $('dTap').addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
+  $('dTap').addEventListener('click', e => { if (e.detail === 0) tap(); });
+  $('dGo').addEventListener('click', () => { $('dGo').hidden = true; $('dTap').hidden = false; playing = true; lastT = 0; b.vy = -1; requestAnimationFrame(loop); el.focus(); });
   let lastT = 0;
   function loop(t) {
     if (!api.alive() || !playing) return;
@@ -4159,7 +4174,7 @@ RUN.dominadas = (st, api) => {
     requestAnimationFrame(loop);
   }
   function stop(full) {
-    playing = false;
+    playing = false; $('dTap').hidden = true;
     const n = ns[r];
     if (touches < 2 && tries < 2) { tries++; soft(); $('q').textContent = 'Se cayó. ¡Otra vez! Cada toque vale ' + n + '.'; touches = 0; $('dc').textContent = '0'; b.x = 50; b.y = 30; b.vx = b.vy = 0; put(); $('dGo').hidden = false; $('dGo').textContent = 'Otra vez'; return; }
     tries = 0; $('dGo').textContent = 'Empezar';
@@ -4274,14 +4289,14 @@ RUN.fichajes = (st, api) => {
     while (prices.length < 6) { const v = 1 + rand(9); prices.push(v); }
     return { need, target, cards: shuffle(prices.map((p, j) => ({ p, pos: POS[(j + k) % 4] }))) };
   });
-  const kits = shuffle(ALLT);
+  const cracks = shuffle(LEG);
   st.innerHTML = `<section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="fbud"><span class="coin">$</span><b id="fT"></b><small>monedas</small></div><div class="fsum" id="fS"></div></section>
 <div class="fcards" id="fC"></div>
 <section class="panel"><div class="fbtns"><button class="btn ghost" id="fClr" type="button">Borrar</button><button class="btn" id="fOk" type="button" disabled>Fichar</button></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente fichaje</button></section>`;
   const sum = () => sel.reduce((a, j) => a + rounds[i].cards[j].p, 0);
   const draw = () => {
     const r = rounds[i];
-    $('fC').innerHTML = r.cards.map((c, j) => `<button type="button" class="fcard${sel.includes(j) ? ' on' : ''}" data-j="${j}" aria-pressed="${sel.includes(j)}">${figBust(kits[(i * 6 + j) % kits.length], figLook('fc' + i + j), { keeper: c.pos === 'Arquero', gk: kits[(i * 6 + j) % kits.length].gk || '#f2a516' })}<small>${c.pos}</small><b><span class="coin">$</span>${c.p}</b></button>`).join('');
+    $('fC').innerHTML = r.cards.map((c, j) => `<button type="button" class="fcard${sel.includes(j) ? ' on' : ''}" data-j="${j}" aria-pressed="${sel.includes(j)}"><span class="fcromo">${cardSVG(cracks[(i * 6 + j) % cracks.length])}</span><b><span class="coin">$</span>${c.p}</b></button>`).join('');
     $('fS').textContent = sel.length ? sel.map(j => r.cards[j].p).join(' + ') + ' = ' + sum() : 'Elige ' + r.need + ' jugadores.';
     $('fOk').disabled = sel.length !== r.need || lock;
   };
