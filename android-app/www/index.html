@@ -769,6 +769,46 @@ button.stk:active{transform:scale(.96)}
 .domtap svg{width:42%;height:auto}
 .domtap b{font:800 clamp(.9rem,3.6vw,1.1rem)/1 'Baloo 2',system-ui,sans-serif}
 .domtap:active{transform:translateY(4px);box-shadow:0 2px 0 #a87b00,0 6px 12px rgba(0,0,0,.35)}
+
+/* round 25: Gemini pictures */
+.rbus{position:relative;width:100%;max-width:640px;margin:0 auto 4px}
+.rbimg{position:relative;z-index:1;display:block;width:100%;height:auto;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+.rbstripe{position:absolute;z-index:2;left:13.5%;right:2.2%;top:44.5%;height:3.6%;mix-blend-mode:multiply;border-radius:2px}
+.rwin{position:absolute;z-index:3;top:14.6%;height:25.2%;overflow:hidden;border-radius:3px;background:linear-gradient(180deg,#1d2731,#3a4853)}
+.rwin::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(115deg,rgba(255,255,255,.26),rgba(255,255,255,0) 36%,rgba(255,255,255,0) 72%,rgba(255,255,255,.12));pointer-events:none}
+.rwin .pax{position:absolute;top:4%;height:128%;-webkit-transform:translateX(-50%);transform:translateX(-50%);transition:opacity .4s}
+.rwin .pax img,.rwin .pax svg{display:block;height:100%;width:auto}
+.rwin .pax svg{color:#fff}
+.rwin .pax.gone{opacity:.15}
+.rwin .pax.nw img{-webkit-filter:drop-shadow(0 0 3px #ffcc33) drop-shadow(0 0 2px #ffcc33);filter:drop-shadow(0 0 3px #ffcc33) drop-shadow(0 0 2px #ffcc33)}
+.busw{display:block;margin:6px 0}
+.busw .bstop{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;justify-content:center;max-width:none;margin:8px auto 0;padding:8px 10px;border-radius:12px;background:var(--soft);color:inherit}
+.busw .bsl{width:100%;text-align:center;font-weight:800}
+.bstop .wait{position:relative;width:48px;height:46px;overflow:hidden;border-radius:10px;background:linear-gradient(180deg,#bcd6e8,#8fb3cc)}
+.bstop .wait img{position:absolute;left:50%;top:2px;height:120%;width:auto;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
+.bstop .wait svg{width:20px;height:26px;margin:8px auto;display:block}
+.refrow{display:flex;gap:12px;align-items:stretch}
+.refpic{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center;padding:8px 14px 0;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,250,225,.4),transparent 62%),repeating-linear-gradient(90deg,#3a8a45 0 22px,#337d3d 22px 44px)}
+.refpic img{display:block;height:clamp(170px,32vh,290px);width:auto;-webkit-filter:drop-shadow(0 6px 4px rgba(0,0,0,.35));filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
+.refpic img.up{-webkit-animation:refup .35s ease-out;animation:refup .35s ease-out}
+@-webkit-keyframes refup{from{-webkit-transform:translateY(8px)}to{-webkit-transform:none}}
+@keyframes refup{from{transform:translateY(8px)}to{transform:none}}
+.refrow .refq{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,7vw,2.6rem)}
+.passbox.pfield{position:relative;padding:0;overflow:hidden;border-radius:18px;background:#2f7d3a url(img/gente/cancha-arriba.webp) center/100% 100% no-repeat;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.passbox.pfield::before{content:"";display:block;padding-top:94.6%}
+.pfield .pfin{position:absolute;left:0;top:0;right:0;bottom:0}
+.pq{position:absolute;width:19%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);pointer-events:none}
+.pq img{display:block;width:100%;height:auto;-webkit-filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45));filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45))}
+.pq .pkick{display:none}
+.pq.kick .prun{display:none}.pq.kick .pkick{display:block}
+.pq.flip .pkick{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.pq span{position:absolute;left:66%;top:50%;min-width:36px;text-align:center;font:800 clamp(1.05rem,3.6vw,1.4rem)/1.3 'Baloo 2',system-ui,sans-serif;color:#fff;background:rgba(6,20,12,.72);border-radius:9px;padding:0 7px;font-variant-numeric:tabular-nums;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pq.flip span{left:auto;right:66%}
+.pq span.unk,.pq.pass span{background:#ffcc33;color:#1a1a12}
+.fball{position:absolute;z-index:3;width:4.4%;display:none;pointer-events:none}
+.fball svg{display:block;width:100%;height:auto;-webkit-filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4));filter:drop-shadow(2px 3px 2px rgba(0,0,0,.4))}
+@media (orientation:landscape) and (min-width:800px){.lsplit .passbox.pfield{max-width:calc((100vh - 170px)/.946)}}
+@media (prefers-reduced-motion:reduce){.refpic img.up{-webkit-animation:none;animation:none}.rwin .pax{transition:none}}
 </style>
 </head>
 <body>
@@ -3167,6 +3207,35 @@ RUN.memoria = (st, api) => {
   });
 };
 
+
+/* ---------- round 25: Gemini people (fans, players), shirts tinted to the team ---------- */
+const TINT = new Map();
+function tintSheet(base, mask, n, col) {
+  const key = base + '|' + col;
+  if (TINT.has(key)) return TINT.get(key);
+  const ld = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  const p = Promise.all([ld(base), ld(mask)]).then(ims => {
+    const b = ims[0], m = ims[1], w = Math.round(b.naturalWidth / n), h = b.naturalHeight, jobs = [];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const t = document.createElement('canvas'); t.width = w; t.height = h;
+      const g = c.getContext('2d'), tg = t.getContext('2d');
+      tg.drawImage(m, i * w, 0, w, h, 0, 0, w, h);
+      tg.globalCompositeOperation = 'multiply'; tg.fillStyle = col; tg.fillRect(0, 0, w, h);
+      tg.globalCompositeOperation = 'destination-in'; tg.drawImage(m, i * w, 0, w, h, 0, 0, w, h);
+      g.drawImage(b, i * w, 0, w, h, 0, 0, w, h); g.drawImage(t, 0, 0);
+      jobs.push(new Promise(res => {
+        if (c.toBlob && window.URL && URL.createObjectURL) c.toBlob(bl => res(bl ? URL.createObjectURL(bl) : c.toDataURL('image/png')), 'image/png');
+        else res(c.toDataURL('image/png'));
+      }));
+    }
+    return Promise.all(jobs);
+  }).catch(() => null);
+  TINT.set(key, p);
+  return p;
+}
+const FANS_SRC = ['img/gente/hinchas.webp', 'img/gente/hinchas-camisa.webp'];
+
 /* ---------- 4. Tribuna ---------- */
 RUN.tribuna = (st, api) => {
   const T = 5, res = [], me = myTeam();
@@ -3177,15 +3246,24 @@ RUN.tribuna = (st, api) => {
     if (!rounds.some(x => x.r === r && x.c === c)) rounds.push({ r, c });
   }
   st.innerHTML = '<div class="stand-box"><svg id="fans" role="img" aria-label="Tribuna con hinchas en filas"></svg></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente tribuna</button></section>';
+  const cols = [me.shirt, me.alt === '#ffffff' ? '#f5f5f5' : me.alt], PIC = [null, null];
+  let cur = null;
+  cols.forEach((col, j) => tintSheet(FANS_SRC[0], FANS_SRC[1], 8, col).then(u => { PIC[j] = u; if (u && cur && $('fans') && $('fans').isConnected) draw.apply(null, cur); }));
   const draw = (r, c, hi) => {
-    const W = c * 26 + 34, H = r * 28 + 10, cols = [me.shirt, me.alt === '#ffffff' ? '#f5f5f5' : me.alt];
-    const HAIR = ['#3a2a20', '#1b1b1b', '#6b4a2b', '#c99a4a', '#3a2a20'];
-    let s = '<defs><linearGradient id="trs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6576"/><stop offset="1" stop-color="#2b404d"/></linearGradient><radialGradient id="trh" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f3d0ac"/><stop offset="1" stop-color="#c08a5c"/></radialGradient><linearGradient id="trb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>';
+    cur = [r, c, hi];
+    const SP = 26, RH = 30, W = c * SP + 36, H = r * RH + 30;
+    let s = '<defs><linearGradient id="trs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7686"/><stop offset="1" stop-color="#2b404d"/></linearGradient></defs>';
     for (let y = 0; y < r; y++) {
-      s += `<rect x="2" y="${y * 28 + 6}" width="${W - 4}" height="24" rx="6" fill="url(#trs)"/><rect x="2" y="${y * 28 + 27}" width="${W - 4}" height="3" rx="1.5" fill="#000" fill-opacity=".3"/>`;
-      if (hi && y === 0) s += `<rect x="2" y="6" width="${W - 4}" height="24" rx="6" fill="#ffcc33" fill-opacity=".28"/>`;
-      s += `<circle cx="16" cy="${y * 28 + 18}" r="9" fill="#0f2238"/><text x="16" y="${y * 28 + 23}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#ffcc33">${y + 1}</text>`;
-      for (let x = 0; x < c; x++) { const cx = 42 + x * 26, cy = y * 28 + 13, col = cols[(x + y) % 2]; s += `<ellipse cx="${cx}" cy="${cy + 14.5}" rx="9" ry="2" fill="#000" fill-opacity=".28"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="${col}"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="url(#trb)"/><rect x="${cx - 8}" y="${cy + 5}" width="16" height="9" rx="4" fill="none" stroke="#000" stroke-opacity=".25" stroke-width=".8"/><circle cx="${cx}" cy="${cy}" r="5.5" fill="url(#trh)"/><path d="M${cx - 5.5} ${cy - .4}a5.5 5.5 0 0 1 11 0q-2.5-2-5.5-1.6q-3 -.4-5.5 1.6z" fill="${HAIR[(x * 3 + y * 5) % HAIR.length]}"/>`; }
+      const top = y * RH + 4;
+      s += `<rect x="2" y="${top + 6}" width="${W - 4}" height="${RH}" fill="#1c2c38"/>`;
+      for (let x = 0; x < c; x++) {
+        const cx = 44 + x * SP, k = (x * 3 + y * 5) % 8, set = PIC[(x + y) % 2];
+        s += set ? `<image href="${set[k]}" x="${cx - 18}" y="${top}" width="36" height="36"/>`
+          : `<circle cx="${cx}" cy="${top + 12}" r="5.5" fill="#e0b28a"/><rect x="${cx - 8}" y="${top + 18}" width="16" height="12" rx="4" fill="${cols[(x + y) % 2]}"/>`;
+      }
+      s += `<rect x="2" y="${top + 27}" width="${W - 4}" height="9" rx="2" fill="url(#trs)"/><rect x="2" y="${top + 27}" width="${W - 4}" height="1.5" fill="#fff" fill-opacity=".25"/>`;
+      if (hi && y === 0) s += `<rect x="2" y="${top}" width="${W - 4}" height="36" rx="6" fill="#ffcc33" fill-opacity=".3"/>`;
+      s += `<circle cx="16" cy="${top + 18}" r="10" fill="#0f2238" stroke="#ffcc33" stroke-opacity=".6"/><text x="16" y="${top + 23}" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="14" fill="#ffcc33">${y + 1}</text>`;
     }
     const svg = $('fans'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
   };
@@ -3840,35 +3918,41 @@ RUN.duelo = (st, api) => {
 /* ---------- 10. Pases (skip counting) ---------- */
 RUN.pases = (st, api) => {
   const T = 5, res = [], me = myTeam();
-  let i = 0, good = 0, lock = false;
+  let i = 0, good = 0, lock = false, shown = false, KIT = null;
   const steps = shuffle(S.tables.filter(n => n >= 2).concat(S.tables.filter(n => n >= 2)));
   const rounds = Array.from({ length: T }, (_, k) => {
     const n = steps.length ? steps[k % steps.length] : 2 + rand(4), s = 1 + rand(5), miss = 1 + rand(4);
     return { n, seq: [0, 1, 2, 3, 4].map(j => n * (s + j)), miss };
   });
-  st.innerHTML = '<div class="passbox" id="pbx"><div class="pline" id="pl"></div><div class="pball" id="pB" aria-hidden="true">' + BALL + '</div></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente jugada</button></section>';
+  st.innerHTML = '<div class="passbox pfield" id="pbx" role="img" aria-label="Cancha vista desde arriba con cinco jugadores"><div class="pfin" id="pl"></div><div class="fball" id="pB" aria-hidden="true">' + BALL + '</div></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente jugada</button></section>';
+  /* seen from the TV camera above: five players climb toward the top goal */
+  const POS = [[46, 84], [22, 66], [60, 52], [28, 37], [64, 23]], GOAL = [50, 4];
+  const foot = j => j < 5 ? [POS[j][0] + 2.6, POS[j][1] - 3.4] : GOAL;
   const draw = (r, show) => {
-    $('pl').innerHTML = r.seq.map((v, j) => `<div class="pp" id="pp${j}">${figSVG({ t: me, lk: figLook(me.id + 'p' + j), num: [2, 4, 8, 6, 10, 7, 9, 11][j % 8], pose: j % 2 ? 'relax' : 'stand', vb: '-30 -12 60 218' })}<span class="${j === r.miss && !show ? 'unk' : ''}">${j === r.miss && !show ? '?' : v}</span></div>`).join('') + `<div class="pp goal">${BALL}<span>Gol</span></div>`;
+    shown = show;
+    $('pl').innerHTML = r.seq.map((v, j) => {
+      const tx = j + 1 < 5 ? POS[j + 1][0] : GOAL[0], flip = tx < POS[j][0] ? ' flip' : '';
+      return `<div class="pq${flip}" id="pp${j}" style="left:${POS[j][0]}%;top:${POS[j][1]}%">${KIT ? `<img class="prun" src="${KIT[0]}" alt=""><img class="pkick" src="${KIT[1]}" alt="">` : ''}<span class="${j === r.miss && !show ? 'unk' : ''}">${j === r.miss && !show ? '?' : v}</span></div>`;
+    }).join('');
   };
-  /* side-foot passes along the line: each player kicks, the ball rolls to the next */
-  const STEP = RM ? 140 : 320, PASS = poseTrack([[0, 'stand'], [.3, { la: 22, le: -20, ra: 12, re: -14, lt: 6, lk: -10, rt: -10, rk: -16, rot: 2 }], [.55, { la: 30, le: -18, ra: 24, re: -20, lt: 6, lk: -8, rt: 28, rk: -4, rot: -5 }], [1, 'stand']]);
-  const footAt = (el, fx) => { const bx = $('pbx'), R = bx.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - R.left + bx.scrollLeft + r.width * fx, r.top - R.top + r.height * .955]; };
-  const idleP = () => { animStop('pp'); if (!RM) anim('pp', Infinity, (k, ms) => { const ps = $('pl') ? $('pl').querySelectorAll('.pp svg.fig') : []; if (!$('pl') || !$('pl').isConnected) return false; ps.forEach((sv, j) => { if (!sv.__kick) rigSet(sv, idlePose(j % 2 ? 'relax' : 'stand', ms, j * 1.3, .7)); }); }); };
+  tintSheet('img/gente/pase-jugadores.webp', 'img/gente/pase-jugadores-camisa.webp', 2, me.shirt).then(u => { KIT = u; if (u && $('pl') && $('pl').isConnected && !$('pl').querySelector('.pass')) draw(rounds[i], shown); });
+  const ballAt = (p, rot) => { const pb = $('pB'); pb.style.left = f2(p[0]) + '%'; pb.style.top = f2(p[1]) + '%'; pb.style.transform = 'translate(-50%,-50%) rotate(' + f2(rot || 0) + 'deg)'; };
+  const STEP = RM ? 160 : 420;
   const passChain = () => {
-    const pb = $('pB'), ps = Array.from($('pl').querySelectorAll('.pp svg.fig')), gl = $('pl').querySelector('.pp.goal svg');
-    ps.forEach((sv, j) => api.later(() => {
-      if (!sv.isConnected) return;
-      sv.__kick = true; $('pp' + j).classList.add('pass'); tick();
-      anim('pp', STEP * 1.1, u => { if (!sv.isConnected) return false; rigSet(sv, PASS(u)); }, () => { sv.__kick = false; });
-      const a = footAt(sv, .62), bb = j + 1 < ps.length ? footAt(ps[j + 1], .36) : (() => { const g = footAt(gl, .5); return [g[0], g[1] - 10]; })();
+    const pb = $('pB');
+    for (let j = 0; j < 5; j++) api.later(() => {
+      const el = $('pp' + j); if (!el || !pb.isConnected) return;
+      el.classList.add('pass', 'kick'); tick();
+      api.later(() => { if (el.isConnected) el.classList.remove('kick'); }, STEP * .9);
+      const a = foot(j), b = foot(j + 1);
       pb.style.display = 'block';
-      anim('pp', STEP * .85, u => { if (!pb.isConnected) return false; if (u < .32) { pb.style.transform = `translate(${f2(a[0])}px,${f2(a[1])}px)`; return; } const v = (u - .32) / .68, m = 1 - (1 - v) * (1 - v); pb.style.transform = `translate(${f2(lerp(a[0], bb[0], m))}px,${f2(lerp(a[1], bb[1], m) - 6 * Math.sin(Math.PI * v))}px) rotate(${f2(540 * m)}deg)`; });
-    }, STEP * j));
-    api.later(() => { if (pb.isConnected) pb.style.display = 'none'; }, STEP * ps.length + 60);
+      anim('pp', STEP * .85, u => { if (!pb.isConnected) return false; if (u < .25) { ballAt(a); return; } const v = (u - .25) / .75, m = 1 - (1 - v) * (1 - v); ballAt([lerp(a[0], b[0], m), lerp(a[1], b[1], m)], 540 * m); });
+    }, STEP * j);
+    api.later(() => { if (pb.isConnected) pb.style.display = 'none'; }, STEP * 5 + 260);
   };
   const ask = () => {
-    lock = false; api.dots(res, T);
-    const r = rounds[i]; draw(r, false); $('pB').style.display = 'none'; idleP();
+    lock = false; api.dots(res, T); animStop('pp');
+    const r = rounds[i]; draw(r, false); ballAt(foot(0)); $('pB').style.display = 'block';
     $('q').textContent = 'Los pases van de ' + r.n + ' en ' + r.n + '. ¿Qué número falta?';
     const right = r.seq[r.miss];
     choiceButtons($('opts'), options(right, 3, [right + r.n, right - r.n, right + 1, right - 1].filter(v => v > 0)), pickN);
@@ -3878,7 +3962,7 @@ RUN.pases = (st, api) => {
     if (lock) return; lock = true;
     const r = rounds[i], right = r.seq[r.miss], ok = n === right;
     if (!ok && second(r, bt, 'Pista: los números saltan de ' + r.n + ' en ' + r.n + '.')) { lock = false; return; }
-    lockChoices($('opts'), right, n); draw(r, true); idleP();
+    lockChoices($('opts'), right, n); draw(r, true);
     res.push(ok ? 'g' : 'm');
     if (ok) { good++; gotRight(); }
     passChain();
@@ -4338,7 +4422,7 @@ RUN.arbitro = (st, api) => {
   let i = 0, good = 0, lock = false;
   const truth = shuffle([true, true, true, true, false, false, false, false]);
   const shown = facts.map((f, j) => { const r = f.a * f.b; return truth[j] ? r : multOpts(f.a, f.b, 4).filter(x => x !== r)[0]; });
-  st.innerHTML = `<section class="panel"><p class="qs">¿Está bien o está mal? Muestra tu tarjeta.</p><div class="refq" id="q" aria-live="polite"></div>
+  st.innerHTML = `<section class="panel"><p class="qs">¿Está bien o está mal? Muestra tu tarjeta.</p><div class="refrow"><div class="refpic"><img id="rImg" src="img/gente/arbitro-quieto.webp" alt=""></div><div class="refq" id="q" aria-live="polite"></div></div>
 <div class="refbtns"><button type="button" class="refc ok" id="rOk"><span class="rcard"></span>Está bien</button><button type="button" class="refc no" id="rNo"><span class="rcard"></span>Está mal</button></div>
 <div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente jugada</button></section>`;
   const ask = () => {
@@ -4346,6 +4430,7 @@ RUN.arbitro = (st, api) => {
     const f = facts[i];
     $('q').textContent = f.a + ' × ' + f.b + ' = ' + shown[i];
     $('q').className = 'refq';
+    $('rImg').src = 'img/gente/arbitro-quieto.webp'; $('rImg').className = '';
     $('rOk').disabled = $('rNo').disabled = false; $('rOk').classList.remove('pick'); $('rNo').classList.remove('pick');
     $('fb').hidden = true; $('nx').hidden = true;
   };
@@ -4354,6 +4439,7 @@ RUN.arbitro = (st, api) => {
     const f = facts[i], r = f.a * f.b, isOk = shown[i] === r, ok = saysOk === isOk;
     if (!ok && second(f, saysOk ? $('rOk') : $('rNo'), multHint(f.a, f.b), f)) { lock = false; return; }
     $('rOk').disabled = $('rNo').disabled = true; (saysOk ? $('rOk') : $('rNo')).classList.add('pick');
+    $('rImg').src = 'img/gente/arbitro-' + (saysOk ? 'verde' : 'roja') + '.webp'; $('rImg').className = 'up';
     mark(f, ok); res.push(ok ? 'g' : 'm'); if (ok) { good++; happy(); } else soft();
     $('q').classList.add(isOk ? 'right' : 'wrong');
     const fb = $('fb'); fb.hidden = false; fb.className = ok ? 'fb' : 'fb miss';
@@ -4362,6 +4448,7 @@ RUN.arbitro = (st, api) => {
     api.dots(res, T);
     $('nx').textContent = i + 1 >= T ? 'Ver resultado' : 'Siguiente jugada'; $('nx').hidden = false; $('nx').focus();
   };
+  ['verde', 'roja'].forEach(n => { const im = new Image(); im.src = 'img/gente/arbitro-' + n + '.webp'; });
   $('rOk').addEventListener('click', () => answer(true));
   $('rNo').addEventListener('click', () => answer(false));
   $('nx').addEventListener('click', () => { i++; if (i >= T) api.finish(good >= 7 ? 3 : good >= 5 ? 2 : 1, good >= 6 ? '¡Gran arbitraje!' : 'Buen partido, árbitro', good + ' de ' + T + ' jugadas bien cobradas.'); else ask(); });
@@ -4781,8 +4868,14 @@ RUN.bus = (st, api) => {
     }
   });
   const stopName = () => pick(['la plaza', 'el colegio', 'la esquina', 'el estadio', 'la panadería']);
-  st.innerHTML = `<section class="panel"><p class="story" id="q" aria-live="polite"></p>${canSay ? '<button class="pill listen" id="ls" type="button">Escuchar</button>' : ''}<div class="busw" id="bw" aria-hidden="true"><div class="bus" id="bs"></div><div class="bstop" id="bp"></div></div><div class="balls" id="bl" hidden aria-hidden="true"></div><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Seguir el viaje</button></section>`;
+  st.innerHTML = `<section class="panel"><p class="story" id="q" aria-live="polite"></p>${canSay ? '<button class="pill listen" id="ls" type="button">Escuchar</button>' : ''}<div class="busw" id="bw" aria-hidden="true"><div class="rbus"><img class="rbimg" src="img/gente/bus.webp" alt=""><i class="rbstripe" style="background:${me.shirt === '#ffffff' ? me.alt : me.shirt}"></i><div id="bs"></div></div><div class="bstop" id="bp"></div></div><div class="balls" id="bl" hidden aria-hidden="true"></div><div class="opts three" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Seguir el viaje</button></section>`;
+  /* the bus windows, front to back, in % of the picture */
+  const WIN = [[14.2, 29.4], [30.6, 42.5], [43.5, 55.1], [56.0, 67.4], [68.4, 80.0], [81.0, 96.6]];
+  let PAX = null, last = null;
+  tintSheet(FANS_SRC[0], FANS_SRC[1], 8, me.shirt).then(u => { PAX = u; if (u && last && $('bs') && $('bs').isConnected) draw(last[0], last[1]); });
+  const face = k => PAX ? `<img src="${PAX[k % 8]}" alt="">` : FAN;
   const draw = (x, done) => {
+    last = [x, done];
     $('bw').hidden = !!x.story; $('bl').hidden = !x.story;
     if (x.story) {
       let h = x.on ? Array.from({ length: x.a }, () => BALL).join('') + '<span class="plus">+</span>' + Array.from({ length: x.b }, () => BALL.replace('<circle', '<circle stroke-dasharray="3 2"')).join('')
@@ -4791,8 +4884,16 @@ RUN.bus = (st, api) => {
       $('bl').innerHTML = h; return;
     }
     const inside = x.on ? x.a + (done ? x.b : 0) : x.a;
-    $('bs').innerHTML = Array.from({ length: inside }, (_, k) => `<span class="fan${!x.on && done && k >= x.a - x.b ? ' gone' : ''}${x.on && done && k >= x.a ? ' nw' : ''}">${FAN}</span>`).join('');
-    $('bp').innerHTML = done ? '' : `<span class="bsl">${x.on ? 'Suben' : 'Bajan'} ${x.b}</span>` + (x.on ? Array.from({ length: x.b }, () => `<span class="fan nw">${FAN}</span>`).join('') : '');
+    let h = '', k = 0;
+    WIN.forEach((w, n) => {
+      const per = Math.floor(inside / 6) + (n < inside % 6 ? 1 : 0);
+      h += `<span class="rwin" style="left:${w[0]}%;width:${f2(w[1] - w[0])}%">`;
+      for (let q = 0; q < per; q++, k++) h += `<span class="pax${!x.on && done && k >= x.a - x.b ? ' gone' : ''}${x.on && done && k >= x.a ? ' nw' : ''}" style="left:${f2((q + .5) / per * 100)}%">${face(k * 3 + i)}</span>`;
+      h += '</span>';
+    });
+    $('bs').innerHTML = h;
+    $('bp').hidden = done;
+    $('bp').innerHTML = done ? '' : `<span class="bsl">${x.on ? 'Suben ' + x.b + ' en ' : 'Se bajan ' + x.b + ' en '}${x.stop}</span>` + (x.on ? Array.from({ length: x.b }, (_, q) => `<span class="wait">${face((x.a + q) * 3 + i)}</span>`).join('') : '');
   };
   const ask = () => {
     lock = false; api.dots(res, T);
