@@ -789,7 +789,7 @@ button.stk:active{transform:scale(.96)}
 .bstop .wait svg{width:20px;height:26px;margin:8px auto;display:block}
 .refrow{display:flex;gap:12px;align-items:stretch}
 .refpic{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center;padding:8px 14px 0;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,250,225,.4),transparent 62%),repeating-linear-gradient(90deg,#3a8a45 0 22px,#337d3d 22px 44px)}
-.refpic img{display:block;height:clamp(170px,32vh,290px);width:auto;-webkit-filter:drop-shadow(0 6px 4px rgba(0,0,0,.35));filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
+.refpic img{display:block;height:clamp(200px,40vh,340px);width:auto;-webkit-filter:drop-shadow(0 6px 4px rgba(0,0,0,.35));filter:drop-shadow(0 6px 4px rgba(0,0,0,.35))}
 .refpic img.up{-webkit-animation:refup .35s ease-out;animation:refup .35s ease-out}
 @-webkit-keyframes refup{from{-webkit-transform:translateY(8px)}to{-webkit-transform:none}}
 @keyframes refup{from{transform:translateY(8px)}to{transform:none}}
@@ -799,6 +799,7 @@ button.stk:active{transform:scale(.96)}
 .pfield .pfin{position:absolute;left:0;top:0;right:0;bottom:0}
 .pq{position:absolute;width:19%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);pointer-events:none}
 .pq img{display:block;width:100%;height:auto;-webkit-filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45));filter:drop-shadow(4px 6px 3px rgba(0,0,0,.45))}
+.pq .psp{position:relative;display:block;width:100%;padding-top:100%;overflow:hidden}.pq .psp img{position:absolute;left:0;top:0;width:200%;max-width:none;height:100%}.pq .psp.pkick img{left:-100%}.pq.kick .psp.pkick{display:block}
 .pq .pkick{display:none}
 .pq.kick .prun{display:none}.pq.kick .pkick{display:block}
 .pq.flip .pkick{-webkit-transform:scaleX(-1);transform:scaleX(-1)}
@@ -3213,7 +3214,7 @@ const TINT = new Map();
 function tintSheet(base, mask, n, col) {
   const key = base + '|' + col;
   if (TINT.has(key)) return TINT.get(key);
-  const ld = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  const ld = src => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = src; });
   const p = Promise.all([ld(base), ld(mask)]).then(ims => {
     const b = ims[0], m = ims[1], w = Math.round(b.naturalWidth / n), h = b.naturalHeight, jobs = [];
     for (let i = 0; i < n; i++) {
@@ -3932,7 +3933,7 @@ RUN.pases = (st, api) => {
     shown = show;
     $('pl').innerHTML = r.seq.map((v, j) => {
       const tx = j + 1 < 5 ? POS[j + 1][0] : GOAL[0], flip = tx < POS[j][0] ? ' flip' : '';
-      return `<div class="pq${flip}" id="pp${j}" style="left:${POS[j][0]}%;top:${POS[j][1]}%">${KIT ? `<img class="prun" src="${KIT[0]}" alt=""><img class="pkick" src="${KIT[1]}" alt="">` : ''}<span class="${j === r.miss && !show ? 'unk' : ''}">${j === r.miss && !show ? '?' : v}</span></div>`;
+      return `<div class="pq${flip}" id="pp${j}" style="left:${POS[j][0]}%;top:${POS[j][1]}%">${KIT ? `<img class="prun" src="${KIT[0]}" alt=""><img class="pkick" src="${KIT[1]}" alt="">` : '<i class="psp prun"><img src="img/gente/pase-jugadores.webp" alt=""></i><i class="psp pkick"><img src="img/gente/pase-jugadores.webp" alt=""></i>'}<span class="${j === r.miss && !show ? 'unk' : ''}">${j === r.miss && !show ? '?' : v}</span></div>`;
     }).join('');
   };
   tintSheet('img/gente/pase-jugadores.webp', 'img/gente/pase-jugadores-camisa.webp', 2, me.shirt).then(u => { KIT = u; if (u && $('pl') && $('pl').isConnected && !$('pl').querySelector('.pass')) draw(rounds[i], shown); });
