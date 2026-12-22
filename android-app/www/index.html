@@ -1782,7 +1782,7 @@ function kitTex(t) {
   const have = PAINT.tex.get(t.img);
   if (have) return have.p || Promise.resolve(have.d ? have : null);
   const p = new Promise(res => {
-    const im = new Image(), bad = () => { PAINT.tex.set(t.img, { bad: 1 }); res(null); };
+    const im = new Image(), bad = () => { PAINT.tex.set(t.img, { bad: 1 }); res(null); }; im.crossOrigin = 'anonymous';
     im.onload = () => {
       try {
         const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
@@ -1812,7 +1812,7 @@ function texLeague() {
 }
 const paintOn = () => PAINT.ok && S.av.style !== 'dibujo';
 function paintInit() {
-  const get = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+  const get = src => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = src; });
   const px = im => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
   const load = (v, f) => Promise.all([get('img/jugador/' + f + '.png'), get('img/jugador/' + f + '-mapa.png')]).then(([a, b]) => { PAINT.v[v] = { img: px(a), map: px(b) }; });
   const uv = get('img/jugador/frente-uv.png').then(im => { PAINT.uv = px(im).data; }).catch(() => {});
