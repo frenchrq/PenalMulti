@@ -658,6 +658,13 @@ button.stk:active{transform:scale(.96)}
 .stkflip.open .sfin{transform:rotateY(180deg)}
 .stkflip:not(.open) .sfback{animation:wob 2.4s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
+.newstk{position:relative}
+.newstk.rays::before{content:"";position:absolute;left:50%;top:44%;width:260%;padding-top:260%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.95) 0,rgba(255,204,51,.5) 18%,rgba(255,204,51,0) 46%);pointer-events:none;z-index:0;-webkit-animation:rayout 1.1s ease-out both;animation:rayout 1.1s ease-out both}
+.newstk .stkflip{position:relative;z-index:1}
+@keyframes rayout{0%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.3);transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:0;-webkit-transform:translate(-50%,-50%) scale(1);transform:translate(-50%,-50%) scale(1)}}
+.stkflip.shake .sfback{-webkit-animation:pshake .52s ease-in-out;animation:pshake .52s ease-in-out}
+@keyframes pshake{0%,100%{transform:rotate(0) scale(1)}15%{transform:rotate(-7deg) scale(1.03)}30%{transform:rotate(7deg) scale(1.06)}45%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(6deg) scale(1.1)}80%{transform:rotate(-3deg) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.newstk.rays::before,.stkflip.shake .sfback{-webkit-animation:none;animation:none}}
 .newstk .tap{margin-top:8px;text-align:center;font-weight:800;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.sfin{transition:none}.stkflip:not(.open) .sfback,.cvcard,.cviewbutton.stk{transition:none}}
 /* portrait tablets: a little more room */
@@ -2654,7 +2661,7 @@ function award(stars) {
   S.last = [id].concat(S.last.filter(x => x !== id)).slice(0, 4);
   let stk = null, gold = false;
   const free = LEG.filter(l => !S.stickers.includes(l.id)), first = free.filter(l => !l.top);
-  if (free.length) {
+  if (free.length && stars >= 2) {
     const had = goldWon();
     stk = S.stickers.length === 0 ? LEG[0] : pick(first.length ? first : free); S.stickers.push(stk.id);
     if (!had && goldWon()) { S.ballGold = true; gold = true; applyBall(); }
@@ -2670,7 +2677,7 @@ function finish(stars, title, line) {
   $('rStars').innerHTML = [1, 2, 3].map(n => starSVG(n <= stars)).join('');
   $('rTitle').textContent = cup ? '¡Entrenamiento completo! Ganaste una copa' : title;
   $('rLine').textContent = stars === 1 && !cup ? line + ' ' + pick(['Cada partido te hace más fuerte.', 'Los cracks también practican así.', 'La próxima vez te sale mejor.']) : line;
-  $('rSticker').innerHTML = stk ? newCardHTML(stk) + (gold ? goldWinHTML() : '') : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : '');
+  $('rSticker').innerHTML = stk ? newCardHTML(stk) + (gold ? goldWinHTML() : '') : (S.stickers.length === LEG.length ? '<p class="resmsg" style="font-weight:800">¡Tu álbum está completo!</p>' : stars < 2 ? '<p class="resmsg muted" style="font-weight:800">Con 2 estrellas ganas un cromo.</p>' : '');
   const btns = [];
   const tr = S.train;
   if (lastGame || overToday()) btns.push(`<button class="btn" type="button" data-a="end">Terminar por hoy</button>`);
@@ -2777,10 +2784,17 @@ function newCardHTML(stk) {
 document.addEventListener('click', e => {
   const f = e.target.closest && e.target.closest('#stkFlip');
   if (!f) return;
+  if (f.classList.contains('shake')) return;
   if (!f.classList.contains('open')) {
-    f.classList.add('open'); f.setAttribute('aria-label', 'Ver el cromo en grande');
-    tone(784, .15, 0); tone(1047, .32, .14);
-    $('stkTap').textContent = 'Tócalo para verlo en grande. Ya está en tu álbum.';
+    /* short reveal: the pack shakes, light bursts out, the card turns over */
+    f.classList.add('shake'); tone(523, .08, 0); tone(659, .08, .12); tone(784, .08, .24);
+    setTimeout(() => {
+      f.classList.remove('shake'); f.classList.add('open'); f.setAttribute('aria-label', 'Ver el cromo en grande');
+      const box = f.parentNode; if (box) { box.classList.remove('rays'); void box.offsetWidth; box.classList.add('rays'); }
+      tone(784, .15, 0); tone(1047, .32, .14);
+      const r = f.getBoundingClientRect(); if (r.width) burst(r.left + r.width / 2, r.top + r.height / 2, 26);
+      $('stkTap').textContent = 'Tócalo para verlo en grande. Ya está en tu álbum.';
+    }, RM ? 0 : 520);
   } else openCard(f.dataset.id);
 });
 $('cvP').innerHTML = ARROW(-1); $('cvN').innerHTML = ARROW(1);
