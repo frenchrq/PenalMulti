@@ -530,6 +530,11 @@ body.hinting #vPlay{padding-bottom:120px}
 .tlogo b{font-size:clamp(2.6rem,12vw,4.4rem);color:#ffcc33;-webkit-text-stroke:2px #7a5600}
 .title p{font-weight:800;font-size:1.15rem;color:#e6f5ea}
 .title .btn{min-width:min(280px,80vw);font-size:1.6rem;min-height:68px}
+.who{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.who .whob{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1;padding:10px 18px;min-width:min(240px,80vw)}
+.who .whob b{font-size:1.5rem}
+.who .whob small{font:800 .85rem/1.2 Nunito,system-ui,sans-serif;opacity:.8}
+.title .who .btn.ghost{background:rgba(255,255,255,.92);color:#16222b}
 .tball{animation:float 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes float{50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.burst,.bigstars svg,main:not([hidden])>.wrap,main:not([hidden])>.panel,.opt.ok,.detc.ok,.fslot.on,.syl.f,.tball,.title.out{animation:none!important}}
@@ -824,7 +829,7 @@ button.stk:active{transform:scale(.96)}
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="cview" id="cView" role="dialog" aria-modal="true" aria-labelledby="cvI" hidden><button class="pill cvx" id="cvX" type="button">Cerrar</button><div class="cvbody"><button class="cvnav" id="cvP" type="button" aria-label="Cromo anterior"></button><div class="cvcard" id="cvC"></div><button class="cvnav" id="cvN" type="button" aria-label="Cromo siguiente"></button></div><p class="cvinfo" id="cvI"></p><p class="cvsub" id="cvS"></p><p class="cvsub" id="cvK"></p></div>
 <div class="hint" id="hint" role="status" hidden></div>
-<div class="title" id="vTitle" hidden><div class="tscene" id="tScene"></div><div class="tlogo"><span>CANCHA</span><b>KIDS</b></div><p id="tHi">¡Hola! ¿Listo para jugar?</p><button class="btn yel" id="tPlay" type="button">Jugar</button></div>
+<div class="title" id="vTitle" hidden><div class="tscene" id="tScene"></div><div class="tlogo"><span>CANCHA</span><b>KIDS</b></div><p id="tHi">¿Quién juega?</p><div class="who" id="tWho"></div></div>
 <div class="calm" id="calm" role="dialog" aria-modal="true" aria-labelledby="calmH" hidden><div class="calmbox"><h2 id="calmH">Respira con la pelota</h2><div class="breath"><span class="bball"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="11" fill="#f7f8f6"/><path d="M-11 0C-6-3.4 6 3.4 11 0M0-11C3.4-6-3.4 6 0 11" fill="none" stroke="#c3cad1" stroke-width=".55"/><g><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#d62e3a"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#d62e3a" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(120)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#1f9a4d"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#1f9a4d" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><g transform="rotate(240)"><path d="M.7-1.4C2.6-4.4 1.4-7.9-3.2-10.5L3.6-10.4C7.4-7.4 6.6-3 1.9-.4Z" fill="#2563c9"/><path d="M3.6-10.4C7.4-7.4 6.6-3 1.9-.4" fill="none" stroke="#e0b440" stroke-width=".75" stroke-linecap="round"/><path d="M-.6-3.6C.4-6.2-.6-8.6-3.6-10.2" fill="none" stroke="#2563c9" stroke-width=".9" stroke-linecap="round" stroke-opacity=".55"/></g><path d="M7.8-7.8A11 11 0 0 1-7.8 7.8A13.5 13.5 0 0 0 7.8-7.8Z" fill="#0b1a2e" fill-opacity=".17"/><circle cx="-4.6" cy="-5" r="1.7" fill="#fff" fill-opacity=".6"/><circle r="11" fill="none" stroke="#1b1b1b" stroke-width="1.1"/></svg></span></div><p class="btxt" id="btxt" aria-live="polite">Inspira por la nariz…</p><div class="bdots" id="bdots" aria-hidden="true"></div><p class="muted">Cuando la pelota crece, toma aire. Cuando se achica, bótalo.</p><div class="row"><button class="btn" id="calmDone" type="button">Ya estoy mejor</button></div></div></div>
 <div class="calm" id="brk" role="dialog" aria-modal="true" aria-labelledby="brkH" hidden><div class="calmbox"><h2 id="brkH">¿Hacemos una pausa cortita?</h2><p>Las preguntas difíciles cansan a cualquiera. Ahora vienen unas más fáciles.</p><div class="row"><button class="btn" id="brkCalm" type="button">Respirar con la pelota</button><button class="btn ghost" id="brkGo" type="button">Seguir jugando</button></div></div></div>
 <div class="wrap">
@@ -832,6 +837,7 @@ button.stk:active{transform:scale(.96)}
     <h1>Cancha <i>Kids</i></h1>
     <button class="breathbtn" id="calmBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#dff3e7" stroke="#2e8b4d" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="#2e8b4d"/></svg>Respirar</button>
     <button class="pill" id="soundBtn" type="button" aria-pressed="true">Sonido: sí</button>
+    <button class="pill" id="whoBtn" type="button">Cambiar jugador</button>
     <button class="pill" id="setBtn" type="button">Ajustes</button>
   </div>
 
@@ -954,6 +960,8 @@ button.stk:active{transform:scale(.96)}
       <section class="panel">
         <h3>Tablas para practicar</h3>
         <p class="muted">Todos los juegos de multiplicar usan estas tablas. Las que se equivoca vuelven a salir más seguido.</p>
+        <h3>Nivel de las preguntas</h3>
+        <div class="chips" id="gradeChips" role="group" aria-label="Nivel de las preguntas"></div>
         <div class="chips" id="chips"></div>
         <button class="btn ghost" id="allBtn" type="button">Elegir todas</button>
       </section>
@@ -1164,11 +1172,18 @@ const LEG = [
   { id: 'milne', face: 1, top: 100, name: 'Harry Milne', pos: 'Defensa', from: 'Escocia', c1: '#1b2a5c', c2: '#ffffff' }
 ];
 
+/* ---------- two players: each has his own saved game; the second one gets 6th-grade questions ---------- */
+const PCUR = load('ck-prof', 0) === 1 ? 1 : 0;
+const pk = (k, i) => ((i == null ? PCUR : i) ? k + '@1' : k);
+const PNEW = load(pk('ph-state'), null) == null;
 /* ---------- saved state ---------- */
-const DEF = { team: load('pm-team', 'chi'), tables: load('pm-tables', [2, 3, 4, 5]), sound: load('pm-sound', true) !== false, best: {}, plays: {}, stickers: [], missed: {}, last: [], cups: 0, train: null, cfg: { on: true, need: 20, min: 10, ball: 'slow' }, rc: { progress: 0, tickets: 0, endsAt: 0, warned: false } };
-const S = Object.assign({}, DEF, load('ph-state', {}));
+const DEF = { team: load(pk('pm-team'), 'chi'), tables: load(pk('pm-tables'), [2, 3, 4, 5]), sound: load(pk('pm-sound'), true) !== false, best: {}, plays: {}, stickers: [], missed: {}, last: [], cups: 0, train: null, cfg: { on: true, need: 20, min: 10, ball: 'slow' }, rc: { progress: 0, tickets: 0, endsAt: 0, warned: false } };
+const S = Object.assign({}, DEF, load(pk('ph-state'), {}));
+if (S.grade !== 'base' && S.grade !== '6') S.grade = PCUR ? '6' : 'base';
+const TMAX = () => S.grade === '6' ? 12 : 9;
 if (!Array.isArray(S.tables)) S.tables = [2, 3, 4, 5];
-S.tables = S.tables.filter(n => n >= 1 && n <= 9);
+if (PNEW && S.grade === '6') S.tables = [6, 7, 8, 9, 11, 12];
+S.tables = S.tables.filter(n => n >= 1 && n <= TMAX());
 if (!S.tables.length) S.tables = [2, 3, 4, 5];
 if (LEGACY[S.team]) S.team = LEGACY[S.team];
 if (!KT[S.team]) S.team = 'sam-chile';
@@ -1195,7 +1210,7 @@ if (!['slow', 'normal', 'fast'].includes(S.cfg.ball)) S.cfg.ball = 'slow';
 });
 if (!['syl', 'let'].includes(S.silMode)) S.silMode = 'syl';
 if (!Array.isArray(S.quizLast)) S.quizLast = [];
-const persist = () => { save('ph-state', S); save('pm-team', S.team); save('pm-tables', S.tables); save('pm-sound', S.sound); };
+const persist = () => { save(pk('ph-state'), S); save(pk('pm-team'), S.team); save(pk('pm-tables'), S.tables); save(pk('pm-sound'), S.sound); };
 const myTeam = () => kitOf(S.team, S.kit) || kitOf('sam-chile');
 const todayStr = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 /* ---------- progress log for the parents' report (stays on this device) ---------- */
@@ -1223,7 +1238,7 @@ function factTable(f) {
   return ia && ib ? Math.max(f.a, f.b) : ia ? f.a : ib ? f.b : Math.max(f.a, f.b);
 }
 function tableStep(t, ok) {
-  if (!(t >= 1 && t <= 10)) return;
+  if (!(t >= 1 && t <= 12)) return;
   const s = TB[t] || (TB[t] = { s: 0, m: 0 });
   if (ok) { s.m = 0; s.s++; if (s.s >= 5 && tlv(t) < 2) { S.tl[t] = tlv(t) + 1; s.s = 0; } }
   else { s.s = 0; s.m++; if (s.m >= 2 && tlv(t) > 0) { S.tl[t] = tlv(t) - 1; s.m = 0; } }
@@ -1234,7 +1249,7 @@ function logFact(f, ok) {
   const e = Array.isArray(S.fs[k]) ? S.fs[k] : (S.fs[k] = [0, 0, 0]);
   e[ok ? 0 : 1]++; e[2] = Date.now();
   const t = factTable(f);
-  if (t >= 1 && t <= 10) { const e2 = Array.isArray(S.ts[t]) ? S.ts[t] : (S.ts[t] = [0, 0]); e2[ok ? 0 : 1]++; }
+  if (t >= 1 && t <= 12) { const e2 = Array.isArray(S.ts[t]) ? S.ts[t] : (S.ts[t] = [0, 0]); e2[ok ? 0 : 1]++; }
   tableStep(t, ok);
 }
 if (!S.logStart) S.logStart = dkey();
@@ -1247,7 +1262,13 @@ function fact() {
     const [a, b] = pick(miss).split('x').map(Number);
     if (S.tables.includes(a) || S.tables.includes(b)) return { a, b };
   }
+  if (S.grade === '6' && lv > 0 && Math.random() < .25) {
+    /* 6th grade: now and then a two-digit number times a one-digit number */
+    const big = pick([11, 12, 13, 14, 15, 16, 18, 21, 24, 25]), sm = 2 + rand(8);
+    return rand(2) ? { a: big, b: sm, t: sm } : { a: sm, b: big, t: sm };
+  }
   let a = t, b = lv === 0 ? 1 + rand(5) : lv === 1 ? 1 + rand(9) : 4 + rand(6);
+  if (S.grade === '6') b = lv === 0 ? 2 + rand(9) : lv === 1 ? 2 + rand(11) : 6 + rand(7);
   if (rand(2)) [a, b] = [b, a];
   return { a, b, t };
 }
@@ -2296,7 +2317,7 @@ const GAMES = [
   { id: 'reparto', name: 'Reparto', skill: 'Repartir', line: 'Reparte las pelotas en partes iguales.', how: 'Toca la bolsa para dar una pelota a cada equipo, por turnos. Después cuenta cuántas tiene cada uno. Son 4 repartos.', col: '#9a3412' },
   { id: 'secuencias', name: 'Filas', skill: 'Lógica', line: 'Descubre qué camiseta sigue.', how: 'Mira la fila de camisetas. Se repite un patrón. Elige la que sigue. Son 5 filas.', col: '#1e3a8a' },
   { id: 'tirolibre', name: 'Tiro libre', skill: 'Multiplicar', line: 'Desliza y pásala por encima de la barrera.', how: 'Mira la multiplicación. Desliza el dedo desde la pelota hacia el número correcto, o toca el número. Son 5 tiros.', col: '#0e7490' },
-  { id: 'dominadas', name: 'Dominadas', skill: 'Contar de a saltos', line: 'Que no se caiga. Cada toque suma.', how: 'Toca la pelota, la cancha o el botón amarillo para que no caiga al suelo. Cada toque vale lo mismo, como una tabla. Llega a la meta de toques. Son 3 rondas.', col: '#4338ca' },
+  { id: 'dominadas', name: 'Dominadas', skill: 'Multiplicar', line: 'La multiplicación dice cuántas dominadas hacer.', how: 'Mira la multiplicación y haz esa cantidad de dominadas tocando la pelota, la cancha o el botón amarillo. Cuando llegues, deja caer la pelota para responder. Son 3 rondas.', col: '#4338ca' },
   { id: 'tacataca', name: 'Taca-taca', skill: 'Multiplicar', line: 'Mueve la barra y patea con el jugador correcto.', how: 'Sube o baja la barra hasta que el jugador con la respuesta quede frente a la pelota. Después toca Patear. Son 5 pelotas.', col: '#7c4a1e' },
   { id: 'fichajes', name: 'Fichajes', skill: 'Sumar', line: 'Arma tu equipo con las monedas justas.', how: 'Elige jugadores cuyos precios sumen justo las monedas que tienes. Toca Fichar para revisar. Son 4 fichajes.', col: '#a16207' },
   { id: 'arbitro', name: 'Árbitro', skill: 'Multiplicar', line: '¿Está bien o está mal? Saca tu tarjeta.', how: 'Mira la multiplicación. Si está bien, toca la tarjeta verde. Si está mal, toca la roja. Son 8 jugadas.', col: '#be123c' },
@@ -2874,7 +2895,8 @@ function renderSet() {
   $('lgName').textContent = L[2];
   $('teams').innerHTML = TEAMS[tab].map(t => `<button type="button" class="team" data-t="${t.id}" aria-pressed="${t.id === S.team}">${kitPic(t)}<span>${esc(t.name)}</span></button>`).join('');
   $('kitCred').textContent = KIT_CREDIT;
-  $('chips').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" class="chip" data-n="${n}" aria-label="Tabla del ${n}" aria-pressed="${S.tables.includes(n)}">${n}</button>`).join('');
+  $('gradeChips').innerHTML = [['base', 'Normal'], ['6', '6º básico']].map(([g, n]) => `<button type="button" class="chip wd" data-g="${g}" aria-pressed="${S.grade === g}">${n}</button>`).join('');
+  $('chips').innerHTML = Array.from({ length: TMAX() }, (_, k) => k + 1).map(n => `<button type="button" class="chip" data-n="${n}" aria-label="Tabla del ${n}" aria-pressed="${S.tables.includes(n)}">${n}</button>`).join('');
 }
 $('setBtn').addEventListener('click', () => { token++; tab = myTeam().lg; renderSet(); $('pBody').hidden = true; gate.hidden = false; gate.textContent = 'Mantén presionado para abrir'; $('giveBtn').textContent = 'Dar un recreo ahora'; show('vSet'); });
 $('setBack').addEventListener('click', renderHome);
@@ -2888,7 +2910,8 @@ $('chips').addEventListener('click', e => {
   else S.tables = S.tables.concat(n).sort((x, y) => x - y);
   persist(); renderSet();
 });
-$('allBtn').addEventListener('click', () => { S.tables = [1, 2, 3, 4, 5, 6, 7, 8, 9]; persist(); renderSet(); });
+$('allBtn').addEventListener('click', () => { S.tables = Array.from({ length: TMAX() }, (_, k) => k + 1); persist(); renderSet(); });
+$('gradeChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.grade = b.dataset.g; S.tables = S.tables.filter(n => n <= TMAX()); if (!S.tables.length) S.tables = [2, 3, 4, 5]; if (S.grade === '6' && Math.max.apply(null, S.tables) <= 5) S.tables = [6, 7, 8, 9, 11, 12]; tick(); persist(); renderSet(); });
 function renderParent() {
   $('rcOn').setAttribute('aria-pressed', String(S.cfg.on));
   $('rcOff').setAttribute('aria-pressed', String(!S.cfg.on));
@@ -3267,7 +3290,7 @@ RUN.tribuna = (st, api) => {
   let i = 0, ok3 = 0, lock = false;
   const rounds = [];
   for (let t = 0; rounds.length < T && t < 100; t++) {
-    const r = Math.max(2, pick(S.tables)), c = 2 + rand(8);
+    const r = Math.max(2, Math.min(9, pick(S.tables))), c = 2 + rand(8);
     if (!rounds.some(x => x.r === r && x.c === c)) rounds.push({ r, c });
   }
   st.innerHTML = '<div class="stand-box"><svg id="fans" role="img" aria-label="Tribuna con hinchas en filas"></svg></div><section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="opts" id="opts"></div><div class="fb" id="fb" hidden aria-live="polite"></div><button class="btn" id="nx" type="button" hidden>Siguiente tribuna</button></section>';
@@ -4210,10 +4233,11 @@ RUN.tirolibre = (st, api) => {
 
 /* ---------- 14. Dominadas (keepy-uppy, counting by a table) ---------- */
 RUN.dominadas = (st, api) => {
-  const R = 3, res = [], GOALS = shuffle([5, 6, 7, 8, 9]);
-  let GOAL = 10;
-  const ns = shuffle(S.tables.filter(n => n >= 2)); while (ns.length < R) ns.push(2 + rand(8));
-  let r = 0, good = 0, tries = 0, touches = 0, playing = false, lastTap = 0;
+  /* the multiplication tells how many touches to do; let the ball drop to give the answer */
+  const R = 3, res = [], CAP = 30, FS = [];
+  for (let t = 0; FS.length < R && t < 300; t++) { const f = fact(), p = f.a * f.b; if (p >= 4 && p <= CAP && f.a > 1 && f.b > 1 && !FS.some(x => x.a * x.b === p)) FS.push(f); }
+  while (FS.length < R) { const a = 2 + rand(4), b = 2 + rand(4); if (!FS.some(x => x.a * x.b === a * b)) FS.push({ a, b }); }
+  let r = 0, good = 0, tries = 0, touches = 0, playing = false, lastTap = 0, miss = 0;
   const b = { x: 50, y: 30, vx: 0, vy: 0 };
   st.innerHTML = `<section class="panel"><p class="qs" id="q" aria-live="polite"></p><div class="domct"><span id="dc">0</span><small id="dl"></small></div></section>
 <div class="dom" id="dom">${nightBG({ p: 'dm', W: 400, H: 500, hz: 300, roof: .16, calm: .55, par: 'none', pool: [200, 455, 180, 60], lights: [40, 140, 260, 360],
@@ -4247,22 +4271,21 @@ RUN.dominadas = (st, api) => {
     rigSet(kidEl, mv > .05 ? poseMix(idlePose(JREADY, ms, 0, .6), stepFront(kid.ph, 1), mv) : idlePose(playing ? JREADY : 'relax', ms, 0, RM ? 0 : .8));
   });
   const intro = () => {
-    const n = ns[r]; GOAL = GOALS[r];
-    $('q').textContent = 'Ronda ' + (r + 1) + ' de ' + R + ': cada toque vale ' + n + '. Toca la pelota, la cancha o el botón amarillo para que no caiga.';
-    touches = 0; $('dc').textContent = '0'; $('dl').textContent = 'Meta: ' + GOAL + ' toques';
+    const f = FS[r]; tries = 0;
+    $('q').textContent = 'Ronda ' + (r + 1) + ' de ' + R + ': haz ' + f.a + ' × ' + f.b + ' dominadas. Cuando llegues, deja caer la pelota.';
+    touches = 0; $('dc').textContent = '0'; $('dl').textContent = f.a + ' × ' + f.b + ' toques';
     b.x = 50; b.y = 30; b.vx = 0; b.vy = 0; put(); kid.x = 50; kid.touch = null; kidPut();
-    $('dGo').hidden = false; $('dQ').hidden = true; box.hidden = false;
+    $('dGo').hidden = false; $('dGo').textContent = 'Empezar'; $('dQ').hidden = true; box.hidden = false;
   };
   const tap = () => {
     if (!playing) return;
     const now = Date.now(); if (now - lastTap < 220) return; lastTap = now;
     b.vy = -2.15; b.vx = (Math.random() - .5) * .9;
-    touches++; const n = ns[r];
-    $('dc').textContent = touches * n; $('dl').textContent = touches + (touches === 1 ? ' toque' : ' toques') + ' de ' + n;
-    tone(420 + touches * 30, .09, 0, .05);
+    touches++; const f = FS[r];
+    $('dc').textContent = touches; $('dl').textContent = f.a + ' × ' + f.b + ' toques';
+    tone(420 + Math.min(touches, 30) * 20, .09, 0, .05);
     el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
     kid.touch = { t0: kid.last, tr: touchKeys(b.y < 60 ? 'head' : b.y < 78 ? 'thigh' : 'foot', b.x < kid.x ? 'l' : 'r') };
-    if (touches >= GOAL) stop(true);
   };
   el.addEventListener('pointerdown', e => { e.preventDefault(); tap(); });
   el.addEventListener('click', e => { if (e.detail === 0) tap(); });
@@ -4282,30 +4305,41 @@ RUN.dominadas = (st, api) => {
     if (b.y >= 90) { b.y = 90; put(); stop(false); return; }
     requestAnimationFrame(loop);
   }
-  function stop(full) {
+  function stop() {
     playing = false; $('dTap').hidden = true;
-    const n = ns[r];
-    if (touches < 2 && tries < 2) { tries++; soft(); $('q').textContent = 'Se cayó. ¡Otra vez! Cada toque vale ' + n + '.'; touches = 0; $('dc').textContent = '0'; b.x = 50; b.y = 30; b.vx = b.vy = 0; put(); $('dGo').hidden = false; $('dGo').textContent = 'Otra vez'; return; }
-    tries = 0; $('dGo').textContent = 'Empezar';
-    if (full) { happy(); roar(); } else tone(260, .2, 0, .05);
-    const k = Math.max(1, touches), right = k * n;
-    $('dQ').hidden = false;
-    $('q2').textContent = (full ? '¡' + GOAL + ' dominadas! ' : 'Hiciste ' + k + (k === 1 ? ' toque' : ' toques') + '. ') + 'Cada toque vale ' + n + '. ¿Cuántos puntos son?';
-    $('qq').textContent = k + ' × ' + n;
-    choiceButtons($('opts'), multOpts(k, n, 3), (v, bt) => {
-      const ok = v === right;
-      if (!ok && second('dom' + r + 'x' + k, bt, multHint(k, n), { a: k, b: n })) return;
-      lockChoices($('opts'), right, v);
-      res.push(ok ? 'g' : 'm'); api.dots(res, R);
-      if (ok) { good++; gotRight(); happy(); } else soft();
-      const fb = $('fb'); fb.hidden = false; fb.className = ok ? 'fb' : 'fb miss';
-      fb.textContent = (ok ? '¡Exacto! ' : 'Son ' + right + '. ') + k + ' × ' + n + ' = ' + right + '.';
-      $('nx').textContent = r + 1 >= R ? 'Ver resultado' : 'Siguiente ronda'; $('nx').hidden = false; $('nx').focus();
-    });
-    $('fb').hidden = true; $('nx').hidden = true;
+    const f = FS[r], right = f.a * f.b;
+    if (touches === 0) { b.x = 50; b.y = 30; b.vx = b.vy = 0; put(); $('dGo').hidden = false; $('dGo').textContent = 'Empezar'; return; }
+    tone(260, .2, 0, .05);
+    $('dQ').hidden = false; $('fb').hidden = true; $('nx').hidden = true;
+    $('q2').textContent = 'Hiciste ' + touches + (touches === 1 ? ' dominada' : ' dominadas') + '. ¿Esa es tu respuesta?';
+    $('qq').textContent = f.a + ' × ' + f.b + ' = ' + touches;
+    $('opts').innerHTML = `<button class="btn" type="button" data-a="yes">Sí, son ${touches}</button><button class="btn ghost" type="button" data-a="more">Seguir dominando</button>`;
     $('dQ').scrollIntoView && $('dQ').scrollIntoView({ block: 'nearest' });
   }
-  $('nx').addEventListener('click', () => { r++; if (r >= R) api.finish(good === 3 ? 3 : good >= 2 ? 2 : 1, good === 3 ? '¡Rey de las dominadas!' : 'Buenas dominadas', good + ' de ' + R + ' rondas bien contadas.'); else intro(); });
+  const resume = () => {
+    $('dQ').hidden = true; b.x = 50; b.y = 30; b.vx = 0; b.vy = 0; put();
+    $('dGo').hidden = false; $('dGo').textContent = 'Seguir desde ' + touches;
+  };
+  $('opts').addEventListener('click', e => {
+    const bt = e.target.closest('button'); if (!bt || !bt.dataset.a || $('opts').dataset.lock === '1') return;
+    if (bt.dataset.a === 'more') { tick(); resume(); return; }
+    const f = FS[r], right = f.a * f.b, ok = touches === right, fb = $('fb');
+    if (!ok && tries < 1) {
+      tries++; soft(); fb.hidden = false; fb.className = 'fb miss';
+      fb.textContent = (touches < right ? 'Te faltan algunas. ' : 'Te pasaste un poco. ') + multHint(f.a, f.b) + ' Intenta de nuevo desde 0.';
+      $('opts').innerHTML = '<button class="btn" type="button" data-a="again">Otra vez</button>';
+      return;
+    }
+    if (bt.dataset.a === 'again') { tick(); touches = 0; $('dc').textContent = '0'; resume(); $('dGo').textContent = 'Empezar'; return; }
+    $('opts').dataset.lock = '1';
+    mark(f, ok); res.push(ok ? 'g' : 'm'); api.dots(res, R);
+    if (ok) { good++; happy(); roar(); } else soft();
+    fb.hidden = false; fb.className = ok ? 'fb' : 'fb miss';
+    fb.textContent = ok ? '¡Exacto! ' + f.a + ' × ' + f.b + ' = ' + right + '. ¡' + right + ' dominadas!' : f.a + ' × ' + f.b + ' son ' + right + '. Hiciste ' + touches + '.';
+    $('opts').innerHTML = '';
+    $('nx').textContent = r + 1 >= R ? 'Ver resultado' : 'Siguiente ronda'; $('nx').hidden = false; $('nx').focus();
+  });
+  $('nx').addEventListener('click', () => { r++; $('opts').dataset.lock = ''; if (r >= R) api.finish(good === 3 ? 3 : good >= 2 ? 2 : 1, good === 3 ? '¡Rey de las dominadas!' : 'Buenas dominadas', good + ' de ' + R + ' multiplicaciones dominadas.'); else intro(); });
   api.dots(res, R); intro();
 };
 
@@ -5086,12 +5120,19 @@ ${[10, 16, 22, 28, 372, 378, 384, 390].map(x => `<circle cx="${x}" cy="6" r="2.3
 <ellipse cx="20" cy="8" rx="64" ry="44" fill="url(#tl1)"/><ellipse cx="380" cy="8" rx="64" ry="44" fill="url(#tl1)"/>
 <rect width="400" height="230" fill="url(#tvig)"/></svg><canvas id="tKid" width="260" height="260" aria-hidden="true"></canvas>`;
 }
-function showTitle() {
-  if (ended || overToday()) return;
+function whoName(i) {
+  const o = i === PCUR ? S : load(pk('ph-state', i), {}) || {};
+  const nm = o.av && typeof o.av.name === 'string' ? cleanName(o.av.name).trim() : '';
+  const g = o.grade === '6' || o.grade === 'base' ? o.grade : i ? '6' : 'base';
+  return { nm: nm ? nm.toUpperCase() : 'Jugador ' + (i + 1), lv: g === '6' ? 'Preguntas de 6º básico' : 'Preguntas normales' };
+}
+function showTitle(force) {
+  if (!force && (ended || overToday())) return;
   const t = $('vTitle'); if (!t) return;
   $('tScene').innerHTML = titleScene();
   const nm = (S.av && S.av.name || '').trim();
-  $('tHi').textContent = nm ? '¡Hola, ' + nm + '! ¿Listo para jugar?' : '¡Hola! ¿Listo para jugar?';
+  $('tHi').textContent = '¿Quién juega?';
+  $('tWho').innerHTML = [0, 1].map(i => { const w = whoName(i); return `<button class="btn${i === PCUR ? ' yel' : ' ghost'} whob" type="button" data-p="${i}"><b>${esc(w.nm)}</b><small>${w.lv}</small></button>`; }).join('');
   const cv = $('tKid'), c = cv && cv.getContext && cv.getContext('2d');
   if (c) {
     const im = figImg(figPic(myFig({ pose: 'cheer' })), () => { if (!t.hidden || $('tKid') === cv) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); const m = figImg(figPic(myFig({ pose: 'cheer' }))); if (m) figDraw(c, m, cv.width / 2, cv.height * .97, cv.height * .86); } });
@@ -5099,10 +5140,13 @@ function showTitle() {
     else { c.setTransform(1.55, 0, 0, 1.55, cv.width / 2, cv.height * .97); drawKid(c, 0, 0, 1, myTeam(), myLook(), { cheer: true }); c.setTransform(1, 0, 0, 1, 0, 0); }
   }
   t.hidden = false;
-  $('tPlay').focus();
+  const fb = $('tWho').querySelector('.yel'); if (fb) fb.focus();
 }
-$('tPlay').addEventListener('click', () => {
-  const t = $('vTitle'); tick();
+$('tWho').addEventListener('click', e => {
+  const b = e.target.closest('.whob'); if (!b) return;
+  const i = Number(b.dataset.p) === 1 ? 1 : 0, t = $('vTitle'); tick();
+  if (i !== PCUR) { save('ck-prof', i); try { sessionStorage.setItem('ck-go', '1'); } catch (x) {} location.reload(); return; }
+  if (ended || overToday()) { t.hidden = true; return; }
   if (RMQ && RMQ.matches) { t.hidden = true; return; }
   t.classList.add('out'); setTimeout(() => { t.hidden = true; t.classList.remove('out'); }, 450);
 });
@@ -5196,10 +5240,10 @@ $('bkNo').addEventListener('click', () => { bkPending = null; $('bkGo').hidden =
 $('bkGo').addEventListener('click', () => {
   if (!bkPending) return;
   const d = bkPending.o.data;
-  save('ph-state', bkPending.st);
-  if (typeof d['pm-team'] === 'string') save('pm-team', d['pm-team']);
-  if (Array.isArray(d['pm-tables'])) save('pm-tables', d['pm-tables'].filter(n => n >= 1 && n <= 9));
-  if (typeof d['pm-sound'] === 'boolean') save('pm-sound', d['pm-sound']);
+  save(pk('ph-state'), bkPending.st);
+  if (typeof d['pm-team'] === 'string') save(pk('pm-team'), d['pm-team']);
+  if (Array.isArray(d['pm-tables'])) save(pk('pm-tables'), d['pm-tables'].filter(n => n >= 1 && n <= 12));
+  if (typeof d['pm-sound'] === 'boolean') save(pk('pm-sound'), d['pm-sound']);
   if (d['ph-badges'] && typeof d['ph-badges'] === 'object') save('ph-badges', d['ph-badges']);
   bkMsg('Listo. Cargando el progreso…');
   setTimeout(() => location.reload(), 400);
@@ -5332,7 +5376,9 @@ document.addEventListener('click', e => {
 applyBall();
 renderSound();
 renderHome();
-paintInit().then(() => { renderHome(); showTitle(); setTimeout(texLeague, 1500); });
+$('whoBtn').addEventListener('click', () => { token++; hideHint(); try { speechSynthesis.cancel(); } catch (e) {} renderHome(); showTitle(true); });
+let goNow = false; try { goNow = sessionStorage.getItem('ck-go') === '1'; sessionStorage.removeItem('ck-go'); } catch (e) {}
+paintInit().then(() => { renderHome(); if (!goNow) showTitle(); setTimeout(texLeague, 1500); });
 }
 </script>
 </body>
