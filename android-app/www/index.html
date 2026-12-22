@@ -913,6 +913,7 @@ button.stk:active{transform:scale(.96)}
           <h3>Color de pelo</h3><div class="sws" id="avHc" role="group" aria-label="Color de pelo"></div>
           <h3>Número</h3>
           <div class="numrow"><button type="button" class="nb" id="avMinus" aria-label="Número menos">−</button><output id="avNum" aria-live="polite">10</output><button type="button" class="nb" id="avPlus" aria-label="Número más">+</button></div>
+          <h3>Zapatos</h3><div class="sws" id="avBoots" role="group" aria-label="Color de los zapatos"></div>
           <h3><label for="avName">Nombre en la camiseta</label></h3>
           <input id="avName" class="avname" type="text" maxlength="10" autocomplete="off" spellcheck="false" placeholder="Tu nombre">
           <h3>Guantes de arquero</h3><div class="sws" id="avGl" role="group" aria-label="Guantes de arquero"></div>
@@ -1332,15 +1333,15 @@ const AV_HAIR = [['corto', 'Corto'], ['rulos', 'Rulos'], ['largo', 'Largo'], ['r
 const AV_GLOVE = [['#ffcc33', 'amarillos'], ['#7ed957', 'verdes'], ['#ff8a3d', 'naranjos'], ['#5ec8f2', 'celestes']];
 const cleanName = s => String(s || '').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, '').replace(/^ +/, '').replace(/ {2,}/g, ' ').slice(0, 10);
 (() => {
-  const a = Object.assign({ skin: 1, hair: 'corto', hc: 1, num: 10, name: '', gloves: false, gc: 0, style: 'pintado' }, S.av && typeof S.av === 'object' ? S.av : {});
+  const a = Object.assign({ skin: 1, hair: 'corto', hc: 1, num: 10, name: '', gloves: false, gc: 0, boots: -1, style: 'pintado' }, S.av && typeof S.av === 'object' ? S.av : {});
   const int = (v, lo, hi, d) => Number.isInteger(v) && v >= lo && v <= hi ? v : d;
   a.skin = int(a.skin, 0, AV_SKIN.length - 1, 1); a.hc = int(a.hc, 0, AV_HC.length - 1, 1); a.gc = int(a.gc, 0, AV_GLOVE.length - 1, 0);
-  a.num = int(a.num, 1, 99, 10); a.gloves = a.gloves === true; a.name = cleanName(a.name);
+  a.num = int(a.num, 1, 99, 10); a.boots = int(a.boots, -1, 6, -1); a.gloves = a.gloves === true; a.name = cleanName(a.name);
   if (!AV_HAIR.some(h => h[0] === a.hair)) a.hair = 'corto';
   if (a.style !== 'dibujo') a.style = 'pintado';
   S.av = a;
 })();
-const myLook = () => ({ skin: AV_SKIN[S.av.skin], hair: S.av.hair, hc: AV_HC[S.av.hc][0], num: S.av.num, gloves: S.av.gloves, gc: AV_GLOVE[S.av.gc][0] });
+const myLook = () => ({ skin: AV_SKIN[S.av.skin], hair: S.av.hair, hc: AV_HC[S.av.hc][0], num: S.av.num, gloves: S.av.gloves, gc: AV_GLOVE[S.av.gc][0], boots: S.av.boots });
 const avTag = fallback => S.av.name.trim() ? S.av.name.trim().toUpperCase() : fallback;
 const lightCol = c => { const n = parseInt(String(c).slice(1), 16); if (isNaN(n)) return true; return ((n >> 16 & 255) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
 function cCirc(c, x, y, r, col) { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); }
@@ -1537,7 +1538,7 @@ const hexRGB = c => { const n = parseInt(String(c).slice(1), 16); return isNaN(n
 function mixCol(a, b, u) { const A = hexRGB(a), B = hexRGB(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, '0')).join(''); }
 /* boots: [body, accent, sole] */
 const FIG_BOOTS = [['#15181d', '#c9f234', '#2a2f36'], ['#f1f4f7', '#e6362c', '#d9dee3'], ['#15181d', '#ff6b2c', '#2a2f36'], ['#1f4fd6', '#ffffff', '#e8ecf0'], ['#15181d', '#f4f6f8', '#2a2f36'], ['#e9eef3', '#2563eb', '#c9d1d9'], ['#c81e3a', '#f6f6f6', '#2a2f36']];
-const bootsOf = lk => FIG_BOOTS[hash(String(lk.skin) + lk.hair + lk.hc + (lk.num || '')) % FIG_BOOTS.length];
+const bootsOf = lk => lk.boots >= 0 && FIG_BOOTS[lk.boots] ? FIG_BOOTS[lk.boots] : FIG_BOOTS[hash(String(lk.skin) + lk.hair + lk.hc + (lk.num || '')) % FIG_BOOTS.length];
 /* shared gradients: cy = round limb lit from the left with a stadium rim light on the right; tv = top to bottom; fc = face; hl = hair shine */
 function figDefs(p) {
   return `<linearGradient id="${p}sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".14" stop-color="#fff" stop-opacity=".2"/><stop offset=".32" stop-color="#fff" stop-opacity=".06"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".3"/><stop offset=".93" stop-color="#000" stop-opacity=".34"/><stop offset="1" stop-color="#cfe3ff" stop-opacity=".18"/></linearGradient>
@@ -2796,6 +2797,12 @@ function drawAvatar(cv, mini) {
   const im = figImg(figPic(myFig({ pose: mini ? 'stand' : 'relax' })), () => drawAvatar(cv, mini));
   if (im) {
     if (mini) figDraw(c, im, w / 2, h * 3.2, h * 3.1);
+    else if (paintOn()) {
+      /* front and back side by side, so the number and the name on the back show */
+      const bk = figImg(figPic(myFig({ pose: 'relax', view: 'back', name: S.av.name.trim() })), () => drawAvatar(cv, mini));
+      figDraw(c, im, w * .3, h * .965, h * .74);
+      if (bk) figDraw(c, bk, w * .72, h * .965, h * .74);
+    }
     else {
       figDraw(c, im, w / 2, h * .965, h * .8);
       const tag = avTag('');
@@ -2817,6 +2824,8 @@ function renderAv() {
   $('avHairH').hidden = $('avHair').hidden = paintOn();
   $('avHair').innerHTML = AV_HAIR.map(([id, n]) => `<button type="button" class="chip wd" data-h="${id}" aria-pressed="${a.hair === id}">${n}</button>`).join('');
   $('avGl').innerHTML = `<button type="button" class="swb none" data-i="-1" aria-pressed="${!a.gloves}">Sin guantes</button>` + AV_GLOVE.map(([c, n], i) => sw(i, c, 'Guantes ' + n, a.gloves && a.gc === i)).join('');
+  const BN = ['negros y verdes', 'blancos y rojos', 'negros y naranjos', 'azules', 'negros y blancos', 'blancos y azules', 'rojos'];
+  $('avBoots').innerHTML = FIG_BOOTS.map((b, i) => `<button type="button" class="swb" data-i="${i}" style="--sw:linear-gradient(180deg,${b[0]} 0,${b[0]} 62%,${b[1]} 62%,${b[1]} 100%)" aria-label="Zapatos ${BN[i] || i + 1}" aria-pressed="${a.boots === i}"></button>`).join('');
   $('avNum').textContent = a.num;
   if (document.activeElement !== $('avName')) $('avName').value = a.name;
   $('avTeam').textContent = 'Juegas con la camiseta de ' + kitLabel(myTeam()) + '.';
@@ -2831,6 +2840,7 @@ $('avHc').addEventListener('click', e => { const b = e.target.closest('.swb'); i
 $('avStyle').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.av.style = b.dataset.s; tick(); avChanged(); renderAvBar(); });
 $('avHair').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; S.av.hair = b.dataset.h; tick(); avChanged(); });
 $('avGl').addEventListener('click', e => { const b = e.target.closest('.swb'); if (!b) return; const i = Number(b.dataset.i); if (i < 0) S.av.gloves = false; else { S.av.gloves = true; S.av.gc = i; } tick(); avChanged(); });
+$('avBoots').addEventListener('click', e => { const b = e.target.closest('.swb'); if (!b) return; S.av.boots = Number(b.dataset.i); tick(); avChanged(); });
 $('avMinus').addEventListener('click', () => { S.av.num = S.av.num <= 1 ? 99 : S.av.num - 1; tick(); avChanged(); });
 $('avPlus').addEventListener('click', () => { S.av.num = S.av.num >= 99 ? 1 : S.av.num + 1; tick(); avChanged(); });
 $('avName').addEventListener('input', e => { const v = cleanName(e.target.value); if (v !== e.target.value) e.target.value = v; S.av.name = v; persist(); drawAvatar($('avCv'), false); });
