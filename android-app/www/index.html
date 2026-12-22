@@ -4311,8 +4311,8 @@ RUN.dominadas = (st, api) => {
     if (touches === 0) { b.x = 50; b.y = 30; b.vx = b.vy = 0; put(); $('dGo').hidden = false; $('dGo').textContent = 'Empezar'; return; }
     tone(260, .2, 0, .05);
     $('dQ').hidden = false; $('fb').hidden = true; $('nx').hidden = true;
-    $('q2').textContent = 'Hiciste ' + touches + (touches === 1 ? ' dominada' : ' dominadas') + '. ¿Esa es tu respuesta?';
-    $('qq').textContent = f.a + ' × ' + f.b + ' = ' + touches;
+    $('q2').textContent = 'Hiciste ' + touches + (touches === 1 ? ' dominada' : ' dominadas') + '. ¿Es tu respuesta para ' + f.a + ' × ' + f.b + '?';
+    $('qq').textContent = String(touches);
     $('opts').innerHTML = `<button class="btn" type="button" data-a="yes">Sí, son ${touches}</button><button class="btn ghost" type="button" data-a="more">Seguir dominando</button>`;
     $('dQ').scrollIntoView && $('dQ').scrollIntoView({ block: 'nearest' });
   }
