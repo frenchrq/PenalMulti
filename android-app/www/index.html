@@ -1359,13 +1359,13 @@ $('soundBtn').addEventListener('click', () => { S.sound = !S.sound; persist(); r
 const AV_SKIN = ['#f6d7bb', '#e8bd94', '#d19e72', '#b07a4f', '#875632', '#5e3a22'];
 const AV_HC = [['#1c1410', 'negro'], ['#4a2e1c', 'café'], ['#8a5a2b', 'castaño'], ['#e0b04a', 'rubio'], ['#b4532a', 'colorín'], ['#e9e4da', 'blanco'], ['#2f6fd6', 'azul']];
 const AV_HAIR = [['corto', 'Corto'], ['rulos', 'Rulos'], ['largo', 'Largo'], ['rapado', 'Rapado'], ['cresta', 'Cresta'], ['mono', 'Moño']];
-const AV_GLOVE = [['#ffcc33', 'amarillos'], ['#7ed957', 'verdes'], ['#ff8a3d', 'naranjos'], ['#5ec8f2', 'celestes']];
+const AV_GLOVE = [['#ffcc33', 'amarillos'], ['#7ed957', 'verdes'], ['#ff8a3d', 'naranjos'], ['#5ec8f2', 'celestes'], ['#f4f6f8', 'blancos'], ['#2a2f36', 'negros'], ['#ff5fa8', 'rosados']];
 const cleanName = s => String(s || '').replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, '').replace(/^ +/, '').replace(/ {2,}/g, ' ').slice(0, 10);
 (() => {
   const a = Object.assign({ skin: 1, hair: 'corto', hc: 1, num: 10, name: '', gloves: false, gc: 0, boots: -1, band: false, wrist: false, style: 'pintado' }, S.av && typeof S.av === 'object' ? S.av : {});
   const int = (v, lo, hi, d) => Number.isInteger(v) && v >= lo && v <= hi ? v : d;
   a.skin = int(a.skin, 0, AV_SKIN.length - 1, 1); a.hc = int(a.hc, 0, AV_HC.length - 1, 1); a.gc = int(a.gc, 0, AV_GLOVE.length - 1, 0);
-  a.num = int(a.num, 1, 99, 10); a.boots = int(a.boots, -1, 6, -1); a.band = a.band === true; a.wrist = a.wrist === true; a.gloves = a.gloves === true; a.name = cleanName(a.name);
+  a.num = int(a.num, 1, 99, 10); a.boots = int(a.boots, -1, 13, -1); a.band = a.band === true; a.wrist = a.wrist === true; a.gloves = a.gloves === true; a.name = cleanName(a.name);
   if (!AV_HAIR.some(h => h[0] === a.hair)) a.hair = 'corto';
   if (a.style !== 'dibujo') a.style = 'pintado';
   S.av = a;
@@ -1566,7 +1566,8 @@ const LIMB = {
 const hexRGB = c => { const n = parseInt(String(c).slice(1), 16); return isNaN(n) ? [128, 128, 128] : [n >> 16 & 255, n >> 8 & 255, n & 255]; };
 function mixCol(a, b, u) { const A = hexRGB(a), B = hexRGB(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, '0')).join(''); }
 /* boots: [body, accent, sole] */
-const FIG_BOOTS = [['#15181d', '#c9f234', '#2a2f36'], ['#f1f4f7', '#e6362c', '#d9dee3'], ['#15181d', '#ff6b2c', '#2a2f36'], ['#1f4fd6', '#ffffff', '#e8ecf0'], ['#15181d', '#f4f6f8', '#2a2f36'], ['#e9eef3', '#2563eb', '#c9d1d9'], ['#c81e3a', '#f6f6f6', '#2a2f36']];
+const FIG_BOOTS = [['#15181d', '#c9f234', '#2a2f36'], ['#f1f4f7', '#e6362c', '#d9dee3'], ['#15181d', '#ff6b2c', '#2a2f36'], ['#1f4fd6', '#ffffff', '#e8ecf0'], ['#15181d', '#f4f6f8', '#2a2f36'], ['#e9eef3', '#2563eb', '#c9d1d9'], ['#c81e3a', '#f6f6f6', '#2a2f36'],
+  ['#ff4fa3', '#1f4fd6', '#f4f6f8'], ['#f2c230', '#15181d', '#15181d'], ['#d7f700', '#15181d', '#f4f6f8'], ['#f4f6f8', '#d4a72c', '#d4a72c'], ['#15181d', '#e6362c', '#e6362c'], ['#14b8a6', '#ffffff', '#15181d'], ['#7c3aed', '#facc15', '#f4f6f8']];
 const bootsOf = lk => lk.boots >= 0 && FIG_BOOTS[lk.boots] ? FIG_BOOTS[lk.boots] : FIG_BOOTS[hash(String(lk.skin) + lk.hair + lk.hc + (lk.num || '')) % FIG_BOOTS.length];
 /* shared gradients: cy = round limb lit from the left with a stadium rim light on the right; tv = top to bottom; fc = face; hl = hair shine */
 function figDefs(p) {
@@ -1804,7 +1805,7 @@ const PAINT_G = {
 };
 PAINT_G.base = Math.max(PAINT_G.tl[0] + PAINT_G.sl[0], PAINT_G.tl[1] + PAINT_G.sl[1]);
 PAINT_G.boot = PAINT_G.sl;
-const PAINT = { ok: false, v: {}, cache: new Map(), uv: null, tex: new Map() };
+const PAINT = { ok: false, v: {}, x: {}, cache: new Map(), uv: null, tex: new Map() };
 /* the real jersey picture of a kit, read once into memory so the painted player can wear it */
 function kitTex(t) {
   if (!t || !t.img) return Promise.resolve(null);
@@ -1859,28 +1860,47 @@ function paintInit() {
   const load = (v, f) => Promise.all([get('img/jugador/' + f + '.png'), get('img/jugador/' + f + '-mapa.png')]).then(([a, b]) => { PAINT.v[v] = { img: px(a), map: px(b) }; });
   PAINT.px = px; PAINT.get = get;
   const uv = get('img/jugador/frente-uv.png').then(im => { PAINT.uv = px(im).data; }).catch(() => {});
-  const all = Promise.all([load('F', 'frente'), load('B', 'espalda'), uv, kitTex(myTeam()), paintHair(S.av.hair)]).then(() => { PAINT.ok = true; }).catch(() => {});
+  /* goalkeeper gloves and boots made with Gemini: drawn over the picture (and its map) where their own map says */
+  const ex = (v, f) => Promise.all([get('img/jugador/' + f + '-extra.webp'), get('img/jugador/' + f + '-extra-mapa.png')]).then(([a, b]) => { PAINT.x[v] = { img: px(a), map: px(b) }; }).catch(() => {});
+  const all = Promise.all([load('F', 'frente'), load('B', 'espalda'), uv, kitTex(myTeam()), paintHair(S.av.hair), ex('F', 'frente'), ex('B', 'espalda')]).then(() => { PAINT.ok = true; }).catch(() => {});
   return Promise.race([all, new Promise(r => setTimeout(r, 2500))]);
 }
 const rgbOf = c => { const m = /^rgb\((\d+),(\d+),(\d+)\)/.exec(c); return m ? [+m[1], +m[2], +m[3]] : hexRGB(c); };
 const P_SKIN_REF = [212, 145, 114], P_HAIR_REF = [54, 28, 16];
+/* one picture with the Gemini boots (always) and goalkeeper gloves (when worn) laid over it; kept on the picture it came from */
+function paintExtra(V, X, gl) {
+  const k = gl ? 'xg' : 'xb'; if (V[k]) return V[k];
+  const W = V.img.width, H = V.img.height, OY = V.oy || 0, img = new Uint8ClampedArray(V.img.data), map = new Uint8ClampedArray(V.map.data);
+  const xi = X.img.data, xm = X.map.data, XH = Math.min(X.img.height, H - OY);
+  if (X.img.width !== W) return V;
+  for (let y = 0; y < XH; y++) for (let x = 0; x < W; x++) {
+    const s2 = (y * W + x) * 4, z = xm[s2 + 3]; if (z !== 128 && !(gl && z === 255)) continue;
+    const d = ((y + OY) * W + x) * 4;
+    img[d] = xi[s2]; img[d + 1] = xi[s2 + 1]; img[d + 2] = xi[s2 + 2]; img[d + 3] = xi[s2 + 3];
+    map[d] = xm[s2]; map[d + 1] = xm[s2 + 1]; map[d + 2] = xm[s2 + 2]; map[d + 3] = 255;
+  }
+  return (V[k] = { img: { width: W, height: H, data: img }, map: { width: W, height: H, data: map }, oy: V.oy, uv: V.uv, extra: true });
+}
 /* paints one kit, skin and hair onto the picture and cuts it into pieces; cached */
 function paintParts(view, o, inline) {
   const t = o.t || { shirt: '#d52b1e', alt: '#ffffff', shorts: '#0a3a9c', socks: '#ffffff', pat: 'solid' };
   const lk = Object.assign({ skin: AV_SKIN[3], hc: AV_HC[0][0] }, o.lk || {}), kp = !!o.keeper;
   /* a hairstyle has its own picture (with 40 px more on top for tall hair) once it has loaded */
-  const HV = PAINT.v[view + ':' + lk.hair], V = HV || PAINT.v[view]; if (!V) return null;
+  const HV = PAINT.v[view + ':' + lk.hair], V0 = HV || PAINT.v[view]; if (!V0) return null;
+  const gl = kp || !!o.glove, V = PAINT.x[view] ? paintExtra(V0, PAINT.x[view], gl) : V0, GLV = !!V.extra && gl;
   const OY = V.oy || 0;
   const gk = o.gk || t.gk || '#f2a516';
   const shirt = kp ? gk : t.shirt, alt = kp ? shade(gk, .62) : (t.alt || '#ffffff'), pat = kp ? 'solid' : (t.pat || 'solid');
   const shorts = kp ? '#1c2530' : (t.shorts || shirt), socks = kp ? gk : (t.socks || '#ffffff');
-  const B = bootsOf(lk), boots = o.boots || B[0];
+  const B = bootsOf(lk), boots = o.boots || B[0], bAcc = o.boots ? '#f4f6f8' : B[1], bSole = o.boots ? shade(o.boots, 1.6) : B[2];
+  const glc = o.glove || '#f4f6f8';
   const tx = !kp && PAINT.uv ? texOf(t) : null;
-  const key = [view, shirt, alt, pat, shorts, socks, boots, lk.skin, lk.hc, HV ? lk.hair : '', inline ? 1 : 0, tx ? t.img : ''].join('|');
+  const key = [view, shirt, alt, pat, shorts, socks, boots, bAcc, bSole, GLV ? glc : '', V.extra ? 1 : 0, lk.skin, lk.hc, HV ? lk.hair : '', inline ? 1 : 0, tx ? t.img : ''].join('|');
   let hit = PAINT.cache.get(key);
   if (hit) { PAINT.cache.delete(key); PAINT.cache.set(key, hit); return hit; }
   const W = V.img.width, H = V.img.height, src = V.img.data, mp = V.map.data, out = new Uint8ClampedArray(src);
   const C = [null, rgbOf(shirt), rgbOf(shorts), rgbOf(socks), rgbOf(boots)], A = rgbOf(alt), WH = [250, 250, 250];
+  const BT = [C[4], rgbOf(bAcc), rgbOf(bSole)], GC = rgbOf(glc);
   const T = rgbOf(lk.skin), sk = T.map((v, i) => v / P_SKIN_REF[i]), lum = (r, g, b) => .299 * r + .587 * g + .114 * b;
   const LR = lum(...P_SKIN_REF), LT = lum(...T), dkK = Math.sqrt(LT / LR), hr = rgbOf(lk.hc).map((v, i) => Math.max(.35, v / P_HAIR_REF[i]));
   const cx = PJ.neck[0], UV = V.uv || PAINT.uv, tsc = tx ? tx.w / 200 : 1, TW = tx ? tx.w : 0, TH = tx ? tx.h : 0, TD = tx && view === 'F' ? tx.d : null;
@@ -1908,7 +1928,7 @@ function paintParts(view, o, inline) {
     const reg = Math.round(mp[j + 1] / 40), part = Math.round(mp[j] / 25);
     const r = src[j], g = src[j + 1], b = src[j + 2];
     if (reg >= 1 && reg <= 4) {
-      let col = C[reg];
+      let col = reg === 4 ? BT[Math.min(2, Math.round(mp[j + 2] / 80))] : C[reg];
       if (reg === 1) {
         const x = i % W, dx = x - cx;
         if (pat === 'band') col = Math.abs(dx) < 13 ? A : Math.abs(dx) < 17 ? WH : col;
@@ -1925,6 +1945,7 @@ function paintParts(view, o, inline) {
       }
       out[j] = col[0] * f; out[j + 1] = col[1] * f; out[j + 2] = col[2] * f;
     } else if (reg === 5) { out[j] = r * hr[0]; out[j + 1] = g * hr[1]; out[j + 2] = b * hr[2]; }
+    else if (reg === 6) { if (mp[j + 2] < 40) { const f = Math.pow(Math.min(1.1, Math.max(r, g, b) / 242), 1.7); out[j] = GC[0] * f; out[j + 1] = GC[1] * f; out[j + 2] = GC[2] * f; } }
     else if (r > 30) {
       /* new skin tone: half a straight colour ratio, half the tone scaled by brightness; dark details (eyes, brows) keep their own colour */
       const L = lum(r, g, b), q = L / LR, dk = Math.min(1, Math.max(0, (L - 50) / 60));
@@ -1980,6 +2001,7 @@ function paintParts(view, o, inline) {
     parts[name] = { url, x: x0, y: y0 - OY, w, h };
   });
   Object.defineProperty(parts, 'tex', { value: !!TD });
+  Object.defineProperty(parts, 'glv', { value: GLV });
   PAINT.cache.set(key, parts);
   if (PAINT.cache.size > 96) { const k0 = PAINT.cache.keys().next().value, old = PAINT.cache.get(k0); PAINT.cache.delete(k0); Object.values(old).forEach(q => { if (q.url.startsWith('blob:')) URL.revokeObjectURL(q.url); }); }
   return parts;
@@ -2004,7 +2026,7 @@ function paintBody(o) {
   const arm = s => {
     const c = s < 0 ? 'l' : 'r', k = s < 0 ? 0 : 1, sp = G.sh[k], gl = kp || o.glove;
     let glove = '';
-    if (gl) { const gc = o.glove || '#f4f6f8', gd = smoothPath([[-4.6, -1.6], [4.6, -1.6], [5.8, 4], [6, 10], [4.8, 15.6], [0, 17.6], [-4.8, 15.8], [-6, 10], [-5.8, 4]]); glove = `<path d="${gd}" fill="${gc}"/><path d="${gd}" fill="url(#pgl)"/><path d="M-5.2 -1.4H5.2V3.6H-5.2Z" fill="${kp ? shade(shirt, .62) : '#2a3440'}" fill-opacity=".9"/><path d="M-2.8 7V15M0 7.4V16M2.8 7V15" stroke="#000" stroke-opacity=".18" stroke-width=".7"/>`; }
+    if (gl && !parts.glv) { const gc = o.glove || '#f4f6f8', gd = smoothPath([[-4.6, -1.6], [4.6, -1.6], [5.8, 4], [6, 10], [4.8, 15.6], [0, 17.6], [-4.8, 15.8], [-6, 10], [-5.8, 4]]); glove = `<path d="${gd}" fill="${gc}"/><path d="${gd}" fill="url(#pgl)"/><path d="M-5.2 -1.4H5.2V3.6H-5.2Z" fill="${kp ? shade(shirt, .62) : '#2a3440'}" fill-opacity=".9"/><path d="M-2.8 7V15M0 7.4V16M2.8 7V15" stroke="#000" stroke-opacity=".18" stroke-width=".7"/>`; }
     if (o.wrist && s < 0 && !gl) glove += `<path d="M-4.4 -5.4Q0 -6.2 4.4 -5.4L4.2 -0.6Q0 0.2 -4.2 -0.6Z" fill="${o.wrist}"/><path d="M-4.4 -5.4Q0 -6.2 4.4 -5.4L4.2 -0.6Q0 0.2 -4.2 -0.6Z" fill="url(#pgl)"/><path d="M-4.3 -3.1Q0 -3.8 4.3 -3.1" stroke="#fff" stroke-opacity=".55" stroke-width=".6" fill="none"/>`;
     return `<g class="j${c}a" transform="translate(${f1(sp[0])} ${f1(sp[1])}) rotate(${-s * P[c + 'a']})"><g class="j${c}af" transform="scale(1 ${P[c + 'af']})">${img(c + 'ua', s)}</g>`
       + `<g class="j${c}e" transform="translate(0 ${f1(G.al[k] * P[c + 'af'])}) rotate(${-s * P[c + 'e']})"><g class="j${c}ef" transform="scale(1 ${P[c + 'ef']})">${img(c + 'fa', s)}</g><g class="j${c}h" transform="translate(0 ${f1(G.hy[k] * P[c + 'ef'])})">${glove}</g></g></g>`;
@@ -2884,7 +2906,7 @@ function renderAv() {
   $('avHairH').hidden = $('avHair').hidden = false;
   $('avHair').innerHTML = AV_HAIR.filter(([id]) => !paintOn() || id === 'corto' || PAINT_HAIR.indexOf(id) >= 0).map(([id, n]) => `<button type="button" class="chip wd" data-h="${id}" aria-pressed="${a.hair === id}">${n}</button>`).join('');
   $('avGl').innerHTML = `<button type="button" class="swb none" data-i="-1" aria-pressed="${!a.gloves}">Sin guantes</button>` + AV_GLOVE.map(([c, n], i) => sw(i, c, 'Guantes ' + n, a.gloves && a.gc === i)).join('');
-  const BN = ['negros y verdes', 'blancos y rojos', 'negros y naranjos', 'azules', 'negros y blancos', 'blancos y azules', 'rojos'];
+  const BN = ['negros y verdes', 'blancos y rojos', 'negros y naranjos', 'azules', 'negros y blancos', 'blancos y azules', 'rojos', 'rosados y azules', 'dorados y negros', 'amarillo flúor', 'blancos y dorados', 'negros y rojos', 'turquesa', 'morados y amarillos'];
   $('avBoots').innerHTML = FIG_BOOTS.map((b, i) => `<button type="button" class="swb" data-i="${i}" style="--sw:linear-gradient(180deg,${b[0]} 0,${b[0]} 62%,${b[1]} 62%,${b[1]} 100%)" aria-label="Zapatos ${BN[i] || i + 1}" aria-pressed="${a.boots === i}"></button>`).join('');
   $('avAcc').innerHTML = [['band', 'Cintillo'], ['wrist', 'Muñequera']].map(([k, n]) => `<button type="button" class="chip wd" data-k="${k}" aria-pressed="${a[k] === true}">${n}</button>`).join('');
   $('avAcc').hidden = $('avAcc').previousElementSibling.hidden = !paintOn();
