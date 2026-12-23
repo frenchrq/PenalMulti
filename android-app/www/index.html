@@ -3597,17 +3597,21 @@ RUN.cabezazo = (st, api, o) => {
 
   /* controls */
   const btn = (key, text, cls, label) => `<button type="button" data-k="${key}" class="${cls || ''}" aria-label="${label}">${text}</button>`;
+  /* in the two-player game the left player is whoever's profile is open, the right one the other child */
+  const twoNames = () => [whoName(PCUR).nm, whoName(1 - PCUR).nm];
   function buildCtl() {
     const c = $('hbCtl');
     if (two) {
       c.className = 'hbctl two';
-      c.innerHTML = `<div class="grp">${btn('1L', '◀', '', 'Jugador 1 izquierda')}${btn('1R', '▶', '', 'Jugador 1 derecha')}${btn('1J', 'Saltar', 'j', 'Jugador 1 saltar')}${btn('1K', 'Patear', 'k', 'Jugador 1 patear')}</div><div class="grp">${btn('2L', '◀', '', 'Jugador 2 izquierda')}${btn('2R', '▶', '', 'Jugador 2 derecha')}${btn('2J', 'Saltar', 'j', 'Jugador 2 saltar')}${btn('2K', 'Patear', 'k', 'Jugador 2 patear')}</div>`;
+      const [a1, a2] = twoNames().map(esc);
+      c.innerHTML = `<div class="grp">${btn('1L', '◀', '', a1 + ' izquierda')}${btn('1R', '▶', '', a1 + ' derecha')}${btn('1J', 'Saltar', 'j', a1 + ' saltar')}${btn('1K', 'Patear', 'k', a1 + ' patear')}</div><div class="grp">${btn('2L', '◀', '', a2 + ' izquierda')}${btn('2R', '▶', '', a2 + ' derecha')}${btn('2J', 'Saltar', 'j', a2 + ' saltar')}${btn('2K', 'Patear', 'k', a2 + ' patear')}</div>`;
     } else {
       c.className = 'hbctl';
       c.innerHTML = `<div class="grp">${btn('1L', '◀', '', 'Izquierda')}${btn('1R', '▶', '', 'Derecha')}</div><div class="grp">${btn('1J', 'Saltar', 'j', 'Saltar')}${btn('1K', 'Patear', 'k', 'Patear')}</div>`;
     }
-    $('hbKeys').textContent = two ? 'Con teclado: el jugador 1 usa A, D, W y S. El jugador 2 usa las flechas.' : 'Con teclado: flechas para moverte y saltar, espacio para patear.';
-    P2.tag = two ? 'J2' : 'RIVAL'; P1.tag = avTag(two ? 'J1' : 'TÚ');
+    const tn = twoNames();
+    $('hbKeys').textContent = two ? 'Con teclado: ' + tn[0] + ' usa A, D, W y S. ' + tn[1] + ' usa las flechas.' : 'Con teclado: flechas para moverte y saltar, espacio para patear.';
+    P2.tag = two ? tn[1].toUpperCase() : 'RIVAL'; P1.tag = two ? tn[0].toUpperCase() : avTag('TÚ');
   }
   const hc = $('hbCtl');
   const setBtn = (e, v) => { const b = e.target.closest('button'); if (!b) return; ctl[b.dataset.k] = v; b.classList.toggle('on', v); if (v) { try { b.setPointerCapture(e.pointerId); } catch (_) {} } if (e.cancelable) e.preventDefault(); };
@@ -3722,7 +3726,7 @@ RUN.cabezazo = (st, api, o) => {
     if (leftScored) sL++; else sR++;
     $('hbL').textContent = sL; $('hbR').textContent = sR;
     pause = 110; bannerT = 0;
-    banner = leftScored ? (two ? '¡GOL DEL J1!' : '¡GOL!') : (two ? '¡GOL DEL J2!' : 'Gol de ellos');
+    banner = leftScored ? (two ? '¡GOL DE ' + P1.tag + '!' : '¡GOL!') : (two ? '¡GOL DE ' + P2.tag + '!' : 'Gol de ellos');
     bannerCol = leftScored ? '#ffcc33' : '#ffffff';
     const net = leftScored ? netR : netL; net.amp = 1; net.y = Math.max(GT + 20, Math.min(G - 10, ball.y));
     const scorer = leftScored ? P1 : P2; scorer.cel = 110;
@@ -5174,7 +5178,7 @@ function whoName(i) {
   const o = i === PCUR ? S : load(pk('ph-state', i), {}) || {};
   const nm = o.av && typeof o.av.name === 'string' ? cleanName(o.av.name).trim() : '';
   const g = o.grade === '6' || o.grade === 'base' ? o.grade : i ? '6' : 'base';
-  return { nm: nm ? nm.toUpperCase() : 'Jugador ' + (i + 1), lv: g === '6' ? 'Preguntas de 6º básico' : 'Preguntas normales' };
+  return { nm: nm ? nm.toUpperCase() : (i ? 'Iker' : 'Julián'), lv: g === '6' ? 'Preguntas de 6º básico' : 'Preguntas normales' };
 }
 function showTitle(force) {
   if (!force && (ended || overToday())) return;
